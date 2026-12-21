@@ -1,0 +1,59 @@
+componente: mapa_teselas
+titulo: Mapa de teselas
+descripcion: >-
+  Un cuadrado por concejo (78, en una rejilla de 16 por 6), cada uno un enlace a su ficha con nombre accesible. Todos los concejos pesan igual; el tamaño no representa el área. Hasta cinco indicadores; cada uno recolorea el mapa en clases (bandas de valor) con el número de la clase dentro, de modo que el color nunca va solo. Cuatro estados se distinguen de las clases por fondo, texto y otra señal: sin dato (s/d), datos insuficientes (n/i, n por debajo del mínimo), no evaluable (n/e) y concejo pequeño (borde discontinuo). Con JavaScript hay selector de indicador, panel con el valor, n y la fuente, resalte del tramo de población, flechas, avisos aria-live y estado en el hash de la URL. Sin JavaScript se ven los mapas apilados, cada uno con su tabla. Los VALORES de estas historias son FICTICIOS.
+variantes:
+  - nombre: completo
+    descripcion: Cinco indicadores FICTICIOS sobre los 78 concejos reales, con todos los estados (sin dato, no evaluable) y los concejos de menos de 1.000 habitantes con borde discontinuo. El único con estado en el hash de la URL.
+    argumentos: &teselas
+      id: teselas-completo
+      titulo: Cinco indicadores FICTICIOS por concejo
+      descripcion: Mapa de teselas de los 78 concejos. Los límites de la rejilla son reales, pero todos los valores son inventados y no corresponden a ningún concejo.
+      concejos: {"@ejemplo": teselas_concejos}
+      indicadores: {"@ejemplo": teselas_indicadores}
+      umbral_pequeno: 1000
+      estado_en_hash: false
+  - nombre: con_hash
+    descripcion: Igual que el completo, pero con el estado (indicador, tramo y concejo elegidos) en el hash de la URL, para poder enlazarlo.
+    argumentos:
+      <<: *teselas
+      id: teselas-hash
+      estado_en_hash: true
+  - nombre: un_indicador
+    descripcion: Con un solo indicador no hay selector; el resto funciona igual.
+    argumentos:
+      <<: *teselas
+      id: teselas-uno
+      indicadores: {"@ejemplo": teselas_indicadores_1}
+  - nombre: sin_umbral
+    descripcion: Sin umbral de concejo pequeño no hay aviso, ni borde discontinuo, ni entrada en la leyenda.
+    argumentos:
+      <<: *teselas
+      id: teselas-sin-umbral
+      umbral_pequeno: null
+  - nombre: n_insuficiente
+    descripcion: Caso límite, casi todas las tasas de reclamaciones tienen n por debajo del mínimo de 5. Salen como datos insuficientes (rayado y n/i), no como clase, y la descripción lo cuenta.
+    argumentos:
+      <<: *teselas
+      id: teselas-insuficiente
+      concejos: {"@ejemplo": teselas_concejos_n_insuficiente}
+      indicadores: {"@ejemplo": teselas_indicadores_n_insuficiente}
+  - nombre: todos_sin_dato
+    descripcion: Caso límite, ningún concejo tiene dato en ningún indicador. Las 78 teselas siguen siendo enlaces y la descripción lo dice.
+    argumentos:
+      <<: *teselas
+      id: teselas-sin-dato
+      concejos: {"@ejemplo": teselas_concejos_sin_dato}
+      indicadores: {"@ejemplo": teselas_indicadores_sin_dato}
+  - nombre: sin_js
+    descripcion: Sin JavaScript la página muestra un mapa por indicador, apilados (pequeños múltiples), cada uno con su leyenda y su tabla, y todas las teselas son enlaces. No se pierde información; solo desaparece el selector.
+    sin_js: true
+    argumentos:
+      <<: *teselas
+      id: teselas-sin-js
+  - nombre: movil_320
+    descripcion: A 320 px de ancho el mapa se desplaza en horizontal, porque los mapas están exentos del reflujo, con teselas de 28 px. El resto de la página se reordena sin desbordar.
+    ancho: movil320
+    argumentos:
+      <<: *teselas
+      id: teselas-movil

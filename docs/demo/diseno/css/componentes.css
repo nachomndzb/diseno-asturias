@@ -134,9 +134,9 @@ select, input[type="text"], input[type="number"] { width: 100%; min-height: var(
 /* Geometría real y teselas: el lienzo se desplaza en horizontal antes de que algo quede ilegible.
    Cada tesela mide 38 unidades de 640: a 440 px de ancho son 26 px (mínimo de objetivo 24 px). */
 .mapa--real .grafico__lienzo, .mapa--teselas .grafico__lienzo { overflow-x: auto; }
-.mapa--real svg, .mapa--teselas svg { max-height: none; }
-.mapa--real svg { min-width: 640px; }
-.mapa--teselas svg { min-width: 440px; }
+.mapa--real .grafico__lienzo svg, .mapa--teselas .grafico__lienzo svg { max-height: none; }
+.mapa--real .grafico__lienzo svg { min-width: 640px; }
+.mapa--teselas .grafico__lienzo svg { min-width: 440px; }
 .mapa--real path { stroke-width: 0.7; }
 .mapa--real path.pequeno { stroke-width: 1.1; stroke-dasharray: 3 2; }
 .mapa--real text { font-size: 8px; }
@@ -145,6 +145,74 @@ select, input[type="text"], input[type="number"] { width: 100%; min-height: var(
 .leyenda li { display: flex; align-items: center; gap: var(--e-2); }
 .muestra { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 2.4rem; height: 1.5rem; font-weight: 700; color: var(--tc); background: var(--c); border: 1px solid var(--tinta-suave); }
 .pequeno-muestra { border: 2px dashed var(--tinta); }
+
+/* Mapa de teselas: un cuadrado por concejo en una rejilla CSS (16 por 6). Cada tesela mide 28 px como mínimo (WCAG 2.5.8:
+   24 px) y el lienzo se desplaza en horizontal antes de encogerlas. La clase (banda de valor) va en el número y en el color;
+   los estados sin dato, datos insuficientes y no evaluable llevan otro fondo, otro texto y otra señal, no solo otro color. */
+.mapa-teselas [hidden] { display: none !important; }
+.mapa-teselas h2, .mapa-teselas h3, .mapa-teselas h4 { margin-bottom: var(--e-2); }
+.mapa-teselas__controles { margin: var(--e-3) 0; display: grid; gap: var(--e-3); }
+.mapa-teselas__selector { margin: 0; padding: var(--e-2) var(--e-3); border: var(--borde); border-radius: var(--radio); background: var(--blanco); }
+.mapa-teselas__selector legend { font-weight: 700; padding: 0 var(--e-2); }
+.mapa-teselas__opcion { display: flex; align-items: center; gap: var(--e-2); min-height: 1.75rem; }
+.mapa-teselas__opcion input { flex: none; width: 1.5rem; height: 1.5rem; margin: 0; accent-color: var(--acento); }
+.mapa-teselas__resalte { max-width: 28rem; }
+.mapa-teselas__resalte p { margin: var(--e-1) 0 0; }
+.mapa-teselas__panel { min-height: 4.5rem; padding: var(--e-2) var(--e-3); background: var(--blanco); border: 2px solid var(--tinta-suave); border-radius: var(--radio); }
+.mapa-teselas__panel p { margin: 0 0 var(--e-1); overflow-wrap: anywhere; }
+.mapa-teselas__indicador { margin: var(--e-4) 0; padding: var(--e-3) 0 0; border-top: var(--borde); }
+.mapa-teselas__lienzo { overflow-x: auto; padding: 4px; }
+.teselas { --columnas: 16; --lado: 28px; list-style: none; margin: 0 auto; padding: 0; display: grid; gap: 3px;
+  grid-template-columns: repeat(var(--columnas), minmax(var(--lado), 1fr)); max-width: calc(var(--columnas) * 3.5rem); }
+.teselas li { aspect-ratio: 1; min-width: 0; }
+.tesela { box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%;
+  color: var(--tc); background: var(--c); border: 1px solid var(--tinta-suave); border-radius: 2px; font: 700 0.8rem var(--fuente-texto);
+  text-decoration: none; }
+.tesela:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; position: relative; z-index: 2; box-shadow: 0 0 0 2px var(--blanco); }
+.tesela.pequeno { border: 2px dashed var(--tinta); }
+.tesela.clase--4.pequeno, .tesela.clase--5.pequeno { border-color: var(--blanco); }
+.tesela--sd, .muestra.tesela--sd { --c: var(--blanco); --tc: var(--tinta-suave); border-color: var(--no-evaluable); }
+.tesela--ne, .muestra.tesela--ne { --c: var(--no-evaluable-fondo); --tc: var(--no-evaluable-texto); border-color: var(--no-evaluable); }
+.tesela--ni, .muestra.tesela--ni { --c: var(--blanco); --tc: var(--tinta); border-color: var(--no-evaluable);
+  background: repeating-linear-gradient(135deg, var(--blanco) 0 3px, var(--no-evaluable) 3px 5px); }
+.tesela__txt { padding: 0 2px; line-height: 1.2; }
+.tesela--ni .tesela__txt { background: var(--blanco); color: var(--tinta); }
+.tesela--mismo { box-shadow: inset 0 0 0 2px var(--blanco), inset 0 0 0 5px var(--tinta); }
+.tesela--elegida { box-shadow: inset 0 0 0 2px var(--blanco), inset 0 0 0 7px var(--tinta), inset 0 0 0 9px var(--blanco); }
+.tesela--mismo:focus-visible { box-shadow: inset 0 0 0 2px var(--blanco), inset 0 0 0 5px var(--tinta), 0 0 0 2px var(--blanco); }
+.mismo-muestra { box-shadow: inset 0 0 0 2px var(--blanco), inset 0 0 0 5px var(--tinta); }
+@media (forced-colors: active) {
+  .tesela { border: 2px solid CanvasText; }
+  .tesela--mismo, .tesela--elegida { outline: 3px solid Highlight; outline-offset: -3px; }
+}
+
+/* Miniatura de situación: los 78 contornos con el concejo resaltado, sin color de datos. Los trazados viven en un symbol. */
+.situacion-trazados { position: absolute; width: 0; height: 0; overflow: hidden; }
+.situacion { margin: var(--e-3) 0; max-width: 22rem; }
+.situacion svg { display: block; width: 100%; height: auto; }
+.situacion__base { fill: var(--sec-2); stroke: var(--blanco); stroke-width: 0.6; }
+.situacion__resalte { fill: var(--sec-7); stroke: var(--tinta); stroke-width: 1.2; }
+.situacion__halo { fill: none; stroke: var(--blanco); stroke-width: 4.5; }
+.situacion__anillo { fill: none; stroke: var(--tinta); stroke-width: 2; stroke-dasharray: 4 3; }
+.situacion figcaption { margin-top: var(--e-1); font-weight: 600; }
+
+/* Gráfico de embudo: SVG con texto en unidades del viewBox (480 de ancho); en pantallas estrechas se desplaza en horizontal. */
+.embudo__grupo { margin: var(--e-3) 0; }
+.embudo__nombre { margin: 0; }
+.embudo__lienzo { overflow-x: auto; }
+.embudo__lienzo svg { display: block; width: 100%; min-width: 440px; max-width: 40rem; margin: 0 auto; height: auto; }
+.embudo__rejilla line { stroke: var(--borde-color); stroke-width: 1; }
+.embudo__eje { fill: none; stroke: var(--tinta-suave); stroke-width: 1.5; }
+.embudo__marca, .embudo__titulo-eje { fill: var(--tinta); font: 400 12px var(--fuente-texto); }
+.embudo__titulo-eje { font-weight: 600; }
+.embudo__limite { fill: none; stroke: var(--tinta); stroke-width: 1.5; }
+.embudo__limite--95 { stroke-dasharray: 5 4; stroke-width: 1.5; }
+.embudo__limite--998 { stroke-width: 2.2; }
+.embudo__objetivo { stroke: var(--serie-1); stroke-width: 1.2; stroke-dasharray: 1 3; stroke-linecap: round; }
+.embudo__punto { fill: var(--serie-1); stroke: var(--blanco); stroke-width: 1.2; }
+.embudo__punto--95 { fill: var(--serie-2); }
+.embudo__punto--998 { fill: var(--serie-6); stroke: var(--tinta); stroke-width: 1.4; }
+.embudo__muestra { flex: none; width: 1.5rem; height: 0.75rem; }
 
 /* Diagrama de puntos por tramo */
 .puntos__bandas, .puntos__pista { position: relative; margin: 0 var(--e-2); }

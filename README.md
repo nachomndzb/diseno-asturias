@@ -75,6 +75,9 @@ Para desarrollar el propio diseño: `pip install -e ".[dev]"`, y `ruff check . &
 | `tabla_filtrable(id, titulo, columnas, filas, nota, por_pagina)` | Tabla con filtros (año, entidad, materia, rango de importe) y orden. Sin JS se ven todas las filas; con `js/tabla_filtrable.js` filtra, ordena, pagina y anuncia el número de filas con `aria-live` |
 | `buscador_concejo(id, concejos, ...)` | Campo con lista (datalist) de los 78 concejos que lleva a su ficha; la lista de enlaces funciona sin JS (`js/buscador_concejo.js` la mejora) |
 | `mapa_coloreado(id, titulo, descripcion, concejos, cortes, unidad, fuente, fecha, ...)` | Mapa SVG de los 78 concejos (`geometria="real"` o `"teselas"`) con la tasa por habitante en 5 clases, cada concejo como elemento de lista con nombre accesible, atribución del IGN a pie de mapa, leyenda en lista, tabla alternativa ordenada y aviso de concejos pequeños |
+| `mapa_teselas(id, titulo, descripcion, concejos, indicadores, umbral_pequeno, ...)` | Un cuadrado por concejo (78, rejilla real de 16 por 6), cada uno un enlace a su ficha. Hasta 5 indicadores en clases de valor, con estados propios para sin dato, datos insuficientes y no evaluable, y borde discontinuo para concejos pequeños. Sin JS, un mapa por indicador apilados con su tabla; con `js/mapa_teselas.js`, selector, panel, resalte del tramo de población, flechas, avisos `aria-live` y estado en el hash |
+| `mapa_situacion(id, codigo_ine, alt, incluir_trazados)` | Miniatura de situación con los 78 contornos reales y el concejo resaltado; trazados en un `<symbol>` reutilizado con `<use>`, texto alternativo propio y atribución del IGN a pie |
+| `embudo(id, titulo, descripcion, grupos, tipo, unidad, fuente, fecha, ...)` | Gráfico de embudo (funnel plot): valor frente a tamaño con límites de control al 95 % y 99,8 % calculados en Python (Poisson para tasas, binomial para proporciones), tabla alternativa y "X de Y evaluables" |
 | `puntos_por_tramo(id, titulo, descripcion, tramos, minimo, maximo, bandas, unidad, fuente, fecha)` | Diagrama de puntos por tramo de población con bandas, empates apilados, mediana y "X de Y evaluables" |
 | `linea_temporal(id, titulo, eventos)` | Lista ordenada con fecha, hecho y fuente |
 | `resumen_claro(id, que_muestra, cifra, cifra_texto, actualizado, fuente, ...)` | Resumen en lenguaje claro para poner encima de un gráfico |
@@ -138,6 +141,31 @@ npm ci
 node render.mjs ejemplo_barras.json salida.svg 720 380
 ```
 
+### Mapa de teselas, miniatura de situación y embudo
+
+`mapa_teselas` usa la rejilla de teselas anterior. Cada concejo se pasa como
+`{"codigo_ine", "poblacion", "tramo", "url", "datos": {clave: {"valor", "n", "estado"}}}` y cada
+indicador como `{"clave", "nombre", "unidad", "cortes", "fuente", "fecha"}` (más `n_minimo`, `n_nombre`,
+`nombres_clases`, `etiquetas_valor` y `decimales`). Los estados salen de los datos: `valor` vacío es
+*sin dato* (`s/d`), `n` por debajo de `n_minimo` es *datos insuficientes* (`n/i`, rayado, el valor no se
+pinta como clase) y `"estado": "no_evaluable"` es *no evaluable* (`n/e`). Más de 5 indicadores dan error.
+La lógica (clases, estados, textos accesibles y la descripción generada) está en
+`diseno_asturias/teselas.py`; el macro solo la pinta. El mapa no se envuelve en `role="img"`: cada
+tesela es un enlace con nombre accesible. Con JavaScript hay un solo tab stop de entrada, flechas por la
+rejilla (Inicio y Fin en la fila, Ctrl con ellas en todo el mapa), Intro abre la ficha, la barra
+espaciadora resalta los concejos del mismo tramo de población y Escape lo quita; el estado va en el hash
+(`#indicador=...&tramo=t2&concejo=33036`, con `estado_en_hash=False` no se toca la URL).
+
+`mapa_situacion` escribe los trazados una sola vez por página: si pones varias miniaturas, pasa
+`incluir_trazados=False` a todas menos a la primera. Una miniatura pesa unos 44 KB con los trazados y
+unos 830 bytes más por cada miniatura extra.
+
+`embudo` calcula los límites en `diseno_asturias/embudo.py` (cuantiles exactos de Poisson y binomial,
+con factor de sobredispersión de Spiegelhalter cuando es significativo). `tipo="tasa"` sirve para
+reclamaciones por 10.000 habitantes (`multiplicador=10000`, eje de población logarítmico) y
+`tipo="proporcion"` para la nota por tramo (`multiplicador=100`, un gráfico por grupo). Dibuja SVG
+directamente, sin Node.
+
 El SVG sale con `viewBox` y sin ancho fijo, y se pasa al macro `grafico` como cadena. Si un
 proyecto no quiere Node, puede usar solo el CSS y las macros. El ejemplo
 `ejemplo_barras.svg` ya está renderizado y lo usa la demostración.
@@ -181,7 +209,7 @@ JavaScript. Tras cambiar algo, repasa a mano: teclado, zoom al 200 %, móvil de 
 pantalla; los tests no sustituyen esa revisión.
 
 Presupuesto de peso: CSS por debajo de 12 KB comprimido (comprobado en los tests; en 0.2.0 son unos
-5,3 KB comprimidos y 21 KB sin comprimir), cada JS opcional por debajo de 5 KB comprimido, fuentes por debajo de 60 KB por página (la página típica descarga Sans 400,
+5,3 KB comprimidos y 21 KB sin comprimir), cada JS opcional por debajo de 6 KB comprimido (`mapa_teselas.js`: unos 2,8 KB), fuentes por debajo de 60 KB por página (la página típica descarga Sans 400,
 Sans 700 y Serif 700, unos 53 KB; `latin-ext` solo se descarga si aparecen ḷ, ḥ y similares).
 
 ## Fuentes

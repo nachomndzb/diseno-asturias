@@ -25,6 +25,29 @@ Geometría real de los 78 concejos en `mapa_coloreado`.
   están marcados como tales. Historia nueva `teselas`.
 * `scripts/geometria.py` regenera todo desde el IGN (`shapely` y `pyproj`, solo para regenerar).
 
+Mapa interactivo de concejos (M2, M3 y M4 de la iteración 5b).
+
+* `mapa_teselas`: un cuadrado por concejo sobre la rejilla real, cada uno un enlace a su ficha con
+  nombre accesible (sin `role="img"`), de 28 px como mínimo. Hasta 5 indicadores en clases de valor;
+  cuatro estados distintos de las clases, cada uno con texto y otra señal además del color: sin dato
+  (`s/d`), datos insuficientes (`n/i`, rayado, `n` por debajo del mínimo), no evaluable (`n/e`) y borde
+  discontinuo para concejos pequeños. Descripción textual generada (qué muestra, clase con más
+  concejos, extremos, estados) y tabla alternativa por indicador. Sin JavaScript, un mapa por
+  indicador apilados. Con `js/mapa_teselas.js` (2,8 KB comprimido): selector, panel con valor, `n` y
+  fuente, resalte de los concejos del mismo tramo de población, flechas por la rejilla, anuncios
+  `aria-live` y estado en el hash de la URL.
+* `mapa_situacion`: miniatura con los 78 contornos reales y el concejo resaltado, texto alternativo
+  propio (zona de Asturias y vecinos) y atribución del IGN a pie. Los trazados van en un `<symbol>`
+  que se escribe una vez por página y cada miniatura lo reutiliza con `<use>`; menos de 60 KB por
+  página.
+* `embudo`: gráfico de embudo con límites de control al 95 % y 99,8 % calculados en Python (Poisson y
+  binomial exactos, sobredispersión de Spiegelhalter), tabla alternativa y "X de Y evaluables", para
+  reclamaciones por 10.000 habitantes y para la nota por tramo.
+* Nuevos módulos `teselas.py` y `embudo.py`, y `geometria.situacion_texto`. Historias con datos
+  FICTICIOS (incluye todos sin dato, `n` insuficiente, sin JavaScript y 320 px); el test runner de
+  Storybook recorre con teclado las 78 teselas y comprueba el hash, el resalte y los avisos.
+* CSS: 6,7 KB comprimidos en total (antes 5,3 KB).
+
 ## 0.2.0 (2026-12-21)
 
 Siete componentes nuevos para las webs de la cartera (H1, H11, H12), cada uno con macro, variantes

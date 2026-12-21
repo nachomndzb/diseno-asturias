@@ -1,0 +1,52 @@
+componente: embudo
+titulo: Gráfico de embudo
+descripcion: Gráfico de embudo (funnel plot) para comparar concejos de tamaños muy distintos. Pone el valor de cada concejo frente a su tamaño y dibuja, alrededor del valor global, los límites de control al 95 % y al 99,8 % calculados en Python; un concejo solo llama la atención si sale de ellos. Los concejos pequeños tienen límites anchos. Las posiciones se distinguen por forma y por texto, no solo por color. Lleva tabla alternativa y "X de Y evaluables". Sirve para tasas (reclamaciones por 10.000 habitantes, Poisson) y para proporciones (la nota por tramo, binomial). Todos los datos son FICTICIOS.
+variantes:
+  - nombre: reclamaciones
+    descripcion: Reclamaciones por 10.000 habitantes de 78 concejos FICTICIOS, con tres atípicos por exceso, uno por defecto y tres sin dato. Eje de población logarítmico.
+    argumentos: &embudo
+      id: embudo-reclamaciones
+      titulo: Reclamaciones por 10.000 habitantes (FICTICIAS)
+      descripcion: Cada punto es un concejo FICTICIO; su posición es la tasa de reclamaciones frente a su población. Los datos son inventados.
+      grupos: {"@ejemplo": embudo_reclamaciones}
+      tipo: tasa
+      unidad: reclamaciones por 10.000 habitantes
+      x_nombre: Población
+      sucesos_nombre: Reclamaciones
+      multiplicador: 10000
+      eje_x: log
+      fuente: Datos FICTICIOS de ejemplo
+      fecha: "2099-01-15"
+  - nombre: nota_por_tramo
+    descripcion: La nota (indicadores cumplidos entre evaluables) de concejos FICTICIOS, un embudo por tramo de población, con el número de evaluables en el eje.
+    argumentos:
+      id: embudo-notas
+      titulo: Nota por tramo de población (FICTICIA)
+      descripcion: Un gráfico por tramo de población. Cada punto es un concejo FICTICIO; su posición es el porcentaje de indicadores cumplidos frente al número de indicadores evaluables. Los datos son inventados.
+      grupos: {"@ejemplo": embudo_notas}
+      tipo: proporcion
+      unidad: puntos de 100
+      etiqueta_y: Nota (puntos de 100)
+      x_nombre: Indicadores evaluables
+      sucesos_nombre: Cumplidos
+      multiplicador: 100
+      eje_x: lineal
+      decimales: 0
+      fuente: Datos FICTICIOS de ejemplo
+      fecha: "2099-01-15"
+  - nombre: ninguno_evaluable
+    descripcion: Caso límite, ningún concejo es evaluable. No hay nada que dibujar; el texto dice "0 de 78 evaluables" y la tabla muestra "No evaluable".
+    argumentos:
+      <<: *embudo
+      id: embudo-vacio
+      grupos: {"@ejemplo": embudo_vacio}
+  - nombre: un_punto
+    descripcion: Caso límite, un solo concejo evaluable. El valor global es el suyo y cae dentro de los límites.
+    argumentos:
+      <<: *embudo
+      id: embudo-uno
+      grupos:
+        - nombre: null
+          puntos:
+            - {nombre: Concejo FICTICIO 1, tamano: 3200, sucesos: 2}
+            - {nombre: Concejo FICTICIO 2, tamano: 410, sucesos: null}

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
-{% from "macros.html" import cabecera, pie, aviso, etiqueta_ia, procedencia, cifra, tabla, ficha_concejo, grafico, tabla_filtrable, buscador_concejo, mapa_coloreado, puntos_por_tramo, linea_temporal, resumen_claro, datos_descarga %}
+{% from "macros.html" import cabecera, pie, aviso, etiqueta_ia, procedencia, cifra, tabla, ficha_concejo, grafico, tabla_filtrable, buscador_concejo, mapa_coloreado, mapa_teselas, mapa_situacion, embudo, puntos_por_tramo, linea_temporal, resumen_claro, datos_descarga %}
 {% block titulo %}Catálogo de componentes (datos FICTICIOS) · Diseño Asturias{% endblock %}
-{% block cabecera_html %}<script src="diseno/js/ordenar.js" defer></script><script src="diseno/js/tabla_filtrable.js" defer></script><script src="diseno/js/buscador_concejo.js" defer></script>{% endblock %}
+{% block cabecera_html %}<script src="diseno/js/ordenar.js" defer></script><script src="diseno/js/tabla_filtrable.js" defer></script><script src="diseno/js/buscador_concejo.js" defer></script><script src="diseno/js/mapa_teselas.js" defer></script>{% endblock %}
 {% block avisos %}
 {% call aviso("ficticio", titulo="DATOS FICTICIOS.") %}Esta página es un catálogo de componentes. Todos los nombres, cifras y documentos están inventados y no corresponden a ningún ayuntamiento ni organismo.{% endcall %}
 {% endblock %}
@@ -43,6 +43,12 @@
 {{ mapa_coloreado("demo-mapa", "Ayudas por habitante FICTICIAS", "Mapa de los 78 concejos en cinco clases. Los límites son reales; los valores son inventados.", mapa_concejos, mapa_cortes, "euros por habitante", "Datos FICTICIOS de ejemplo", "2099-01-15", umbral_pequeno=1000, nota_geometria="Valores FICTICIOS de prueba. Solo los límites del mapa son reales.", geometria="real") }}
 {{ mapa_coloreado("demo-teselas", "Ayudas por habitante FICTICIAS (teselas)", "Una tesela por concejo, colocada según su posición real. Valores inventados.", mapa_concejos, mapa_cortes, "euros por habitante", "Datos FICTICIOS de ejemplo", "2099-01-15", umbral_pequeno=1000, geometria="teselas") }}
 {{ puntos_por_tramo("demo-puntos", "Puntuación por tramo de población (FICTICIA)", "Un punto por concejo FICTICIO en cada tramo de población.", puntos_tramos, 0, 100, [{"desde": 0, "hasta": 40, "nombre": "Baja"}, {"desde": 40, "hasta": 70, "nombre": "Media"}, {"desde": 70, "hasta": 100, "nombre": "Alta"}], "puntos de 100", "Datos FICTICIOS de ejemplo", "2099-01-15") }}
+
+<h2 id="teselas">Mapa de teselas, situación y embudo</h2>
+{{ mapa_teselas("demo-mapa-teselas", "Cinco indicadores FICTICIOS por concejo", "Un cuadrado por concejo, colocado según su posición en Asturias. Los límites de la rejilla son reales; todos los valores son inventados.", teselas_concejos, teselas_indicadores, umbral_pequeno=1000) }}
+{{ mapa_situacion("demo-situacion", "33036") }}
+{{ embudo("demo-embudo", "Reclamaciones por 10.000 habitantes (FICTICIAS)", "Cada punto es un concejo FICTICIO: su tasa de reclamaciones frente a su población. Los datos son inventados.", embudo_reclamaciones, "tasa", "reclamaciones por 10.000 habitantes", "Datos FICTICIOS de ejemplo", "2099-01-15", sucesos_nombre="Reclamaciones", multiplicador=10000) }}
+{{ embudo("demo-embudo-notas", "Nota por tramo de población (FICTICIA)", "Un gráfico por tramo. Cada punto es un concejo FICTICIO: su nota frente al número de indicadores evaluables.", embudo_notas, "proporcion", "puntos de 100", "Datos FICTICIOS de ejemplo", "2099-01-15", x_nombre="Indicadores evaluables", sucesos_nombre="Cumplidos", multiplicador=100, eje_x="lineal", decimales=0) }}
 
 <h2 id="asturianu">Tipografía y asturiano</h2>
 <p class="texto-largo" lang="ast">Ḷḷena, ñ, ḷ, ḥ, Ḷ, Ḥ: los caracteres propios del asturianu salen con la fuente del diseño, no con la de reserva. Texto de ejemplo FICTICIO.</p>

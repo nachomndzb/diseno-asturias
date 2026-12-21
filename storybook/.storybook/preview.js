@@ -7,6 +7,7 @@ import '../../src/diseno_asturias/css/componentes.css';
 // Mejoras opcionales con JavaScript: las historias las aplican salvo las marcadas sin_js.
 import '../../src/diseno_asturias/js/tabla_filtrable.js';
 import '../../src/diseno_asturias/js/buscador_concejo.js';
+import '../../src/diseno_asturias/js/mapa_teselas.js';
 
 document.documentElement.lang = 'es';
 
@@ -18,6 +19,7 @@ const mejorar = (historia, contexto) => {
   if (!contexto.parameters.sinJs) {
     window.disenoTablaFiltrable(caja);
     window.disenoBuscadorConcejo(caja);
+    window.disenoMapaTeselas(caja);
   }
   return caja;
 };

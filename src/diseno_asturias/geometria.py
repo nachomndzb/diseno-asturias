@@ -28,3 +28,24 @@ def cargar(nombre: str) -> dict[str, Any]:
     datos = json.loads((CARPETA / ARCHIVOS[nombre]).read_text(encoding="utf-8"))
     datos["concejos"] = {c["codigo_ine"]: c for c in datos["concejos"]}
     return datos
+
+
+def situacion_texto(codigo_ine: str) -> dict[str, Any]:
+    """Texto de situación de un concejo para la miniatura: zona de Asturias y concejos vecinos.
+
+    La zona sale de la posición del centroide en el mapa real: tercio occidental, central u
+    oriental. Devuelve ``nombre``, ``zona`` (por ejemplo ``"el oriente de Asturias"``) y
+    ``vecinos`` (nombres, por orden alfabético).
+    """
+    g = cargar("real")
+    if codigo_ine not in g["concejos"]:
+        raise ValueError(f"código INE desconocido: {codigo_ine!r}")
+    ancho = float(g["caja"].split()[2])
+    x = g["concejos"][codigo_ine]["centroide"][0] / ancho
+    zona = "el occidente" if x < 1 / 3 else "el oriente" if x > 2 / 3 else "el centro"
+    vecinos = sorted(
+        g["concejos"][b if a == codigo_ine else a]["nombre"]
+        for a, b in g["vecinos"] if codigo_ine in (a, b)
+    )
+    return {"nombre": g["concejos"][codigo_ine]["nombre"], "zona": f"{zona} de Asturias",
+            "vecinos": vecinos}

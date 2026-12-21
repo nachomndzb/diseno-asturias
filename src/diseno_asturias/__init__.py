@@ -16,7 +16,10 @@ from pathlib import Path
 
 from jinja2 import BaseLoader, ChoiceLoader, Environment, PackageLoader, select_autoescape
 
+from . import embudo as _embudo
+from . import teselas as _teselas
 from .geometria import cargar as cargar_geometria
+from .geometria import situacion_texto
 
 __version__ = "0.3.0"
 
@@ -38,6 +41,9 @@ def crear_entorno(*cargadores: BaseLoader) -> Environment:
         trim_blocks=False,
     )
     entorno.globals["geometria_concejos"] = cargar_geometria  # para mapa_coloreado
+    entorno.globals["preparar_teselas"] = _teselas.preparar  # para mapa_teselas
+    entorno.globals["preparar_embudo"] = _embudo.preparar  # para embudo
+    entorno.globals["situacion_texto"] = situacion_texto  # para mapa_situacion
     return entorno
 
 
