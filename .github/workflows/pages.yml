@@ -1,0 +1,68 @@
+name: Publicar en GitHub Pages
+
+# Publica el Storybook (raíz del sitio) y la demostración estática (subcarpeta demo/)
+# solo cuando main cambia y las pruebas pasan.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  pruebas:
+    name: Pruebas
+    uses: ./.github/workflows/tests.yml
+
+  construir:
+    name: Construir el sitio
+    needs: pruebas
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      # El renderizador de historias es Python: las macros Jinja son la fuente de verdad.
+      - run: pip install -e ".[dev]"
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: storybook/package-lock.json
+      - name: Instalar dependencias de Storybook
+        working-directory: storybook
+        run: npm ci
+      - name: Construir Storybook (genera las historias con Python)
+        working-directory: storybook
+        env:
+          PYTHON: python
+        run: npm run build-storybook
+      - name: Añadir la demostración estática en demo/
+        run: |
+          cp -R docs/demo storybook/storybook-static/demo
+          touch storybook/storybook-static/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: storybook/storybook-static
+
+  desplegar:
+    name: Desplegar
+    needs: construir
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - id: despliegue
+        uses: actions/deploy-pages@v4
