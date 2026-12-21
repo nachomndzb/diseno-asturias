@@ -1,0 +1,68 @@
+componente: tabla_filtrable
+titulo: Tabla filtrable
+descripcion: Tabla con filtros reales (año, entidad, materia y rango de importe) y orden por columna. Sin JavaScript se ven todas las filas y los filtros no aparecen; con js/tabla_filtrable.js filtra en el cliente y anuncia el número de filas en una región aria-live. Con por_pagina añade paginación accesible. Datos FICTICIOS.
+variantes:
+  - nombre: basica
+    descripcion: 24 subvenciones FICTICIAS con los cuatro filtros. Prueba a filtrar y a ordenar; el número de filas se anuncia en la línea de resultados.
+    argumentos:
+      id: filtrable-basica
+      titulo: Subvenciones FICTICIAS
+      nota: Datos FICTICIOS.
+      columnas: &columnas
+        - {texto: Subvención}
+        - {texto: Año, filtro: select, inverso: true}
+        - {texto: Entidad, filtro: select}
+        - {texto: Materia, filtro: select}
+        - {texto: Importe, num: true, unidad: euros, filtro: rango}
+      filas: {"@ejemplo": subvenciones_24}
+  - nombre: paginada
+    descripcion: 300 filas FICTICIAS en páginas de 25, con botones accesibles (Anterior, números y Siguiente) y el número de página en la región aria-live.
+    argumentos:
+      id: filtrable-paginada
+      titulo: Trescientas subvenciones FICTICIAS
+      nota: Datos FICTICIOS generados.
+      por_pagina: 25
+      columnas: *columnas
+      filas: {"@ejemplo": subvenciones_300}
+  - nombre: sin_js
+    descripcion: Lo que ve quien no tiene JavaScript. Todas las filas visibles, sin filtros ni paginación, y la tabla sigue siendo legible.
+    sin_js: true
+    argumentos:
+      id: filtrable-sin-js
+      titulo: Subvenciones FICTICIAS sin JavaScript
+      nota: Datos FICTICIOS.
+      por_pagina: 10
+      columnas: *columnas
+      filas: {"@ejemplo": subvenciones_24}
+  - nombre: solo_importe
+    descripcion: Solo con filtro de rango de importe, sin selectores.
+    argumentos:
+      id: filtrable-importe
+      titulo: Importes FICTICIOS
+      nota: Datos FICTICIOS.
+      columnas:
+        - {texto: Subvención}
+        - {texto: Año}
+        - {texto: Entidad}
+        - {texto: Materia}
+        - {texto: Importe, num: true, unidad: euros, filtro: rango}
+      filas: {"@ejemplo": subvenciones_24}
+  - nombre: vacia
+    descripcion: Caso límite, sin ninguna fila. Los selectores solo ofrecen "Todos".
+    argumentos:
+      id: filtrable-vacia
+      titulo: Tabla FICTICIA sin filas
+      columnas: *columnas
+      filas: []
+  - nombre: filas_con_no_evaluable
+    descripcion: Una celda "No evaluable" no entra en ningún rango de importe (no es lo mismo que cero).
+    argumentos:
+      id: filtrable-no-evaluable
+      titulo: Subvenciones FICTICIAS con huecos
+      nota: Datos FICTICIOS. "No evaluable" no es lo mismo que cero.
+      columnas: *columnas
+      filas:
+        - [Subvención FICTICIA 001, "2024", Entidad FICTICIA 1, Cultura, {valor: "1.200,00", orden: 1200}]
+        - [Subvención FICTICIA 002, "2024", Entidad FICTICIA 2, Deporte, null]
+        - [Subvención FICTICIA 003, "2023", Entidad FICTICIA 1, Empleo, {valor: "0,00", orden: 0}]
+        - [Subvención FICTICIA 004, "2023", Entidad FICTICIA con un nombre muy largo que debe partirse sin desbordar, Medio rural, {valor: "58.000,00", orden: 58000}]

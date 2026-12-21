@@ -1,5 +1,6 @@
 {#- Macros de diseno-asturias. Se importan con:
     {% from "macros.html" import cabecera, pie, aviso, tabla, ficha_concejo, grafico %}
+    Los macros que empiezan por guion bajo son auxiliares internos y no se importan.
     Los macros no ven las variables de la plantilla: todo entra por parámetros. -#}
 
 {% macro icono(nombre) -%}
@@ -176,6 +177,283 @@
     {{ tabla(id ~ "-tabla", titulo ~ ": datos", columnas, filas) }}
   </details>
 </figure>
+{%- endmacro %}
+
+{% macro _n(valor, decimales=1) -%}
+{#- Número con coma decimal (formato español). Auxiliar interno. -#}
+{{ ('%.' ~ decimales ~ 'f') | format(valor) | replace('.', ',') }}
+{%- endmacro %}
+
+{% macro _miles(valor) -%}
+{#- Entero con punto de millares. Auxiliar interno. -#}
+{{ '{:,}'.format(valor) | replace(',', '.') }}
+{%- endmacro %}
+
+{% macro tabla_filtrable(id, titulo, columnas, filas, nota=None, por_pagina=None) -%}
+{#- Tabla con filtros y orden. Sin JavaScript se ven todas las filas y los filtros no aparecen; con js/tabla_filtrable.js
+    los filtros filtran en el cliente, el número de resultados se anuncia en una región aria-live y, si das `por_pagina`,
+    la tabla se pagina con botones. columnas: como en `tabla`, más `filtro` ("select" o "rango"), `inverso` (opciones de
+    mayor a menor) y `etiqueta_filtro`. Las columnas "rango" usan el valor numérico `orden` de cada celda; una celda sin
+    `orden` o "No evaluable" queda fuera cuando el rango está activo. -#}
+<div class="filtrable" id="{{ id }}" data-filtrable{% if por_pagina %} data-por-pagina="{{ por_pagina }}"{% endif %}>
+  <fieldset class="filtrable__filtros" hidden>
+    <legend>Filtrar la tabla</legend>
+    <div class="filtrable__campos">
+    {%- for c in columnas %}
+      {%- set col = loop.index0 %}
+      {%- if c.filtro == "select" %}
+      {%- set vistos = [] %}
+      {%- for fila in filas %}
+        {%- set celda = fila[col] %}
+        {%- set v = celda.valor if celda is mapping else celda %}
+        {%- if v is not none and (v | string) not in vistos %}{% set _ = vistos.append(v | string) %}{% endif %}
+      {%- endfor %}
+      <div class="campo">
+        <label for="{{ id }}-f{{ col }}">{{ c.etiqueta_filtro or c.texto }}</label>
+        <select id="{{ id }}-f{{ col }}" data-col="{{ col }}" data-tipo="select">
+          <option value="">Todos</option>
+          {%- for v in vistos | sort(reverse=c.inverso) %}
+          <option>{{ v }}</option>
+          {%- endfor %}
+        </select>
+      </div>
+      {%- elif c.filtro == "rango" %}
+      <div class="campo">
+        <label for="{{ id }}-f{{ col }}d">{{ c.etiqueta_filtro or c.texto }}, desde{% if c.unidad %} ({{ c.unidad }}){% endif %}</label>
+        <input id="{{ id }}-f{{ col }}d" type="number" min="0" inputmode="decimal" data-col="{{ col }}" data-tipo="desde">
+      </div>
+      <div class="campo">
+        <label for="{{ id }}-f{{ col }}h">{{ c.etiqueta_filtro or c.texto }}, hasta{% if c.unidad %} ({{ c.unidad }}){% endif %}</label>
+        <input id="{{ id }}-f{{ col }}h" type="number" min="0" inputmode="decimal" data-col="{{ col }}" data-tipo="hasta">
+      </div>
+      {%- endif %}
+    {%- endfor %}
+    </div>
+    <p><button type="button" class="boton" data-accion="quitar">Quitar los filtros</button></p>
+  </fieldset>
+  <p class="filtrable__resultados nota" id="{{ id }}-resultados" role="status" aria-live="polite" aria-atomic="true">{{ filas | length }} filas.</p>
+  {{ tabla(id ~ "-tabla", titulo, columnas, filas, nota, ordenable=True) }}
+  <nav class="paginacion" aria-label="Paginación de la tabla" hidden></nav>
+</div>
+{%- endmacro %}
+
+{% macro buscador_concejo(id, concejos, etiqueta="Busca tu concejo", ayuda="Escribe el nombre y elige de la lista.") -%}
+{#- Campo con la lista de concejos (datalist) que lleva a su ficha. concejos: lista de {"nombre", "url"}; hay 78 en
+    diseno_asturias.concejos. Sin JavaScript queda la lista completa de enlaces; con js/buscador_concejo.js el
+    campo filtra esa lista, anuncia cuántos coinciden y el botón abre la ficha. -#}
+<div class="buscador" id="{{ id }}" data-buscador>
+  <form class="buscador__form" action="#{{ id }}-lista" method="get">
+    <label for="{{ id }}-campo">{{ etiqueta }}</label>
+    <p class="nota" id="{{ id }}-ayuda">{{ ayuda }}</p>
+    <div class="buscador__fila">
+      <input id="{{ id }}-campo" name="concejo" type="text" list="{{ id }}-opciones" autocomplete="off" aria-describedby="{{ id }}-ayuda {{ id }}-resultados">
+      <button type="submit" class="boton">Ir a la ficha</button>
+    </div>
+    <datalist id="{{ id }}-opciones">
+    {%- for c in concejos %}
+      <option value="{{ c.nombre }}" data-url="{{ c.url }}"></option>
+    {%- endfor %}
+    </datalist>
+  </form>
+  <p class="nota" id="{{ id }}-resultados" role="status" aria-live="polite" aria-atomic="true">{{ concejos | length }} concejos.</p>
+  <details class="buscador__lista" id="{{ id }}-lista"{% if concejos | length <= 12 %} open{% endif %}>
+    <summary>Ver la lista de los {{ concejos | length }} concejos</summary>
+    <ul>
+    {%- for c in concejos %}
+      <li><a href="{{ c.url }}">{{ c.nombre }}</a></li>
+    {%- endfor %}
+    </ul>
+  </details>
+</div>
+{%- endmacro %}
+
+{% macro mapa_coloreado(id, titulo, descripcion, concejos, cortes, unidad, fuente, fecha, caja="0 0 520 336", umbral_pequeno=None, nota_geometria=None, decimales=1) -%}
+{#- Mapa de concejos (SVG) con la tasa por habitante en 5 tramos: `cortes` son los 4 límites entre tramos, de menor a
+    mayor. concejos: lista de {"nombre", "poblacion", "valor", "d" (trazado SVG), "tx", "ty" (posición del número)};
+    `valor` None es "No evaluable". Cada concejo lleva el número de su tramo dentro (el color nunca va solo) y los de menos
+    de `umbral_pequeno` habitantes, borde discontinuo y un aviso. La tabla alternativa está ordenada de mayor a menor.
+    Geometría real: ver README (IGN, CC BY 4.0). -#}
+{%- set items = [] %}
+{%- for c in concejos %}
+  {%- set ns = namespace(t=0) %}
+  {%- if c.valor is not none %}
+    {%- set ns.t = 1 %}
+    {%- for corte in cortes %}{% if c.valor >= corte %}{% set ns.t = loop.index + 1 %}{% endif %}{% endfor %}
+  {%- endif %}
+  {%- set _ = items.append({"c": c, "t": ns.t, "peq": umbral_pequeno is not none and c.poblacion is not none and c.poblacion < umbral_pequeno}) %}
+{%- endfor %}
+{%- set evaluables = items | selectattr("t", "ne", 0) | sort(attribute="c.valor", reverse=true) | list %}
+{%- set sin_dato = items | selectattr("t", "eq", 0) | list %}
+{%- set pequenos = items | selectattr("peq") | list %}
+<figure class="grafico mapa" id="{{ id }}">
+  <figcaption>
+    <strong class="grafico__titulo" id="{{ id }}-titulo">{{ titulo }}</strong>
+    <span class="grafico__fuente">Fuente: {{ fuente }}. Datos a <time datetime="{{ fecha }}">{{ fecha }}</time>.</span>
+  </figcaption>
+  <p class="grafico__descripcion" id="{{ id }}-descripcion">{{ descripcion }}</p>
+  {%- if nota_geometria %}<p class="nota">{{ nota_geometria }}</p>{% endif %}
+  <div class="grafico__lienzo" role="img" aria-labelledby="{{ id }}-titulo {{ id }}-descripcion">
+    <svg viewBox="{{ caja }}" focusable="false">
+    {%- for i in items %}
+      <g class="tramo {{ 'tramo--' ~ i.t if i.t else 'tramo--nd' }}">
+        <path d="{{ i.c.d }}"{% if i.peq %} class="pequeno"{% endif %}><title>{{ i.c.nombre }}: {% if i.t %}{{ _n(i.c.valor, decimales) }} {{ unidad }}, tramo {{ i.t }}{% else %}no evaluable{% endif %}{% if i.peq %}; concejo pequeño{% endif %}</title></path>
+        <text x="{{ i.c.tx }}" y="{{ i.c.ty }}" text-anchor="middle" dominant-baseline="central">{{ i.t if i.t else "n/e" }}</text>
+      </g>
+    {%- endfor %}
+    </svg>
+  </div>
+  <ul class="leyenda" aria-label="Leyenda: tramos de {{ unidad }}">
+    <li><span class="muestra tramo tramo--1">1</span>Menos de {{ _n(cortes[0], decimales) }}</li>
+    {%- for corte in cortes %}
+    <li><span class="muestra tramo tramo--{{ loop.index + 1 }}">{{ loop.index + 1 }}</span>{% if loop.last %}{{ _n(corte, decimales) }} o más{% else %}De {{ _n(corte, decimales) }} a menos de {{ _n(cortes[loop.index], decimales) }}{% endif %}</li>
+    {%- endfor %}
+    <li><span class="muestra tramo tramo--nd">n/e</span>No evaluable</li>
+    {%- if pequenos %}<li><span class="muestra tramo tramo--nd pequeno-muestra"></span>Borde discontinuo: concejo pequeño</li>{% endif %}
+  </ul>
+  {%- if pequenos %}
+  {% call aviso("provisional", titulo="Concejos pequeños.") %}{{ pequenos | length }} concejos tienen menos de {{ _miles(umbral_pequeno) }} habitantes: con tan pocos vecinos, la tasa cambia mucho de un año a otro. Van con borde discontinuo y marcados en la tabla.{% endcall %}
+  {%- endif %}
+  <details class="grafico__datos">
+    <summary>Ver los datos en una tabla, de mayor a menor</summary>
+    {%- set filas = [] %}
+    {%- for i in evaluables + sin_dato %}
+      {%- set _ = filas.append([i.c.nombre ~ (" (pequeño)" if i.peq else ""),
+          {"valor": _miles(i.c.poblacion) if i.c.poblacion is not none else "", "orden": i.c.poblacion if i.c.poblacion is not none else 0},
+          none if i.t == 0 else {"valor": _n(i.c.valor, decimales), "orden": i.c.valor},
+          none if i.t == 0 else i.t]) %}
+    {%- endfor %}
+    {{ tabla(id ~ "-tabla", titulo ~ ": datos",
+        [{"texto": "Concejo"}, {"texto": "Población", "num": true, "unidad": "habitantes"}, {"texto": "Tasa", "num": true, "unidad": unidad}, {"texto": "Tramo", "num": true}],
+        filas) }}
+  </details>
+</figure>
+{%- endmacro %}
+
+{% macro puntos_por_tramo(id, titulo, descripcion, tramos, minimo, maximo, bandas, unidad, fuente, fecha) -%}
+{#- Diagrama de puntos: una fila por tramo de población y un punto por concejo en un eje común. Los empates (mismo valor)
+    se apilan. Cada fila dice "X de Y evaluables". tramos: lista de {"nombre", "puntos": [{"nombre", "valor"}]}, con valor
+    None para "No evaluable". bandas: lista de {"desde", "hasta", "nombre"} que sombrean el eje. Lleva tabla alternativa. -#}
+{%- set filas_plan = [] %}
+{%- set tope = namespace(apilado=1) %}
+{%- for t in tramos %}
+  {%- set cuenta = {} %}
+  {%- set puntos = [] %}
+  {%- set valores = [] %}
+  {%- set rep = namespace(n=0) %}
+  {%- for p in t.puntos | rejectattr("valor", "none") | sort(attribute="valor") %}
+    {%- set clave = p.valor | string %}
+    {%- set k = cuenta.get(clave, 0) %}
+    {%- set _ = cuenta.update({clave: k + 1}) %}
+    {%- if k == 1 %}{% set rep.n = rep.n + 1 %}{% endif %}
+    {%- if k + 1 > tope.apilado %}{% set tope.apilado = k + 1 %}{% endif %}
+    {%- set _ = valores.append(p.valor) %}
+    {%- set _ = puntos.append({"p": p, "k": k, "x": (p.valor - minimo) / (maximo - minimo) * 100}) %}
+  {%- endfor %}
+  {%- set n = valores | length %}
+  {%- set mediana = none if n == 0 else (valores[n // 2] if n % 2 else (valores[n // 2 - 1] + valores[n // 2]) / 2) %}
+  {%- set _ = filas_plan.append({"t": t, "puntos": puntos, "n": n, "total": t.puntos | length, "mediana": mediana, "rep": rep.n,
+      "min": valores[0] if n else none, "max": valores[-1] if n else none}) %}
+{%- endfor %}
+<figure class="grafico puntos" id="{{ id }}">
+  <figcaption>
+    <strong class="grafico__titulo" id="{{ id }}-titulo">{{ titulo }}</strong>
+    <span class="grafico__fuente">Fuente: {{ fuente }}. Datos a <time datetime="{{ fecha }}">{{ fecha }}</time>.</span>
+  </figcaption>
+  <p class="grafico__descripcion" id="{{ id }}-descripcion">{{ descripcion }}</p>
+  <div class="grafico__lienzo" role="img" aria-labelledby="{{ id }}-titulo {{ id }}-descripcion">
+    <div class="puntos__bandas">
+      {%- for b in bandas %}
+      <span class="puntos__banda-nombre" style="left: {{ '%.2f' | format((b.desde - minimo) / (maximo - minimo) * 100) }}%; width: {{ '%.2f' | format((b.hasta - b.desde) / (maximo - minimo) * 100) }}%">{{ b.nombre }}</span>
+      {%- endfor %}
+    </div>
+    <ol class="puntos__filas">
+    {%- for f in filas_plan %}
+      <li class="puntos__fila">
+        <p class="puntos__nombre">{{ f.t.nombre }} <span class="nota">{{ f.n }} de {{ f.total }} evaluables</span></p>
+        <div class="puntos__pista" style="height: {{ '%.1f' | format(0.9 * tope.apilado + 0.6) }}rem">
+          {%- for b in bandas %}
+          <span class="puntos__banda{% if loop.index0 is odd %} puntos__banda--par{% endif %}" style="left: {{ '%.2f' | format((b.desde - minimo) / (maximo - minimo) * 100) }}%; width: {{ '%.2f' | format((b.hasta - b.desde) / (maximo - minimo) * 100) }}%"></span>
+          {%- endfor %}
+          {%- if f.mediana is not none %}<span class="puntos__mediana" style="left: {{ '%.2f' | format((f.mediana - minimo) / (maximo - minimo) * 100) }}%"></span>{% endif %}
+          {%- for q in f.puntos %}
+          <span class="puntos__punto" style="left: {{ '%.2f' | format(q.x) }}%; bottom: {{ '%.1f' | format(0.3 + 0.9 * q.k) }}rem"></span>
+          {%- endfor %}
+        </div>
+      </li>
+    {%- endfor %}
+    </ol>
+    <p class="puntos__escala nota"><span>{{ _n(minimo, 0) }}</span><span>{{ unidad }}</span><span>{{ _n(maximo, 0) }}</span></p>
+    <p class="nota">Cada punto es un concejo. Los concejos con el mismo valor se apilan. La raya vertical marca la mediana del tramo.</p>
+  </div>
+  <details class="grafico__datos">
+    <summary>Ver los datos en una tabla</summary>
+    {%- set filas = [] %}
+    {%- for f in filas_plan %}
+      {%- set _ = filas.append([f.t.nombre, {"valor": f.n ~ " de " ~ f.total, "orden": f.n},
+          none if f.n == 0 else {"valor": _n(f.min, 1), "orden": f.min},
+          none if f.n == 0 else {"valor": _n(f.mediana, 1), "orden": f.mediana},
+          none if f.n == 0 else {"valor": _n(f.max, 1), "orden": f.max},
+          {"valor": f.rep, "orden": f.rep}]) %}
+    {%- endfor %}
+    {{ tabla(id ~ "-tabla", titulo ~ ": datos",
+        [{"texto": "Tramo de población"}, {"texto": "Evaluables", "num": true}, {"texto": "Mínimo", "num": true, "unidad": unidad}, {"texto": "Mediana", "num": true, "unidad": unidad}, {"texto": "Máximo", "num": true, "unidad": unidad}, {"texto": "Valores repetidos", "num": true}],
+        filas) }}
+  </details>
+</figure>
+{%- endmacro %}
+
+{% macro linea_temporal(id, titulo, eventos, nivel=2) -%}
+{#- Línea temporal como lista ordenada: fecha, hecho y fuente de cada suceso, en el orden en que los des.
+    eventos: lista de {"fecha" (ISO), "fecha_texto" (opcional), "hecho", "fuente", "url" (opcional)}. -#}
+<section class="linea-temporal" id="{{ id }}" aria-labelledby="{{ id }}-titulo">
+  <h{{ nivel }} id="{{ id }}-titulo">{{ titulo }}</h{{ nivel }}>
+  <ol class="linea-temporal__lista">
+  {%- for e in eventos %}
+    <li>
+      <p class="linea-temporal__fecha"><time datetime="{{ e.fecha }}">{{ e.fecha_texto or e.fecha }}</time></p>
+      <p class="linea-temporal__hecho">{{ e.hecho }}</p>
+      <p class="linea-temporal__fuente nota">{% if e.fuente %}Fuente: {% if e.url %}<a href="{{ e.url }}">{{ e.fuente }}</a>{% else %}{{ e.fuente }}{% endif %}{% else %}Fuente no indicada{% endif %}</p>
+    </li>
+  {%- endfor %}
+  </ol>
+</section>
+{%- endmacro %}
+
+{% macro resumen_claro(id, que_muestra, cifra, cifra_texto, actualizado, fuente, fuente_url=None, titulo="En pocas palabras", nivel=2, ia=False, revisado_por=None) -%}
+{#- Resumen en lenguaje claro para poner encima de un gráfico: qué muestra, cifra clave, fecha de actualización y fuente.
+    Si el texto lo ha redactado una IA, pasa ia=True y la etiqueta sale sola. -#}
+<section class="resumen-claro" id="{{ id }}" aria-labelledby="{{ id }}-titulo">
+  <h{{ nivel }} id="{{ id }}-titulo">{{ titulo }}</h{{ nivel }}>
+  <dl>
+    <div><dt>Qué muestra</dt><dd>{{ que_muestra }}</dd></div>
+    <div><dt>Cifra clave</dt><dd><strong class="resumen-claro__cifra">{{ cifra }}</strong> {{ cifra_texto }}</dd></div>
+    <div><dt>Actualizado</dt><dd><time datetime="{{ actualizado }}">{{ actualizado }}</time></dd></div>
+    <div><dt>Fuente</dt><dd>{% if fuente_url %}<a href="{{ fuente_url }}">{{ fuente }}</a>{% else %}{{ fuente }}{% endif %}</dd></div>
+  </dl>
+  {%- if ia %}<p>{{ etiqueta_ia(revisado_por) }}</p>{% endif %}
+</section>
+{%- endmacro %}
+
+{% macro datos_descarga(id, actualizado, responsable, licencia, diccionario_url, csv_url=None, json_url=None, licencia_url=None, csv_tamano=None, json_tamano=None, titulo="Datos", nivel=2, nota=None) -%}
+{#- Bloque "Datos": enlaces a los ficheros CSV y JSON, fecha de actualización, responsable, licencia y diccionario de datos. -#}
+<section class="datos-descarga" id="{{ id }}" aria-labelledby="{{ id }}-titulo">
+  <h{{ nivel }} id="{{ id }}-titulo">{{ titulo }}</h{{ nivel }}>
+  {%- if nota %}<p>{{ nota }}</p>{% endif %}
+  <ul class="datos-descarga__formatos">
+  {%- if csv_url %}
+    <li><a class="boton" href="{{ csv_url }}" download>Descargar en CSV</a>{% if csv_tamano %} <span class="nota">{{ csv_tamano }}</span>{% endif %}</li>
+  {%- endif %}
+  {%- if json_url %}
+    <li><a class="boton" href="{{ json_url }}" download>Descargar en JSON</a>{% if json_tamano %} <span class="nota">{{ json_tamano }}</span>{% endif %}</li>
+  {%- endif %}
+  </ul>
+  <dl class="datos-descarga__meta">
+    <div><dt>Actualizado</dt><dd><time datetime="{{ actualizado }}">{{ actualizado }}</time></dd></div>
+    <div><dt>Responsable</dt><dd>{{ responsable }}</dd></div>
+    <div><dt>Licencia</dt><dd>{% if licencia_url %}<a href="{{ licencia_url }}">{{ licencia }}</a>{% else %}{{ licencia }}{% endif %}</dd></div>
+    <div><dt>Diccionario de datos</dt><dd><a href="{{ diccionario_url }}">Qué significa cada columna</a></dd></div>
+  </dl>
+</section>
 {%- endmacro %}
 
 {% macro pie(edicion, generado, metodologia_url="/metodologia/", quienes_url="/quienes-somos/", licencia_datos="CC BY 4.0", licencia_datos_url="https://creativecommons.org/licenses/by/4.0/deed.es", licencia_codigo="MIT", version_metodologia=None) -%}

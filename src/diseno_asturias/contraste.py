@@ -55,6 +55,9 @@ PARES_TEXTO = [
     ("--estado-cumple", "--blanco"), ("--estado-parcial", "--blanco"),
     ("--estado-no-cumple", "--blanco"),
     ("--blanco", "--tinta"),  # texto del enlace "saltar al contenido"
+    # Número del tramo en cada concejo del mapa (tinta sobre claros, blanco sobre oscuros)
+    ("--tinta", "--sec-1"), ("--tinta", "--sec-3"), ("--tinta", "--sec-4"),
+    ("--blanco", "--sec-5"), ("--blanco", "--sec-7"),
 ]
 
 PARES_GRAFICO = [
@@ -67,4 +70,5 @@ PARES_GRAFICO = [
     ("--tinta-suave", "--blanco"),
     *[(f"--serie-{n}", fondo) for n in range(1, 9) for fondo in ("--papel", "--blanco")],
     ("--sec-6", "--papel"), ("--sec-7", "--papel"),
+    ("--serie-1", "--fila"),  # puntos del diagrama sobre las bandas
 ]

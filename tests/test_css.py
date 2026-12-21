@@ -42,8 +42,10 @@ def test_peso_css_bajo_presupuesto(ruta_css):
 def test_tokens_usados_existen(ruta_css):
     definidos = set(re.findall(r"(--[\w-]+)\s*:", (ruta_css / "tokens.css").read_text()))
     for f in _css(ruta_css):
-        for usado in re.findall(r"var\((--[\w-]+)", f.read_text(encoding="utf-8")):
-            assert usado in definidos, (f.name, usado)
+        texto = f.read_text(encoding="utf-8")
+        locales = set(re.findall(r"(--[\w-]+)\s*:", texto)) if f.name == "componentes.css" else set()
+        for usado in re.findall(r"var\((--[\w-]+)", texto):
+            assert usado in definidos | locales, (f.name, usado)
     assert tokens()
 
 
