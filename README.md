@@ -74,7 +74,7 @@ Para desarrollar el propio diseño: `pip install -e ".[dev]"`, y `ruff check . &
 
 | `tabla_filtrable(id, titulo, columnas, filas, nota, por_pagina)` | Tabla con filtros (año, entidad, materia, rango de importe) y orden. Sin JS se ven todas las filas; con `js/tabla_filtrable.js` filtra, ordena, pagina y anuncia el número de filas con `aria-live` |
 | `buscador_concejo(id, concejos, ...)` | Campo con lista (datalist) de los 78 concejos que lleva a su ficha; la lista de enlaces funciona sin JS (`js/buscador_concejo.js` la mejora) |
-| `mapa_coloreado(id, titulo, descripcion, concejos, cortes, unidad, fuente, fecha, ...)` | Mapa SVG con la tasa por habitante en 5 tramos, leyenda en lista, tabla alternativa ordenada y aviso de concejos pequeños |
+| `mapa_coloreado(id, titulo, descripcion, concejos, cortes, unidad, fuente, fecha, ...)` | Mapa SVG de los 78 concejos (`geometria="real"` o `"teselas"`) con la tasa por habitante en 5 clases, cada concejo como elemento de lista con nombre accesible, atribución del IGN a pie de mapa, leyenda en lista, tabla alternativa ordenada y aviso de concejos pequeños |
 | `puntos_por_tramo(id, titulo, descripcion, tramos, minimo, maximo, bandas, unidad, fuente, fecha)` | Diagrama de puntos por tramo de población con bandas, empates apilados, mediana y "X de Y evaluables" |
 | `linea_temporal(id, titulo, eventos)` | Lista ordenada con fecha, hecho y fuente |
 | `resumen_claro(id, que_muestra, cifra, cifra_texto, actualizado, fuente, ...)` | Resumen en lenguaje claro para poner encima de un gráfico |
@@ -86,12 +86,43 @@ de puntos formatean con coma decimal y punto de millares, sin filtros propios.
 
 ### Geometría real del mapa
 
-Las historias y la demostración usan una geometría FICTICIA (una rejilla irregular de 78 celdas que no
-se parece al territorio). Para un mapa real hace falta la geometría de los concejos: la del IGN
-(Centro de Descargas del CNIG, "Límites municipales, provinciales y autonómicos", CC BY 4.0, con
-atribución "© Instituto Geográfico Nacional de España"). Se simplifica una vez (por ejemplo con
-`mapshaper -simplify 5%`), se proyecta a coordenadas de SVG y se pasa a cada concejo como `d`, `tx` y
-`ty`. Comprueba la licencia y la atribución de la versión descargada antes de publicar.
+`mapa_coloreado` lleva dos geometrías de los 78 concejos, con código INE de 33001 a 33078:
+
+* `geometria="real"`: los límites oficiales del IGN simplificados (52 KB). Es una obra derivada.
+* `geometria="teselas"`: un cuadrado por concejo en una rejilla de 16 columnas por 6 filas (11 KB),
+  útil porque los concejos tienen áreas muy distintas. Se coloca a partir de los centroides reales
+  con recocido simulado, de modo que 156 de los 186 pares de concejos vecinos quedan en celdas
+  contiguas (lado o esquina). No hay dos concejos en la misma celda.
+
+Cada concejo se pasa como `{"codigo_ine", "poblacion", "valor", "url"}`; el trazado y el nombre salen del
+paquete (`diseno_asturias.geometria.cargar("real")`). Con `url`, el concejo es un enlace. Sin
+`geometria`, el macro acepta trazados propios (`nombre`, `d`, `tx`, `ty`). Una *clase* es una banda de
+valor (de 1 a 5); *tramo* se reserva para los tramos de población.
+
+**Fuente y licencia.** Servicio WFS INSPIRE "Unidades administrativas de España" del Instituto Geográfico
+Nacional (producto "Límites municipales, provinciales y autonómicos", BDLJE), licencia CC BY 4.0,
+descargado el 21 de diciembre de 2026. La licencia del IGN
+(<https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf>) exige, para una obra derivada,
+mostrar "a pie de mapa" la fórmula «Obra derivada de <identificador del producto> <fecha> CC-BY 4.0
+<atribución de productores>». Con los valores de la tabla de productos
+(<http://www.scne.es/productos.html>) es:
+
+> Obra derivada de BDLJE Continua CC-BY 4.0 ign.es
+
+El macro la imprime a pie de mapa, con `ign.es` como enlace, y una prueba falla si falta. El texto de la
+licencia citado, la tabla de fuentes y el procedimiento completo están en
+`src/diseno_asturias/geo/LEEME.md`.
+
+**Regenerar** (necesita `shapely` y `pyproj`, que no son dependencias del paquete; el fichero bruto de
+4 MB se descarga a una carpeta fuera de git, con una sola petición):
+
+```sh
+python -m venv /tmp/geo && /tmp/geo/bin/pip install shapely pyproj
+/tmp/geo/bin/python scripts/geometria.py --bruto /tmp/ign-bruto
+```
+
+El script documenta la fuente, los parámetros (proyección ETRS89 / UTM 30N, simplificación de 250 m con
+`shapely.coverage_simplify`, que no deja huecos ni solapes) y el algoritmo de las teselas.
 
 El proyecto no redefine tokens. Si necesita uno nuevo, se pide en este repo. Lo propio va en un
 `estilo-local.css`.

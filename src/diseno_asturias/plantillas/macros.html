@@ -267,14 +267,25 @@
 </div>
 {%- endmacro %}
 
-{% macro mapa_coloreado(id, titulo, descripcion, concejos, cortes, unidad, fuente, fecha, caja="0 0 520 336", umbral_pequeno=None, nota_geometria=None, decimales=1) -%}
-{#- Mapa de concejos (SVG) con la tasa por habitante en 5 tramos: `cortes` son los 4 límites entre tramos, de menor a
-    mayor. concejos: lista de {"nombre", "poblacion", "valor", "d" (trazado SVG), "tx", "ty" (posición del número)};
-    `valor` None es "No evaluable". Cada concejo lleva el número de su tramo dentro (el color nunca va solo) y los de menos
-    de `umbral_pequeno` habitantes, borde discontinuo y un aviso. La tabla alternativa está ordenada de mayor a menor.
-    Geometría real: ver README (IGN, CC BY 4.0). -#}
+{% macro mapa_coloreado(id, titulo, descripcion, concejos, cortes, unidad, fuente, fecha, caja="0 0 520 336", umbral_pequeno=None, nota_geometria=None, decimales=1, geometria=None) -%}
+{#- Mapa de concejos (SVG) con la tasa por habitante en 5 clases: `cortes` son los 4 límites entre clases, de menor a
+    mayor. (Una "clase" es una banda de valor; "tramo" queda para los tramos de población.)
+    geometria="real" (límites del IGN) o "teselas" (un cuadrado por concejo): concejos es una lista de {"codigo_ine",
+    "poblacion", "valor", "url" opcional}; el trazado y el nombre salen de la geometría del paquete (33001 a 33078) y el
+    pie de mapa lleva la atribución del IGN. Sin `geometria`, cada concejo trae su propio {"nombre", "d" (trazado SVG),
+    "tx", "ty" (posición del número)} y la caja va en `caja`. `valor` None es "No evaluable". Cada concejo lleva el
+    número de su clase dentro (el color nunca va solo) y los de menos de `umbral_pequeno` habitantes, borde discontinuo y
+    un aviso. Cada concejo es un elemento de lista con nombre accesible (nombre, valor y clase), no una imagen; con `url`
+    es un enlace. La tabla alternativa está ordenada de mayor a menor. -#}
+{%- set g = geometria_concejos(geometria) if geometria else none %}
 {%- set items = [] %}
-{%- for c in concejos %}
+{%- for c0 in concejos %}
+  {%- if g %}
+    {%- set gc = g.concejos[c0.codigo_ine] %}
+    {%- set c = {"nombre": gc.nombre, "poblacion": c0.get("poblacion"), "valor": c0.get("valor"), "url": c0.get("url"), "d": gc.d, "tx": gc.tx, "ty": gc.ty} %}
+  {%- else %}
+    {%- set c = c0 %}
+  {%- endif %}
   {%- set ns = namespace(t=0) %}
   {%- if c.valor is not none %}
     {%- set ns.t = 1 %}
@@ -285,30 +296,38 @@
 {%- set evaluables = items | selectattr("t", "ne", 0) | sort(attribute="c.valor", reverse=true) | list %}
 {%- set sin_dato = items | selectattr("t", "eq", 0) | list %}
 {%- set pequenos = items | selectattr("peq") | list %}
-<figure class="grafico mapa" id="{{ id }}">
+<figure class="grafico mapa{% if geometria %} mapa--{{ geometria }}{% endif %}" id="{{ id }}">
   <figcaption>
     <strong class="grafico__titulo" id="{{ id }}-titulo">{{ titulo }}</strong>
     <span class="grafico__fuente">Fuente: {{ fuente }}. Datos a <time datetime="{{ fecha }}">{{ fecha }}</time>.</span>
   </figcaption>
   <p class="grafico__descripcion" id="{{ id }}-descripcion">{{ descripcion }}</p>
   {%- if nota_geometria %}<p class="nota">{{ nota_geometria }}</p>{% endif %}
-  <div class="grafico__lienzo" role="img" aria-labelledby="{{ id }}-titulo {{ id }}-descripcion">
-    <svg viewBox="{{ caja }}" focusable="false">
+  <div class="grafico__lienzo"{% if geometria %} role="region" aria-label="Mapa de concejos, se desplaza en horizontal en pantallas estrechas" tabindex="0"{% endif %}>
+    <svg viewBox="{{ g.caja if g else caja }}" focusable="false" role="group" aria-labelledby="{{ id }}-titulo {{ id }}-descripcion">
+    <g role="list">
     {%- for i in items %}
-      <g class="tramo {{ 'tramo--' ~ i.t if i.t else 'tramo--nd' }}">
-        <path d="{{ i.c.d }}"{% if i.peq %} class="pequeno"{% endif %}><title>{{ i.c.nombre }}: {% if i.t %}{{ _n(i.c.valor, decimales) }} {{ unidad }}, tramo {{ i.t }}{% else %}no evaluable{% endif %}{% if i.peq %}; concejo pequeño{% endif %}</title></path>
-        <text x="{{ i.c.tx }}" y="{{ i.c.ty }}" text-anchor="middle" dominant-baseline="central">{{ i.t if i.t else "n/e" }}</text>
+      {%- set etiqueta = i.c.nombre ~ ": " ~ ((_n(i.c.valor, decimales) ~ " " ~ unidad ~ ", clase " ~ i.t) if i.t else "no evaluable") ~ ("; concejo pequeño" if i.peq else "") %}
+      <g role="listitem" class="clase {{ 'clase--' ~ i.t if i.t else 'clase--nd' }}"{% if not i.c.url %} aria-label="{{ etiqueta }}"{% endif %}>
+        {%- if i.c.url %}<a href="{{ i.c.url }}" aria-label="{{ etiqueta }}">{% endif %}
+        <path d="{{ i.c.d }}"{% if i.peq %} class="pequeno"{% endif %}{% if not i.c.url %} aria-hidden="true"{% endif %}><title>{{ etiqueta }}</title></path>
+        <text x="{{ i.c.tx }}" y="{{ i.c.ty }}" text-anchor="middle" dominant-baseline="central" aria-hidden="true">{{ i.t if i.t else "n/e" }}</text>
+        {%- if i.c.url %}</a>{% endif %}
       </g>
     {%- endfor %}
+    </g>
     </svg>
   </div>
-  <ul class="leyenda" aria-label="Leyenda: tramos de {{ unidad }}">
-    <li><span class="muestra tramo tramo--1">1</span>Menos de {{ _n(cortes[0], decimales) }}</li>
+  {%- if g %}
+  <p class="grafico__atribucion">{{ g.atribucion | replace(" ign.es", "") }} <a href="{{ g.atribucion_url }}">ign.es</a>. {{ g.nota_derivada }}</p>
+  {%- endif %}
+  <ul class="leyenda" aria-label="Leyenda: clases de {{ unidad }}">
+    <li><span class="muestra clase clase--1">1</span>Clase 1: menos de {{ _n(cortes[0], decimales) }}</li>
     {%- for corte in cortes %}
-    <li><span class="muestra tramo tramo--{{ loop.index + 1 }}">{{ loop.index + 1 }}</span>{% if loop.last %}{{ _n(corte, decimales) }} o más{% else %}De {{ _n(corte, decimales) }} a menos de {{ _n(cortes[loop.index], decimales) }}{% endif %}</li>
+    <li><span class="muestra clase clase--{{ loop.index + 1 }}">{{ loop.index + 1 }}</span>Clase {{ loop.index + 1 }}: {% if loop.last %}{{ _n(corte, decimales) }} o más{% else %}de {{ _n(corte, decimales) }} a menos de {{ _n(cortes[loop.index], decimales) }}{% endif %}</li>
     {%- endfor %}
-    <li><span class="muestra tramo tramo--nd">n/e</span>No evaluable</li>
-    {%- if pequenos %}<li><span class="muestra tramo tramo--nd pequeno-muestra"></span>Borde discontinuo: concejo pequeño</li>{% endif %}
+    <li><span class="muestra clase clase--nd">n/e</span>No evaluable</li>
+    {%- if pequenos %}<li><span class="muestra clase clase--nd pequeno-muestra"></span>Borde discontinuo: concejo pequeño</li>{% endif %}
   </ul>
   {%- if pequenos %}
   {% call aviso("provisional", titulo="Concejos pequeños.") %}{{ pequenos | length }} concejos tienen menos de {{ _miles(umbral_pequeno) }} habitantes: con tan pocos vecinos, la tasa cambia mucho de un año a otro. Van con borde discontinuo y marcados en la tabla.{% endcall %}
@@ -323,7 +342,7 @@
           none if i.t == 0 else i.t]) %}
     {%- endfor %}
     {{ tabla(id ~ "-tabla", titulo ~ ": datos",
-        [{"texto": "Concejo"}, {"texto": "Población", "num": true, "unidad": "habitantes"}, {"texto": "Tasa", "num": true, "unidad": unidad}, {"texto": "Tramo", "num": true}],
+        [{"texto": "Concejo"}, {"texto": "Población", "num": true, "unidad": "habitantes"}, {"texto": "Valor", "num": true, "unidad": unidad}, {"texto": "Clase", "num": true}],
         filas) }}
   </details>
 </figure>

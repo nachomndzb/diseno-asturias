@@ -116,18 +116,31 @@ select, input[type="text"], input[type="number"] { width: 100%; min-height: var(
 .buscador__lista ul { columns: 14rem; padding-left: var(--e-4); }
 .buscador__lista li { padding: var(--e-1) 0; break-inside: avoid; }
 
-/* Mapa coloreado: el tramo va en el número y en el color; leyenda y tabla dicen lo mismo */
-.tramo { --c: var(--no-evaluable-fondo); --tc: var(--tinta); }
-.tramo--1 { --c: var(--sec-1); }
-.tramo--2 { --c: var(--sec-3); }
-.tramo--3 { --c: var(--sec-4); }
-.tramo--4 { --c: var(--sec-5); --tc: var(--blanco); }
-.tramo--5 { --c: var(--sec-7); --tc: var(--blanco); }
+/* Mapa coloreado: la clase (banda de valor) va en el número y en el color; leyenda y tabla dicen lo mismo.
+   "tramo" se reserva para los tramos de población; .tramo--N sigue como alias de .clase--N. */
+.clase, .tramo { --c: var(--no-evaluable-fondo); --tc: var(--tinta); }
+.clase--1, .tramo--1 { --c: var(--sec-1); }
+.clase--2, .tramo--2 { --c: var(--sec-3); }
+.clase--3, .tramo--3 { --c: var(--sec-4); }
+.clase--4, .tramo--4 { --c: var(--sec-5); --tc: var(--blanco); }
+.clase--5, .tramo--5 { --c: var(--sec-7); --tc: var(--blanco); }
 .mapa svg { display: block; width: 100%; height: auto; max-height: 34rem; }
-.mapa path { fill: var(--c); stroke: var(--blanco); stroke-width: 1.5; }
+.mapa path { fill: var(--c); fill-rule: evenodd; stroke: var(--blanco); stroke-width: 1.5; }
 .mapa path.pequeno { stroke: var(--tinta); stroke-width: 2.5; stroke-dasharray: 5 3; }
-.mapa .tramo--4 path.pequeno, .mapa .tramo--5 path.pequeno { stroke: var(--blanco); }
+.mapa .clase--4 path.pequeno, .mapa .clase--5 path.pequeno { stroke: var(--blanco); }
 .mapa text { fill: var(--tc); font: 700 16px var(--fuente-texto); pointer-events: none; }
+.mapa a { outline: none; }
+.mapa a:focus-visible path { stroke: var(--foco); stroke-width: 3; }
+/* Geometría real y teselas: el lienzo se desplaza en horizontal antes de que algo quede ilegible.
+   Cada tesela mide 38 unidades de 640: a 440 px de ancho son 26 px (mínimo de objetivo 24 px). */
+.mapa--real .grafico__lienzo, .mapa--teselas .grafico__lienzo { overflow-x: auto; }
+.mapa--real .grafico__lienzo svg, .mapa--teselas .grafico__lienzo svg { max-height: none; }
+.mapa--real .grafico__lienzo svg { min-width: 640px; }
+.mapa--teselas .grafico__lienzo svg { min-width: 440px; }
+.mapa--real path { stroke-width: 0.7; }
+.mapa--real path.pequeno { stroke-width: 1.1; stroke-dasharray: 3 2; }
+.mapa--real text { font-size: 8px; }
+.grafico__atribucion { margin: var(--e-2) 0 0; font-size: var(--t-1); color: var(--tinta-suave); }
 .leyenda { list-style: none; margin: var(--e-3) 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--e-1) var(--e-4); font-size: var(--t-1); }
 .leyenda li { display: flex; align-items: center; gap: var(--e-2); }
 .muestra { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 2.4rem; height: 1.5rem; font-weight: 700; color: var(--tc); background: var(--c); border: 1px solid var(--tinta-suave); }

@@ -50,13 +50,13 @@ def test_buscador_tiene_los_78_enlaces_y_opciones(entorno):
     assert 'list="buscador-78-opciones"' in h and "<label" in h
 
 
-def test_mapa_tramos_leyenda_y_aviso(entorno):
+def test_mapa_clases_leyenda_y_aviso(entorno):
     h = html(entorno, "mapa_coloreado", "completo")
-    assert h.count('<g class="tramo ') == 78
+    assert h.count('<g role="listitem" class="clase ') == 78
     for t in range(1, 6):
-        assert f"tramo--{t}" in h
+        assert f"clase--{t}" in h
     assert "n/e" in h and "Concejos pequeños." in h and 'class="leyenda"' in h
-    assert "Geometría FICTICIA" in h
+    assert "FICTICIOS" in h and "Obra derivada de BDLJE Continua" in h
     assert "Concejos pequeños." not in html(entorno, "mapa_coloreado", "sin_aviso")
     # la tabla alternativa va de mayor a menor y deja los "No evaluable" al final
     valores = [float(v.replace(",", ".")) for v in re.findall(r'<td class="num" data-orden="[\d.]+">([\d,]+)</td>\s*<td class="num">\d</td>', h)]

@@ -1,20 +1,28 @@
 componente: mapa_coloreado
 titulo: Mapa coloreado
-descripcion: Mapa de concejos en SVG con la tasa por habitante en 5 tramos. Cada concejo lleva dentro el número de su tramo, de modo que el color nunca va solo; la leyenda es una lista, la tabla alternativa va ordenada de mayor a menor y los concejos pequeños se avisan. La geometría de estas historias es FICTICIA (una rejilla irregular); la real se saca del IGN, ver README.
+descripcion: Mapa de los 78 concejos en SVG con la tasa por habitante en 5 clases (bandas de valor). Cada concejo lleva dentro el número de su clase, de modo que el color nunca va solo, y es un elemento de lista con nombre accesible, no una imagen. La leyenda es una lista, la tabla alternativa va ordenada de mayor a menor y los concejos pequeños se avisan. Con geometria real usa los límites del IGN (obra derivada, atribución a pie de mapa); con teselas, un cuadrado por concejo. Los VALORES de estas historias son FICTICIOS.
 variantes:
   - nombre: completo
-    descripcion: 78 celdas FICTICIAS, 3 sin dato y los concejos de menos de 1.000 habitantes con borde discontinuo y aviso.
+    descripcion: Límites reales de los 78 concejos con valores FICTICIOS, 3 sin dato y los concejos de menos de 1.000 habitantes con borde discontinuo y aviso.
     argumentos: &mapa
       id: mapa-completo
       titulo: Ayudas por habitante FICTICIAS
-      descripcion: Mapa de 78 concejos FICTICIOS pintados en cinco tramos de ayudas por mil habitantes. Los datos son inventados. La tabla de debajo da el valor de cada uno, de mayor a menor.
-      nota_geometria: Geometría FICTICIA de prueba. No representa el territorio real.
+      descripcion: Mapa de los 78 concejos pintados en cinco clases de ayudas por habitante. Los límites son reales, pero los valores son inventados. La tabla de debajo da el valor de cada concejo, de mayor a menor.
+      nota_geometria: Valores FICTICIOS de prueba. Solo los límites del mapa son reales.
+      geometria: real
       concejos: {"@ejemplo": mapa_concejos}
       cortes: {"@ejemplo": mapa_cortes}
       unidad: euros por habitante
       fuente: Datos FICTICIOS de ejemplo
       fecha: "2099-01-15"
       umbral_pequeno: 1000
+  - nombre: teselas
+    descripcion: La misma información en una rejilla de teselas, un cuadrado por concejo, para que los concejos pequeños se vean tan grandes como los demás.
+    argumentos:
+      <<: *mapa
+      id: mapa-teselas
+      geometria: teselas
+      descripcion: Rejilla de 78 teselas, una por concejo, colocadas según su posición real, pintadas en cinco clases de ayudas por habitante. Los valores son inventados.
   - nombre: sin_aviso
     descripcion: Sin umbral de concejo pequeño, no hay aviso ni borde discontinuo.
     argumentos:
