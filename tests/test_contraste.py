@@ -3,34 +3,7 @@
 import pytest
 from conftest import contraste
 
-TEXTO = 4.5  # WCAG 1.4.3
-GRAFICO = 3.0  # WCAG 1.4.11 (foco, bordes, gráficos)
-
-PARES_TEXTO = [
-    ("--tinta", "--papel"), ("--tinta", "--blanco"), ("--tinta-suave", "--papel"),
-    ("--tinta-suave", "--blanco"), ("--tinta-suave", "--fila"), ("--tinta-suave", "--no-evaluable-fondo"),
-    ("--acento", "--papel"), ("--blanco", "--acento"),
-    ("--enlace", "--papel"), ("--enlace", "--blanco"), ("--enlace-visitado", "--papel"),
-    ("--enlace-visitado", "--blanco"), ("--tinta", "--fila"),
-    ("--aviso-texto", "--aviso-fondo"), ("--ia-texto", "--ia-fondo"),
-    ("--ficticio-texto", "--ficticio-fondo"),
-    ("--no-evaluable-texto", "--no-evaluable-fondo"), ("--no-evaluable-texto", "--blanco"),
-    ("--estado-cumple", "--blanco"), ("--estado-parcial", "--blanco"),
-    ("--estado-no-cumple", "--blanco"),
-    ("--blanco", "--tinta"),  # texto del enlace "saltar al contenido"
-]
-
-PARES_GRAFICO = [
-    ("--foco", "--papel"), ("--foco", "--blanco"), ("--foco", "--fila"),
-    ("--foco-inverso", "--acento"),
-    ("--aviso-borde", "--papel"), ("--aviso-borde", "--aviso-fondo"),
-    ("--ia-borde", "--papel"), ("--ia-borde", "--ia-fondo"),
-    ("--ficticio-borde", "--papel"), ("--ficticio-borde", "--ficticio-fondo"),
-    ("--no-evaluable", "--blanco"), ("--no-evaluable", "--no-evaluable-fondo"),
-    ("--tinta-suave", "--blanco"),
-    *[(f"--serie-{n}", fondo) for n in range(1, 9) for fondo in ("--papel", "--blanco")],
-    ("--sec-6", "--papel"), ("--sec-7", "--papel"),
-]
+from diseno_asturias.contraste import GRAFICO, PARES_GRAFICO, PARES_TEXTO, TEXTO
 
 
 @pytest.mark.parametrize(("fg", "bg"), PARES_TEXTO)

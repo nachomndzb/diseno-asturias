@@ -4,4 +4,42 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 # Diseño Asturias
 
-Catálogo del sistema de diseño común de la cartera de transparencia de Asturias.
+Sistema de diseño común de la cartera de transparencia de Asturias. Es un paquete de Python con
+CSS plano (variables CSS, sin framework ni compilación), fuentes autoalojadas, macros Jinja y un
+tema de ECharts. Licencia MIT; las fuentes, SIL OFL 1.1.
+
+## Un proyecto independiente
+
+No usa escudos, banderas ni identidad de ninguna administración. Cada cabecera lleva la etiqueta
+fija "Proyecto independiente" y cada pie aclara que no es una web oficial. Todos los datos de este
+catálogo son **FICTICIOS**: nombres, cifras y documentos inventados que no corresponden a ningún
+ayuntamiento ni organismo.
+
+## Una sola fuente de verdad
+
+Los componentes son macros Jinja (`src/diseno_asturias/plantillas/macros.html`). Este Storybook no
+tiene copia en JavaScript: Python renderiza cada variante, definida en
+`src/diseno_asturias/historias/*.yaml`, y Storybook muestra ese HTML con el CSS real del paquete.
+Las historias no son interactivas: cada variante es una historia.
+
+## Instalarlo
+
+En el `pyproject.toml` del proyecto, fijando la versión:
+
+```toml
+dependencies = ["diseno-asturias @ git+https://github.com/nachomndzb/diseno-asturias@v0.1.0"]
+```
+
+Después se añade el cargador de plantillas del diseño y se copian los activos con
+`copiar_activos("docs")`. El detalle está en el `README.md` del repositorio. Todo se sirve desde el
+propio sitio, sin CDN.
+
+## Qué hay aquí
+
+- **Sistema / Tokens**: color con su contraste calculado, escala tipográfica y espaciado.
+- **Componentes**: una página por macro, con su uso en Jinja y todas sus variantes, incluidos los
+  casos límite (tabla vacía o de 200 filas, nombres largos, cifras negativas, "No evaluable" y
+  texto en asturianu con ḷ y ḥ).
+- Los viewports de 320 a 1280 px y los fondos papel y blanco están en la barra de herramientas.
+- La comprobación automática con axe (WCAG 2.2 AA) y la de desbordamiento a 320 px se ejecutan con
+  `npm run test-storybook`. No sustituyen a la revisión manual con lector de pantalla.

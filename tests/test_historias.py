@@ -119,3 +119,30 @@ def test_el_html_generado_sale_de_la_macro(tmp_path):
     estado = (tmp_path / "generado" / "estado" / "cumple.html").read_text(encoding="utf-8")
     assert 'class="estado estado--cumple"' in estado
     assert "storybook" not in (RAIZ / "plantillas" / "macros.html").read_text(encoding="utf-8")
+
+
+def test_tokens_json_coincide_con_pytest(tmp_path):
+    """La página de tokens usa la misma función de contraste que las pruebas."""
+    import json
+
+    from conftest import contraste
+
+    from diseno_asturias.contraste import PARES_GRAFICO, PARES_TEXTO, leer_tokens
+
+    generar_historias(tmp_path)
+    datos = json.loads((tmp_path / "generado" / "tokens.json").read_text(encoding="utf-8"))
+    colores = leer_tokens()
+    assert datos["colores"] == colores
+    assert len(datos["pares"]) == len(PARES_TEXTO) + len(PARES_GRAFICO)
+    for par in datos["pares"]:
+        assert par["ratio"] == round(contraste(colores[par["fg"]], colores[par["bg"]]), 2)
+        assert par["ratio"] >= par["minimo"], par
+    mdx = (tmp_path / "generado" / "docs" / "tokens.mdx").read_text(encoding="utf-8")
+    tinta_papel = f"{contraste(colores['--tinta'], colores['--papel']):.2f}".replace(".", ",")
+    assert f"{tinta_papel}:1" in mdx  # 16,4 en el informe
+
+
+def test_fondos_del_storybook_son_los_tokens(colores):
+    preview = (RAIZ.parents[1] / "storybook" / ".storybook" / "preview.js").read_text()
+    assert colores["--papel"] in preview
+    assert colores["--blanco"] in preview

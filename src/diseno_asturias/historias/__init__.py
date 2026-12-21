@@ -17,6 +17,7 @@ import yaml
 from jinja2 import Environment, FileSystemLoader
 
 from .. import RAIZ, crear_entorno
+from .tokens import escribir_tokens
 
 CARPETA_YAML = Path(__file__).resolve().parent
 RAIZ_REPO = RAIZ.parents[1]
@@ -172,7 +173,7 @@ def generar_historias(salida: Path | str = SALIDA_POR_DEFECTO) -> list[Path]:
         carpeta.mkdir(parents=True)
     entorno = crear_entorno(FileSystemLoader(RAIZ / "plantillas"))
     macros = macros_definidas()
-    escritos = []
+    escritos = escribir_tokens(generado)
     for componente in cargar_componentes():
         carpeta = generado / componente.nombre
         carpeta.mkdir()
