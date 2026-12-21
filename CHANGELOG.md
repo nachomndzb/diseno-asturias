@@ -2,6 +2,30 @@
 
 Versionado semántico: un cambio de token o de clase que rompe algo sube la versión mayor.
 
+## 0.2.0 (2026-12-21)
+
+Siete componentes nuevos para las webs de la cartera (H1, H11, H12), cada uno con macro, variantes
+en `historias/*.yaml` (33 historias nuevas, 83 en total), documentación y axe en verde a 320 y 1280 px.
+
+* `tabla_filtrable`: filtros de año, entidad, materia y rango de importe, orden y paginación;
+  funciona sin JavaScript (todas las filas visibles) y mejora con `js/tabla_filtrable.js`, que anuncia
+  los resultados en una región `aria-live`.
+* `buscador_concejo`: campo con `datalist` de los 78 concejos y lista de enlaces; `js/buscador_concejo.js`.
+* `mapa_coloreado`: mapa SVG en 5 tramos con leyenda, tabla alternativa ordenada y aviso de concejos
+  pequeños. La geometría de las historias es FICTICIA; la real se documenta en el README (IGN, CC BY 4.0).
+* `puntos_por_tramo`: diagrama de puntos con bandas, empates, mediana y "X de Y evaluables".
+* `linea_temporal`: lista ordenada con fecha, hecho y fuente.
+* `resumen_claro`: qué muestra, cifra clave, fecha y fuente, con etiqueta de IA opcional.
+* `datos_descarga`: bloque "Datos" con CSV, JSON, fecha, responsable, licencia y diccionario.
+* Ayudas Python `concejos.CONCEJOS`, `datos.lista_concejos` y `datos.cortes_por_quintiles`.
+* Clases `.boton` y estilos de campos. Pares de contraste nuevos del mapa en `contraste.py`.
+* CI (`.github/workflows/tests.yml`): ruff y pytest, y Storybook (build y axe), en push y pull request.
+  No publica nada: la publicación espera la decisión R-4.
+* El test runner de Storybook comprueba también el comportamiento con JavaScript de la tabla
+  filtrable y del buscador.
+* CSS: 5,3 KB comprimidos (21 KB sin comprimir). No se bajó de 12 KB sin comprimir: no es posible
+  sin perder componentes; la medida del presupuesto sigue siendo el tamaño comprimido.
+
 ## Sin publicar
 
 * Storybook en `storybook/` (Storybook 10, `@storybook/html-vite`) con 50 historias de los 12

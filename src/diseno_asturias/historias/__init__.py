@@ -17,6 +17,7 @@ import yaml
 from jinja2 import Environment, FileSystemLoader
 
 from .. import RAIZ, crear_entorno
+from .ejemplos import EJEMPLOS
 from .tokens import escribir_tokens
 
 CARPETA_YAML = Path(__file__).resolve().parent
@@ -37,6 +38,7 @@ class Variante:
     envoltorio: str | None = None
     lang: str | None = None
     titulo: str | None = None
+    sin_js: bool = False
 
 
 @dataclass
@@ -54,6 +56,8 @@ def macros_definidas() -> dict[str, dict[str, str]]:
     texto = PLANTILLA_MACROS.read_text(encoding="utf-8")
     macros = {}
     for nombre, firma, cuerpo in _MACRO.findall(texto):
+        if nombre.startswith("_"):  # auxiliares internos: no son componentes
+            continue
         comentario = _COMENTARIO.match(cuerpo)
         firma = " ".join(firma.split())
         macros[nombre] = {
@@ -76,6 +80,7 @@ def cargar_componentes() -> list[Componente]:
                 envoltorio=v.get("envoltorio"),
                 lang=v.get("lang"),
                 titulo=v.get("titulo"),
+                sin_js=v.get("sin_js", False),
             )
             for v in datos["variantes"]
         ]
@@ -92,10 +97,12 @@ def cargar_componentes() -> list[Componente]:
 
 
 def _expandir(valor: Any) -> Any:
-    """Sustituye los marcadores ``@svg`` y ``@filas`` por su contenido."""
+    """Sustituye los marcadores ``@svg``, ``@filas`` y ``@ejemplo`` por su contenido."""
     if isinstance(valor, dict):
         if set(valor) == {"@svg"}:
             return (RAIZ / "graficos" / valor["@svg"]).read_text(encoding="utf-8")
+        if set(valor) == {"@ejemplo"}:
+            return EJEMPLOS[valor["@ejemplo"]]()
         if set(valor) == {"@filas"}:
             n = int(valor["@filas"])
             return [
@@ -190,7 +197,9 @@ def generar_historias(salida: Path | str = SALIDA_POR_DEFECTO) -> list[Path]:
                 f"  name: {_js(variante.titulo or _etiqueta(variante.nombre))},\n"
                 f"  render: () => v{n},\n"
                 "  parameters: { docs: { description: { story: "
-                f"{_js(variante.descripcion)} }} }} }},\n"
+                f"{_js(variante.descripcion)} }} }}"
+                + (", sinJs: true" if variante.sin_js else "")
+                + " },\n"
                 "};"
             )
         parametros = [

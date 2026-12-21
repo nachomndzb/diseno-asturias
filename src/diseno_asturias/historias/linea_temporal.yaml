@@ -1,0 +1,55 @@
+componente: linea_temporal
+titulo: Línea temporal
+descripcion: Lista ordenada con la fecha, el hecho y la fuente de cada suceso, para agendas y fichas de concejo. Es una lista semántica (ol), sin imágenes ni JavaScript. Datos FICTICIOS.
+variantes:
+  - nombre: agenda
+    descripcion: Cinco hechos FICTICIOS, cada uno con su fecha, su fuente y un enlace.
+    argumentos: &linea
+      id: linea-agenda
+      titulo: Agenda FICTICIA de la alcaldía
+      eventos:
+        - {fecha: "2099-01-10", fecha_texto: 10 de enero de 2099, hecho: Reunión FICTICIA con la asociación de vecinos del barrio inventado., fuente: Agenda FICTICIA publicada, url: "https://ejemplo.invalid/agenda/1"}
+        - {fecha: "2099-02-03", fecha_texto: 3 de febrero de 2099, hecho: Visita FICTICIA a una obra de ejemplo., fuente: Agenda FICTICIA publicada, url: "https://ejemplo.invalid/agenda/2"}
+        - {fecha: "2099-02-28", fecha_texto: 28 de febrero de 2099, hecho: Pleno FICTICIO. Se aprueba un presupuesto inventado., fuente: Acta FICTICIA del pleno, url: "https://ejemplo.invalid/actas/3"}
+        - {fecha: "2099-03-15", fecha_texto: 15 de marzo de 2099, hecho: Firma FICTICIA de un convenio de ejemplo., fuente: Boletín FICTICIO}
+        - {fecha: "2099-04-01", fecha_texto: 1 de abril de 2099, hecho: Comparecencia FICTICIA ante la prensa., fuente: Agenda FICTICIA publicada, url: "https://ejemplo.invalid/agenda/5"}
+  - nombre: solo_fecha_iso
+    descripcion: "Sin fecha en texto: se muestra la fecha ISO."
+    argumentos:
+      id: linea-iso
+      titulo: Hitos FICTICIOS del concejo
+      nivel: 3
+      eventos:
+        - {fecha: "2099-01-10", hecho: Primer hito FICTICIO., fuente: Fuente FICTICIA}
+        - {fecha: "2099-06-30", hecho: Segundo hito FICTICIO., fuente: Fuente FICTICIA}
+  - nombre: un_evento
+    descripcion: Caso límite, un solo suceso.
+    argumentos:
+      id: linea-uno
+      titulo: Un solo hecho FICTICIO
+      eventos:
+        - {fecha: "2099-01-10", hecho: Único hecho FICTICIO., fuente: Fuente FICTICIA}
+  - nombre: sin_fuente
+    descripcion: Un hecho sin fuente dice "Fuente no indicada" en vez de ocultarlo.
+    argumentos:
+      id: linea-sin-fuente
+      titulo: Hechos FICTICIOS con una fuente que falta
+      eventos:
+        - {fecha: "2099-01-10", hecho: Hecho FICTICIO con fuente., fuente: Fuente FICTICIA}
+        - {fecha: "2099-02-10", hecho: Hecho FICTICIO sin fuente conocida.}
+  - nombre: textos_largos
+    descripcion: Caso límite, hecho de varias líneas y una fuente con URL muy larga.
+    argumentos:
+      id: linea-larga
+      titulo: Hechos FICTICIOS con textos largos
+      eventos:
+        - fecha: "2099-01-10"
+          hecho: Resolución FICTICIA muy larga que describe con todo detalle un procedimiento inventado, con sus plazos, sus partes y sus efectos, para comprobar que el texto parte líneas y no desborda a 320 píxeles de ancho.
+          fuente: Boletín FICTICIO https://ejemplo.invalid/una/direccion/extremadamente/larga/que/no/tiene/espacios/ni/puntos/de/corte/natural/0123456789
+          url: "https://ejemplo.invalid/una/direccion/extremadamente/larga/que/no/tiene/espacios"
+  - nombre: vacia
+    descripcion: Caso límite, ningún suceso.
+    argumentos:
+      id: linea-vacia
+      titulo: Sin hechos FICTICIOS
+      eventos: []

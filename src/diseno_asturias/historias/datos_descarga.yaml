@@ -1,0 +1,41 @@
+componente: datos_descarga
+titulo: Datos para descargar
+descripcion: Bloque "Datos" con enlaces a los ficheros CSV y JSON, fecha de actualización, responsable, licencia y enlace al diccionario de datos. Cada web publica así sus datos (H11). Todos los enlaces y datos de estas historias son FICTICIOS.
+variantes:
+  - nombre: completo
+    descripcion: CSV y JSON con tamaño, licencia enlazada y diccionario.
+    argumentos: &datos
+      id: datos-completo
+      csv_url: "https://ejemplo.invalid/datos/subvenciones.csv"
+      json_url: "https://ejemplo.invalid/datos/subvenciones.json"
+      csv_tamano: 120 KB
+      json_tamano: 310 KB
+      actualizado: "2099-01-15"
+      responsable: Responsable FICTICIO del proyecto de ejemplo
+      licencia: CC BY 4.0
+      licencia_url: "https://ejemplo.invalid/licencia"
+      diccionario_url: "https://ejemplo.invalid/datos/diccionario"
+      nota: Datos FICTICIOS. Cada fila lleva en su última columna la procedencia del dato.
+  - nombre: solo_csv
+    descripcion: Solo CSV, sin tamaños ni nota.
+    argumentos:
+      id: datos-csv
+      csv_url: "https://ejemplo.invalid/datos/ejemplo.csv"
+      actualizado: "2099-01-15"
+      responsable: Responsable FICTICIO
+      licencia: CC BY 4.0
+      diccionario_url: "https://ejemplo.invalid/datos/diccionario"
+  - nombre: licencia_sin_enlace
+    descripcion: La licencia como texto, sin enlace.
+    argumentos:
+      <<: *datos
+      id: datos-licencia-texto
+      licencia_url: null
+  - nombre: textos_largos
+    descripcion: Caso límite, responsable largo y nivel de encabezado 3.
+    argumentos:
+      <<: *datos
+      id: datos-largo
+      nivel: 3
+      titulo: Datos y ficheros FICTICIOS para descargar
+      responsable: Departamento FICTICIO de datos abiertos de una organización inventada con un nombre extraordinariamente largo

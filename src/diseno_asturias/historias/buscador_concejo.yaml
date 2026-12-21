@@ -1,0 +1,36 @@
+componente: buscador_concejo
+titulo: Buscador de concejo
+descripcion: Campo con lista de los concejos (datalist) que lleva a la ficha del concejo. Sin JavaScript queda la lista completa de enlaces; con js/buscador_concejo.js el campo filtra esa lista y anuncia cuántos coinciden. Los enlaces de estas historias son FICTICIOS (solo anclas de prueba).
+variantes:
+  - nombre: los_78
+    descripcion: Los 78 concejos, con enlaces de prueba FICTICIOS. La lista de enlaces va plegada.
+    argumentos:
+      id: buscador-78
+      concejos: {"@ejemplo": concejos_buscador}
+  - nombre: sin_js
+    descripcion: Lo que ve quien no tiene JavaScript. Los enlaces de la lista son el camino que siempre funciona.
+    sin_js: true
+    argumentos:
+      id: buscador-sin-js
+      concejos: {"@ejemplo": concejos_buscador}
+  - nombre: pocos
+    descripcion: Lista corta FICTICIA; con 12 o menos la lista de enlaces sale desplegada.
+    argumentos:
+      id: buscador-pocos
+      etiqueta: Busca un concejo FICTICIO
+      concejos:
+        - {nombre: Concejo FICTICIO A, url: "#ficha-a"}
+        - {nombre: Concejo FICTICIO B, url: "#ficha-b"}
+        - {nombre: Concejo FICTICIO C, url: "#ficha-c"}
+  - nombre: nombre_largo
+    descripcion: Caso límite, un nombre muy largo y etiqueta larga.
+    argumentos:
+      id: buscador-largo
+      etiqueta: Busca el concejo del que quieres ver la ficha completa de transparencia
+      concejos:
+        - {nombre: Concejo FICTICIO de San Martín de los Montes del Alto Valle de la Ribera Nueva y Villa Vieja, url: "#ficha-largo"}
+  - nombre: vacio
+    descripcion: Caso límite, ningún concejo en la lista.
+    argumentos:
+      id: buscador-vacio
+      concejos: []

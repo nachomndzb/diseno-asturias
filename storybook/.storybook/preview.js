@@ -4,11 +4,28 @@ import '../../src/diseno_asturias/css/tokens.css';
 import '../../src/diseno_asturias/css/base.css';
 import '../../src/diseno_asturias/css/componentes.css';
 
+// Mejoras opcionales con JavaScript: las historias las aplican salvo las marcadas sin_js.
+import '../../src/diseno_asturias/js/tabla_filtrable.js';
+import '../../src/diseno_asturias/js/buscador_concejo.js';
+
 document.documentElement.lang = 'es';
+
+const mejorar = (historia, contexto) => {
+  const caja = document.createElement('div');
+  const html = historia();
+  if (typeof html === 'string') caja.innerHTML = html;
+  else caja.appendChild(html);
+  if (!contexto.parameters.sinJs) {
+    window.disenoTablaFiltrable(caja);
+    window.disenoBuscadorConcejo(caja);
+  }
+  return caja;
+};
 
 /** @type {import('@storybook/html-vite').Preview} */
 export default {
   tags: ['autodocs'],
+  decorators: [mejorar],
   parameters: {
     layout: 'padded',
     // Anchos de prueba del sistema. 320 px es el mínimo: nada puede desbordar en horizontal.

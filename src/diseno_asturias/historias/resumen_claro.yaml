@@ -1,0 +1,36 @@
+componente: resumen_claro
+titulo: Resumen claro
+descripcion: Bloque de resumen en lenguaje claro para poner encima de un gráfico. Dice qué muestra, la cifra clave, cuándo se actualizó y la fuente. Si lo redactó una IA, lleva la etiqueta. Datos FICTICIOS.
+variantes:
+  - nombre: basico
+    descripcion: Resumen FICTICIO con enlace a la fuente.
+    argumentos: &resumen
+      id: resumen-basico
+      que_muestra: Cuánto dinero FICTICIO reparte cada concejo inventado por cada habitante, de 2095 a 2099.
+      cifra: 1.210,50 euros
+      cifra_texto: por habitante en el concejo FICTICIO con más presupuesto.
+      actualizado: "2099-01-15"
+      fuente: Presupuestos FICTICIOS
+      fuente_url: "https://ejemplo.invalid/presupuestos"
+  - nombre: con_ia
+    descripcion: Redactado por una IA y revisado por una persona. Lleva la etiqueta de IA.
+    argumentos:
+      <<: *resumen
+      id: resumen-ia
+      ia: true
+      revisado_por: una persona FICTICIA
+  - nombre: sin_enlace
+    descripcion: La fuente es solo texto, sin enlace.
+    argumentos:
+      <<: *resumen
+      id: resumen-sin-enlace
+      fuente_url: null
+  - nombre: textos_largos
+    descripcion: Caso límite, cifra y texto muy largos.
+    argumentos:
+      <<: *resumen
+      id: resumen-largo
+      que_muestra: Evolución FICTICIA, año a año, de lo que cada uno de los concejos inventados ha destinado a una materia inventada, con todas las salvedades y matices que hagan falta para ocupar varias líneas en pantallas estrechas.
+      cifra: 1.234.567.890,12 euros
+      cifra_texto: en total entre todos los concejos FICTICIOS durante todo el periodo que cubre el gráfico de debajo.
+      nivel: 3

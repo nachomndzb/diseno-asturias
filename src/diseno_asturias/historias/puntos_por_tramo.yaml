@@ -1,0 +1,42 @@
+componente: puntos_por_tramo
+titulo: Puntos por tramo
+descripcion: Diagrama de puntos de la puntuación de cada concejo, una fila por tramo de población, con bandas de fondo, empates apilados, la mediana de cada tramo y "X de Y evaluables". Es HTML y CSS, sin SVG, de modo que se adapta a 320 px. Lleva tabla alternativa. Datos FICTICIOS.
+variantes:
+  - nombre: completo
+    descripcion: Cinco tramos de población FICTICIOS con empates y concejos no evaluables.
+    argumentos: &puntos
+      id: puntos-completo
+      titulo: Puntuación por tramo de población (FICTICIA)
+      descripcion: Cinco filas, una por tramo de población. Cada punto es un concejo FICTICIO y su posición es su puntuación de 0 a 100. Los datos son inventados.
+      tramos: {"@ejemplo": puntos_tramos}
+      minimo: 0
+      maximo: 100
+      bandas:
+        - {desde: 0, hasta: 40, nombre: Baja}
+        - {desde: 40, hasta: 70, nombre: Media}
+        - {desde: 70, hasta: 100, nombre: Alta}
+      unidad: puntos de 100
+      fuente: Datos FICTICIOS de ejemplo
+      fecha: "2099-01-15"
+  - nombre: sin_evaluables
+    descripcion: Caso límite, ningún concejo es evaluable. Cada fila dice "0 de N evaluables" y la tabla muestra "No evaluable".
+    argumentos:
+      <<: *puntos
+      id: puntos-vacios
+      tramos: {"@ejemplo": puntos_tramos_vacios}
+  - nombre: todos_empatan
+    descripcion: Caso límite, 12 concejos FICTICIOS con la misma puntuación se apilan en una columna.
+    argumentos:
+      <<: *puntos
+      id: puntos-empate
+      tramos:
+        - nombre: Tramo FICTICIO único
+          puntos: [{nombre: C1, valor: 50}, {nombre: C2, valor: 50}, {nombre: C3, valor: 50}, {nombre: C4, valor: 50}, {nombre: C5, valor: 50}, {nombre: C6, valor: 50}, {nombre: C7, valor: 50}, {nombre: C8, valor: 50}, {nombre: C9, valor: 50}, {nombre: C10, valor: 50}, {nombre: C11, valor: 50}, {nombre: C12, valor: 50}]
+  - nombre: extremos
+    descripcion: Caso límite, puntos justo en 0 y en 100, en el borde del eje.
+    argumentos:
+      <<: *puntos
+      id: puntos-extremos
+      tramos:
+        - nombre: Tramo FICTICIO con extremos
+          puntos: [{nombre: C1, valor: 0}, {nombre: C2, valor: 100}, {nombre: C3, valor: 100}, {nombre: C4, valor: 55.5}]

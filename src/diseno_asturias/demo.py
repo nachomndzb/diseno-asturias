@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 
 from . import RAIZ, copiar_activos, crear_entorno
+from .historias import ejemplos
 
 FUENTE = {
     "publicador": "Organismo FICTICIO de ejemplo",
@@ -55,6 +56,8 @@ def contexto() -> dict:
             {"url": "#tabla", "texto": "Tabla"},
             {"url": "#ficha", "texto": "Ficha"},
             {"url": "#grafico", "texto": "Gráfico"},
+            {"url": "#navegacion", "texto": "Navegación"},
+            {"url": "#mapa", "texto": "Mapa"},
         ],
         "idiomas": [
             {"codigo": "es", "nombre": "Castellano", "url": "#"},
@@ -66,6 +69,26 @@ def contexto() -> dict:
         "columnas_grafico": COLUMNAS[:2],
         "filas_grafico": filas_grafico,
         "svg": svg,
+        "subvenciones": ejemplos.subvenciones(60),
+        "columnas_subvenciones": [
+            {"texto": "Subvención"},
+            {"texto": "Año", "filtro": "select", "inverso": True},
+            {"texto": "Entidad", "filtro": "select"},
+            {"texto": "Materia", "filtro": "select"},
+            {"texto": "Importe", "num": True, "unidad": "euros", "filtro": "rango"},
+        ],
+        "concejos_buscador": ejemplos.concejos_buscador(),
+        "mapa_concejos": ejemplos.mapa_concejos(),
+        "mapa_cortes": ejemplos.mapa_cortes(),
+        "puntos_tramos": ejemplos.puntos_tramos(),
+        "eventos": [
+            {"fecha": "2099-01-10", "fecha_texto": "10 de enero de 2099",
+             "hecho": "Reunión FICTICIA con vecinos de un barrio inventado.",
+             "fuente": "Agenda FICTICIA", "url": "https://ejemplo.invalid/agenda/1"},
+            {"fecha": "2099-02-28", "fecha_texto": "28 de febrero de 2099",
+             "hecho": "Pleno FICTICIO: se aprueba un presupuesto inventado.",
+             "fuente": "Acta FICTICIA"},
+        ],
         "areas": [
             {
                 "nombre": "Información económica",

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
-{% from "macros.html" import cabecera, pie, aviso, etiqueta_ia, procedencia, cifra, tabla, ficha_concejo, grafico %}
+{% from "macros.html" import cabecera, pie, aviso, etiqueta_ia, procedencia, cifra, tabla, ficha_concejo, grafico, tabla_filtrable, buscador_concejo, mapa_coloreado, puntos_por_tramo, linea_temporal, resumen_claro, datos_descarga %}
 {% block titulo %}Catálogo de componentes (datos FICTICIOS) · Diseño Asturias{% endblock %}
-{% block cabecera_html %}<script src="diseno/js/ordenar.js" defer></script>{% endblock %}
+{% block cabecera_html %}<script src="diseno/js/ordenar.js" defer></script><script src="diseno/js/tabla_filtrable.js" defer></script><script src="diseno/js/buscador_concejo.js" defer></script>{% endblock %}
 {% block avisos %}
 {% call aviso("ficticio", titulo="DATOS FICTICIOS.") %}Esta página es un catálogo de componentes. Todos los nombres, cifras y documentos están inventados y no corresponden a ningún ayuntamiento ni organismo.{% endcall %}
 {% endblock %}
@@ -31,6 +31,17 @@
 {{ grafico("demo-grafico", "Puntuación de ocho concejos FICTICIOS",
    "Barras horizontales ordenadas de mayor a menor. El primero tiene 92 puntos y el último 21; la mediana es 62. Todos los datos son FICTICIOS.",
    svg, "Datos FICTICIOS de ejemplo", "2099-01-15", columnas_grafico, filas_grafico) }}
+
+<h2 id="navegacion">Navegar y entender los datos</h2>
+{{ resumen_claro("demo-resumen", "Cuánto dinero FICTICIO reparten cinco entidades inventadas, de 2022 a 2025.", "1.234.567 euros", "en subvenciones FICTICIAS en total.", "2099-01-15", "Datos FICTICIOS de ejemplo", nivel=3) }}
+{{ tabla_filtrable("demo-filtrable", "Subvenciones FICTICIAS", columnas_subvenciones, subvenciones, nota="Datos FICTICIOS. Con JavaScript puedes filtrar y ordenar.", por_pagina=20) }}
+{{ buscador_concejo("demo-buscador", concejos_buscador) }}
+{{ linea_temporal("demo-linea", "Agenda FICTICIA", eventos, nivel=3) }}
+{{ datos_descarga("demo-datos", "2099-01-15", "Responsable FICTICIO", "CC BY 4.0", "#pie", csv_url="https://ejemplo.invalid/datos.csv", json_url="https://ejemplo.invalid/datos.json", licencia_url="https://ejemplo.invalid/licencia", nivel=3, nota="Datos FICTICIOS.") }}
+
+<h2 id="mapa">Mapa y diagrama de puntos</h2>
+{{ mapa_coloreado("demo-mapa", "Ayudas por habitante FICTICIAS", "Mapa de 78 concejos FICTICIOS en cinco tramos. Datos inventados.", mapa_concejos, mapa_cortes, "euros por habitante", "Datos FICTICIOS de ejemplo", "2099-01-15", umbral_pequeno=1000, nota_geometria="Geometría FICTICIA de prueba. No representa el territorio real.") }}
+{{ puntos_por_tramo("demo-puntos", "Puntuación por tramo de población (FICTICIA)", "Un punto por concejo FICTICIO en cada tramo de población.", puntos_tramos, 0, 100, [{"desde": 0, "hasta": 40, "nombre": "Baja"}, {"desde": 40, "hasta": 70, "nombre": "Media"}, {"desde": 70, "hasta": 100, "nombre": "Alta"}], "puntos de 100", "Datos FICTICIOS de ejemplo", "2099-01-15") }}
 
 <h2 id="asturianu">Tipografía y asturiano</h2>
 <p class="texto-largo" lang="ast">Ḷḷena, ñ, ḷ, ḥ, Ḷ, Ḥ: los caracteres propios del asturianu salen con la fuente del diseño, no con la de reserva. Texto de ejemplo FICTICIO.</p>

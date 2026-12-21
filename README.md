@@ -12,10 +12,10 @@ Catálogo de todos los componentes con datos FICTICIOS: `docs/demo/index.html`.
 En el `pyproject.toml` del proyecto, fijando la versión:
 
 ```toml
-dependencies = ["diseno-asturias @ git+https://github.com/nachomndzb/diseno-asturias@v0.1.0"]
+dependencies = ["diseno-asturias @ git+https://github.com/nachomndzb/diseno-asturias@v0.2.0"]
 ```
 
-O a mano: `pip install "git+https://github.com/nachomndzb/diseno-asturias@v0.1.0"`.
+O a mano: `pip install "git+https://github.com/nachomndzb/diseno-asturias@v0.2.0"`.
 Para desarrollar el propio diseño: `pip install -e ".[dev]"`, y `ruff check . && pytest`.
 
 ## Usarlo en un proyecto
@@ -66,6 +66,27 @@ Para desarrollar el propio diseño: `pip install -e ".[dev]"`, y `ruff check . &
 | `tabla(id, titulo, columnas, filas, nota, ordenable)` | Tabla con `caption`, `scope`, región con teclado; `None` se pinta "No evaluable" |
 | `ficha_concejo(nombre, ine, edicion, tramo, areas, ...)` | Ficha con indicadores y estados |
 | `grafico(id, titulo, descripcion, svg, fuente, fecha, columnas, filas)` | `figure` con `figcaption`, SVG con `role="img"` y tabla alternativa |
+
+| `tabla_filtrable(id, titulo, columnas, filas, nota, por_pagina)` | Tabla con filtros (año, entidad, materia, rango de importe) y orden. Sin JS se ven todas las filas; con `js/tabla_filtrable.js` filtra, ordena, pagina y anuncia el número de filas con `aria-live` |
+| `buscador_concejo(id, concejos, ...)` | Campo con lista (datalist) de los 78 concejos que lleva a su ficha; la lista de enlaces funciona sin JS (`js/buscador_concejo.js` la mejora) |
+| `mapa_coloreado(id, titulo, descripcion, concejos, cortes, unidad, fuente, fecha, ...)` | Mapa SVG con la tasa por habitante en 5 tramos, leyenda en lista, tabla alternativa ordenada y aviso de concejos pequeños |
+| `puntos_por_tramo(id, titulo, descripcion, tramos, minimo, maximo, bandas, unidad, fuente, fecha)` | Diagrama de puntos por tramo de población con bandas, empates apilados, mediana y "X de Y evaluables" |
+| `linea_temporal(id, titulo, eventos)` | Lista ordenada con fecha, hecho y fuente |
+| `resumen_claro(id, que_muestra, cifra, cifra_texto, actualizado, fuente, ...)` | Resumen en lenguaje claro para poner encima de un gráfico |
+| `datos_descarga(id, actualizado, responsable, licencia, diccionario_url, csv_url, json_url, ...)` | Bloque "Datos": CSV, JSON, fecha, responsable, licencia y diccionario (H11) |
+
+Ayudas en Python: `diseno_asturias.concejos.CONCEJOS` (los 78 nombres), `datos.lista_concejos("/concejos/{id}/")`
+para el buscador y `datos.cortes_por_quintiles(valores)` para los cortes del mapa. Los macros de mapa y
+de puntos formatean con coma decimal y punto de millares, sin filtros propios.
+
+### Geometría real del mapa
+
+Las historias y la demostración usan una geometría FICTICIA (una rejilla irregular de 78 celdas que no
+se parece al territorio). Para un mapa real hace falta la geometría de los concejos: la del IGN
+(Centro de Descargas del CNIG, "Límites municipales, provinciales y autonómicos", CC BY 4.0, con
+atribución "© Instituto Geográfico Nacional de España"). Se simplifica una vez (por ejemplo con
+`mapshaper -simplify 5%`), se proyecta a coordenadas de SVG y se pasa a cada concejo como `d`, `tx` y
+`ty`. Comprueba la licencia y la atribución de la versión descargada antes de publicar.
 
 El proyecto no redefine tokens. Si necesita uno nuevo, se pide en este repo. Lo propio va en un
 `estilo-local.css`.
@@ -121,8 +142,8 @@ cada par (texto 4,5:1; foco, bordes y gráficos 3:1). El foco es un anillo de 3 
 JavaScript. Tras cambiar algo, repasa a mano: teclado, zoom al 200 %, móvil de 320 px y lector de
 pantalla; los tests no sustituyen esa revisión.
 
-Presupuesto de peso: CSS por debajo de 12 KB comprimido (comprobado en los tests), JS opcional
-por debajo de 5 KB, fuentes por debajo de 60 KB por página (la página típica descarga Sans 400,
+Presupuesto de peso: CSS por debajo de 12 KB comprimido (comprobado en los tests; en 0.2.0 son unos
+5,3 KB comprimidos y 21 KB sin comprimir), cada JS opcional por debajo de 5 KB comprimido, fuentes por debajo de 60 KB por página (la página típica descarga Sans 400,
 Sans 700 y Serif 700, unos 53 KB; `latin-ext` solo se descarga si aparecen ḷ, ḥ y similares).
 
 ## Fuentes

@@ -16,7 +16,7 @@ from pathlib import Path
 
 from jinja2 import BaseLoader, ChoiceLoader, Environment, PackageLoader, select_autoescape
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 RAIZ = Path(__file__).resolve().parent
 CARPETAS_ACTIVOS = ("css", "fuentes", "js")

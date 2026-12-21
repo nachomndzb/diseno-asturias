@@ -27,11 +27,62 @@ async function desbordamiento(page) {
   });
 }
 
+// Comportamiento con JavaScript de tabla_filtrable y buscador_concejo (las historias "sin-js" no lo mejoran).
+async function probarComportamiento(page, id) {
+  const sinJs = id.endsWith('sin-js');
+  if (id.startsWith('componentes-tabla-filtrable--')) {
+    const caja = page.locator('#storybook-root [data-filtrable]').first();
+    const filas = caja.locator('tbody tr');
+    const total = await filas.count();
+    const visibles = () => caja.locator('tbody tr:not([hidden])').count();
+    const filtros = caja.locator('.filtrable__filtros');
+    if (sinJs) {
+      if ((await visibles()) !== total) throw new Error(`${id}: sin JS deben verse las ${total} filas`);
+      if (await filtros.isVisible()) throw new Error(`${id}: sin JS los filtros no deben verse`);
+      return;
+    }
+    if (total === 0) return;
+    const tam = Number(await caja.getAttribute('data-por-pagina')) || 0;
+    if (tam && (await visibles()) !== Math.min(tam, total)) throw new Error(`${id}: la página debería tener ${tam} filas`);
+    const selector = caja.locator('select').first();
+    if ((await selector.count()) && (await selector.locator('option').count()) > 1) {
+      const antes = await caja.locator('.filtrable__resultados').textContent();
+      await selector.selectOption({ index: 1 });
+      const despues = await caja.locator('.filtrable__resultados').textContent();
+      if (antes === despues) throw new Error(`${id}: la región aria-live no cambió al filtrar`);
+      const valor = await selector.inputValue();
+      const columna = await selector.getAttribute('data-col');
+      for (const celda of await caja.locator(`tbody tr:not([hidden]) > *:nth-child(${Number(columna) + 1})`).allTextContents()) {
+        if (celda.trim() !== valor) throw new Error(`${id}: fila fuera del filtro (${celda})`);
+      }
+      await caja.locator('[data-accion="quitar"]').click();
+      if (tam === 0 && (await visibles()) !== total) throw new Error(`${id}: quitar los filtros no devuelve todas las filas`);
+    }
+    if (tam) {
+      await caja.locator('.paginacion button', { hasText: 'Siguiente' }).click();
+      if (!(await caja.locator('.filtrable__resultados').textContent()).includes('Página 2')) {
+        throw new Error(`${id}: la región aria-live no anuncia la página 2`);
+      }
+    }
+  }
+  if (id.startsWith('componentes-buscador-de-concejo--') && !sinJs) {
+    const caja = page.locator('#storybook-root [data-buscador]').first();
+    const enlaces = await caja.locator('.buscador__lista li').count();
+    if (enlaces > 1) {
+      await caja.locator('input').fill((await caja.locator('.buscador__lista li').first().textContent()).trim());
+      const n = await caja.locator('.buscador__lista li:not([hidden])').count();
+      if (n === enlaces || n === 0) throw new Error(`${id}: el campo no filtra la lista (${n} de ${enlaces})`);
+      await caja.locator('input').fill('');
+    }
+  }
+}
+
 export default {
   async preVisit(page) {
     await injectAxe(page);
   },
   async postVisit(page, context) {
+    await probarComportamiento(page, context.id);
     for (const tam of ANCHOS) {
       await page.setViewportSize(tam);
       await page.waitForTimeout(100);
