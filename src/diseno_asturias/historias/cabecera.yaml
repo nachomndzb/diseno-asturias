@@ -1,0 +1,42 @@
+componente: cabecera
+titulo: Cabecera
+descripcion: Cabecera sobre papel con la etiqueta fija "Proyecto independiente". La marca es un nombre descriptivo propio, nunca un escudo ni una institución.
+pantalla_completa: true
+variantes:
+  - nombre: basica
+    descripcion: Marca y etiqueta, sin navegación. Datos FICTICIOS.
+    argumentos: {marca: Catálogo FICTICIO de Diseño Asturias, inicio: "#"}
+  - nombre: con_navegacion
+    descripcion: Navegación principal con la página actual marcada con aria-current.
+    argumentos:
+      marca: Catálogo FICTICIO de Diseño Asturias
+      inicio: "#"
+      actual: "#tabla"
+      quienes_url: "#"
+      enlaces:
+        - {url: "#avisos", texto: Avisos}
+        - {url: "#tabla", texto: Tabla}
+        - {url: "#ficha", texto: Ficha}
+  - nombre: con_idiomas
+    descripcion: Selector de idioma con castellano y asturianu.
+    argumentos:
+      marca: Catálogo FICTICIO de Diseño Asturias
+      inicio: "#"
+      quienes_url: "#"
+      enlaces: [{url: "#avisos", texto: Avisos}, {url: "#tabla", texto: Tabla}]
+      idiomas:
+        - {codigo: es, nombre: Castellano, url: "#"}
+        - {codigo: ast, nombre: Asturianu, url: "#ast"}
+  - nombre: marca_larga_y_muchos_enlaces
+    descripcion: Caso límite, marca larga y seis enlaces. Debe partirse en líneas sin desbordar.
+    argumentos:
+      marca: Observatorio FICTICIO de la transparencia municipal de los concejos de la costa y la montaña asturiana
+      inicio: "#"
+      quienes_url: "#"
+      enlaces:
+        - {url: "#a", texto: Avisos}
+        - {url: "#b", texto: Cifras}
+        - {url: "#c", texto: Tablas}
+        - {url: "#d", texto: Fichas de concejo}
+        - {url: "#e", texto: Gráficos}
+        - {url: "#f", texto: Metodología y fuentes}

@@ -2,6 +2,13 @@
 
 Versionado semántico: un cambio de token o de clase que rompe algo sube la versión mayor.
 
+## Sin publicar
+
+* Storybook en `storybook/` (Storybook 10, `@storybook/html-vite`) con 50 historias de los 12
+  componentes, tokens con su contraste y comprobación automática con axe y a 320 px.
+* Corrección: el texto de un aviso con una palabra o URL muy larga desbordaba en horizontal a
+  320 px (`.aviso__cuerpo` ahora tiene `min-width: 0` y parte las palabras largas).
+
 ## 0.1.0 (2026-12-21)
 
 Primera entrega: el paquete y su demostración. Ningún proyecto de la cartera lo usa todavía.

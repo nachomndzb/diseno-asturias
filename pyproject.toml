@@ -13,7 +13,7 @@ license-files = ["LICENSE"]
 dependencies = ["jinja2>=3.1"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.5", "fonttools>=4.50", "brotli>=1.1", "html5lib>=1.1"]
+dev = ["pytest>=8", "ruff>=0.5", "fonttools>=4.50", "brotli>=1.1", "html5lib>=1.1", "pyyaml>=6"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -21,7 +21,7 @@ where = ["src"]
 [tool.setuptools.package-data]
 diseno_asturias = [
   "css/*.css", "fuentes/*", "js/*.js", "plantillas/*.html",
-  "graficos/*.json", "graficos/*.mjs", "graficos/*.svg",
+  "graficos/*.json", "graficos/*.mjs", "graficos/*.svg", "historias/*.yaml",
 ]
 
 [tool.ruff]

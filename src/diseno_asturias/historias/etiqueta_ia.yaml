@@ -1,0 +1,12 @@
+componente: etiqueta_ia
+titulo: Etiqueta de IA
+descripcion: Etiqueta en línea "Resumen generado con IA", con la revisión humana opcional.
+variantes:
+  - nombre: sola
+    descripcion: Solo la etiqueta.
+    argumentos: {}
+    envoltorio: p
+  - nombre: revisada
+    descripcion: Con quien revisó el texto (persona FICTICIA).
+    argumentos: {revisado_por: una persona FICTICIA}
+    envoltorio: p

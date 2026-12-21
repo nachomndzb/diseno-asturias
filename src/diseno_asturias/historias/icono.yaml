@@ -1,0 +1,12 @@
+componente: icono
+titulo: Icono
+descripcion: Iconos de 16 por 16 solo decorativos. El significado va siempre en texto al lado, nunca solo en el icono.
+variantes:
+  - {nombre: cumple, descripcion: Marca de verificación., argumentos: {nombre: cumple}}
+  - {nombre: parcial, descripcion: Círculo medio relleno., argumentos: {nombre: parcial}}
+  - {nombre: no_cumple, descripcion: Aspa., argumentos: {nombre: no_cumple}}
+  - {nombre: no_aplica, descripcion: Raya., argumentos: {nombre: no_aplica}}
+  - {nombre: no_evaluable, descripcion: Interrogación., argumentos: {nombre: no_evaluable}}
+  - {nombre: provisional, descripcion: Triángulo de aviso., argumentos: {nombre: provisional}}
+  - {nombre: ia, titulo: IA, descripcion: Destello de IA., argumentos: {nombre: ia}}
+  - {nombre: ficticio, descripcion: Círculo tachado de datos ficticios., argumentos: {nombre: ficticio}}

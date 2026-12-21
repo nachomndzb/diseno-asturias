@@ -1,0 +1,77 @@
+componente: tabla
+titulo: Tabla
+descripcion: Tabla de datos accesible, con caption, scope y región con teclado. Un valor nulo se pinta "No evaluable", distinto del cero.
+variantes:
+  - nombre: basica
+    descripcion: Tabla de cuatro filas con columnas numéricas y unidades.
+    argumentos:
+      id: tabla-basica
+      titulo: Ranking FICTICIO
+      nota: Datos FICTICIOS.
+      columnas: &columnas
+        - {texto: Concejo FICTICIO}
+        - {texto: Puntuación, num: true, unidad: puntos de 100}
+        - {texto: Presupuesto por habitante, num: true, unidad: euros}
+      filas:
+        - [Concejo FICTICIO 1, 92, "1.210,50"]
+        - [Concejo FICTICIO 2, 81, "980,00"]
+        - [Concejo FICTICIO 3, 74, "1.105,25"]
+        - [Concejo FICTICIO 4, 66, "890,40"]
+  - nombre: con_no_evaluable
+    descripcion: Los valores nulos salen como "No evaluable", no como cero.
+    argumentos:
+      id: tabla-no-evaluable
+      titulo: Ranking FICTICIO con huecos
+      nota: Datos FICTICIOS. "No evaluable" no es lo mismo que cero.
+      columnas: *columnas
+      filas:
+        - [Concejo FICTICIO 1, 92, "1.210,50"]
+        - [Concejo FICTICIO 2, 81, null]
+        - [Concejo FICTICIO 3, 0, "0,00"]
+        - [Concejo FICTICIO 4, null, null]
+  - nombre: ordenable
+    descripcion: Con orden por columna al pulsar la cabecera (necesita js/ordenar.js, que Storybook no carga, así que aquí solo se ve el marcado).
+    argumentos:
+      id: tabla-ordenable
+      titulo: Ranking FICTICIO ordenable
+      ordenable: true
+      columnas: *columnas
+      filas:
+        - [Concejo FICTICIO 1, {valor: 92, orden: 92}, {valor: "1.210,50", orden: 1210.5}]
+        - [Concejo FICTICIO 2, {valor: 81, orden: 81}, {valor: "980,00", orden: 980}]
+  - nombre: vacia
+    descripcion: Caso límite, sin ninguna fila.
+    argumentos:
+      id: tabla-vacia
+      titulo: Tabla FICTICIA sin filas
+      columnas: *columnas
+      filas: []
+  - nombre: doscientas_filas
+    descripcion: Caso límite, 200 filas generadas.
+    argumentos:
+      id: tabla-200
+      titulo: Doscientos concejos FICTICIOS
+      nota: Datos FICTICIOS generados.
+      columnas: *columnas
+      filas: {"@filas": 200}
+  - nombre: nombre_largo
+    descripcion: Caso límite, nombre de concejo muy largo en la primera columna.
+    argumentos:
+      id: tabla-nombre-largo
+      titulo: Nombres largos FICTICIOS
+      columnas: *columnas
+      filas:
+        - [Concejo FICTICIO de San Martín de los Montes del Alto Valle de la Ribera Nueva, 51, "1.000,00"]
+        - [Concejo FICTICIO 2, 40, "900,00"]
+  - nombre: asturiano
+    descripcion: Texto en asturianu con ḷ y ḥ, que salen con la fuente del diseño.
+    lang: ast
+    argumentos:
+      id: tabla-asturiano
+      titulo: Conceyos FICTICIOS con ḷḷ y ḥ
+      columnas:
+        - {texto: Conceyu FICTICIU}
+        - {texto: Puntuación, num: true}
+      filas:
+        - [Ḷḷena FICTICIA, 77]
+        - [Ḥaḷḷa FICTICIU, 63]

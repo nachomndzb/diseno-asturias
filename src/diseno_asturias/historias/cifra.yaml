@@ -1,0 +1,48 @@
+componente: cifra
+titulo: Cifra
+descripcion: Una cifra con su procedencia pegada debajo, en un desplegable accesible con teclado.
+variantes:
+  - nombre: ejemplo
+    descripcion: Cifra con unidad y procedencia.
+    argumentos:
+      id: cifra-ejemplo
+      etiqueta: Presupuesto por habitante (FICTICIO)
+      valor: "1.210,50"
+      unidad: euros
+      fuente: &fuente
+        publicador: Organismo FICTICIO de ejemplo
+        documento: Memoria FICTICIA 2099
+        fecha: "2099-01-15"
+        pagina: "12"
+        huella: "sha256:0000ficticio0000"
+        descarga: https://ejemplo.invalid/memoria-ficticia.pdf
+  - nombre: negativa
+    descripcion: Cifra negativa, con el signo menos tipográfico.
+    argumentos:
+      id: cifra-negativa
+      etiqueta: Saldo del ejercicio (FICTICIO)
+      valor: "−3.482,10"
+      unidad: euros
+      fuente: *fuente
+  - nombre: no_evaluable
+    descripcion: Cifra que no se pudo evaluar. No es lo mismo que cero.
+    argumentos:
+      id: cifra-no-evaluable
+      etiqueta: Deuda viva (FICTICIA)
+      valor: No evaluable
+      fuente: *fuente
+  - nombre: sin_unidad
+    descripcion: Cifra sin unidad.
+    argumentos:
+      id: cifra-sin-unidad
+      etiqueta: Contratos publicados (FICTICIO)
+      valor: "128"
+      fuente: *fuente
+  - nombre: etiqueta_larga
+    descripcion: Caso límite, etiqueta y valor muy largos.
+    argumentos:
+      id: cifra-larga
+      etiqueta: Importe total de las subvenciones concedidas durante el ejercicio a asociaciones culturales y deportivas FICTICIAS del concejo
+      valor: "12.345.678.901,23"
+      unidad: euros por habitante y año
+      fuente: *fuente

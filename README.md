@@ -91,6 +91,28 @@ proyecto no quiere Node, puede usar solo el CSS y las macros. El ejemplo
 python -m diseno_asturias.demo docs/demo
 ```
 
+## Storybook
+
+Catálogo navegable por componente, con las comprobaciones automáticas. Node (versión en
+`.nvmrc`) solo se usa dentro de `storybook/`; el paquete Python no lo necesita. Las historias no
+tienen HTML propio: Python renderiza las macros con las variantes de
+`src/diseno_asturias/historias/*.yaml` y Storybook las muestra con el CSS del paquete.
+
+```sh
+pip install -e ".[dev]"            # PyYAML incluido; con el entorno activado
+cd storybook
+npm ci
+npm run storybook                  # http://localhost:6006 (regenera las historias antes)
+npm run build-storybook            # genera storybook-static/
+npx playwright install chromium    # una vez, para el test runner
+npm run test-storybook             # sirve storybook-static en local y ejecuta axe y la prueba de 320 px
+```
+
+Si Python no es `python3`, indica el intérprete con `PYTHON=../.venv/bin/python npm run ...`.
+Al añadir una macro hay que añadir su `historias/<macro>.yaml`: una prueba falla si falta.
+axe (WCAG 2.0 A y AA, 2.1 AA y 2.2 AA) detecta solo una parte de los problemas; no sustituye a
+la revisión manual con lector de pantalla.
+
 ## Tokens y accesibilidad
 
 Los tokens están en `css/tokens.css`. `tests/test_contraste.py` calcula el contraste WCAG 2.2 de
