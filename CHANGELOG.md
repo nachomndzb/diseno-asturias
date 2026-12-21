@@ -2,6 +2,29 @@
 
 Versionado semántico: un cambio de token o de clase que rompe algo sube la versión mayor.
 
+## 0.3.0 (sin etiquetar)
+
+Geometría real de los 78 concejos en `mapa_coloreado`.
+
+* Límites oficiales del IGN (WFS INSPIRE, producto BDLJE, CC BY 4.0), simplificados sin huecos ni
+  solapes: `src/diseno_asturias/geo/concejos.json` (52 KB) con `codigo_ine` de 33001 a 33078, nombre,
+  trazado SVG, centroide y pares de concejos vecinos.
+* Rejilla de teselas, un cuadrado por concejo (16 por 6, 11 KB): `concejos_teselas.json`. No hay
+  colisiones y 156 de los 186 pares de vecinos reales quedan en celdas contiguas.
+* `mapa_coloreado(..., geometria="real"|"teselas")`; los concejos se pasan con su `codigo_ine`. Sin
+  `geometria` sigue aceptando trazados propios.
+* Atribución a pie de mapa con la fórmula de la licencia del IGN: "Obra derivada de BDLJE Continua CC-BY
+  4.0 ign.es" (el README anterior decía "© Instituto Geográfico Nacional de España", que no era la
+  fórmula exigida). Una prueba falla si falta. Fuente y licencia en `geo/LEEME.md`.
+* Accesibilidad: el mapa ya no se envuelve en `role="img"`. Cada concejo es un elemento de lista con
+  nombre accesible (nombre, valor y clase) o un enlace si lleva `url`; la tabla alternativa se mantiene.
+  El lienzo se desplaza en horizontal en pantallas estrechas (teselas de 26 px como mínimo).
+* Vocabulario: *clase* para las bandas de valor del mapa (CSS `.clase--1` a `.clase--5`; `.tramo--N`
+  sigue como alias) y *tramo* solo para los tramos de población.
+* Las historias y la demostración usan los límites reales; los VALORES siguen siendo FICTICIOS y
+  están marcados como tales. Historia nueva `teselas`.
+* `scripts/geometria.py` regenera todo desde el IGN (`shapely` y `pyproj`, solo para regenerar).
+
 ## 0.2.0 (2026-12-21)
 
 Siete componentes nuevos para las webs de la cartera (H1, H11, H12), cada uno con macro, variantes
@@ -11,8 +34,8 @@ en `historias/*.yaml` (33 historias nuevas, 83 en total), documentación y axe e
   funciona sin JavaScript (todas las filas visibles) y mejora con `js/tabla_filtrable.js`, que anuncia
   los resultados en una región `aria-live`.
 * `buscador_concejo`: campo con `datalist` de los 78 concejos y lista de enlaces; `js/buscador_concejo.js`.
-* `mapa_coloreado`: mapa SVG en 5 tramos con leyenda, tabla alternativa ordenada y aviso de concejos
-  pequeños. La geometría de las historias es FICTICIA; la real se documenta en el README (IGN, CC BY 4.0).
+* `mapa_coloreado`: mapa SVG en 5 clases con leyenda, tabla alternativa ordenada y aviso de concejos
+  pequeños. La geometría de las historias era FICTICIA; la real llegó en 0.3.0.
 * `puntos_por_tramo`: diagrama de puntos con bandas, empates, mediana y "X de Y evaluables".
 * `linea_temporal`: lista ordenada con fecha, hecho y fuente.
 * `resumen_claro`: qué muestra, cifra clave, fecha y fuente, con etiqueta de IA opcional.

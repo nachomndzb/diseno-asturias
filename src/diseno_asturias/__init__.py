@@ -16,7 +16,9 @@ from pathlib import Path
 
 from jinja2 import BaseLoader, ChoiceLoader, Environment, PackageLoader, select_autoescape
 
-__version__ = "0.2.0"
+from .geometria import cargar as cargar_geometria
+
+__version__ = "0.3.0"
 
 RAIZ = Path(__file__).resolve().parent
 CARPETAS_ACTIVOS = ("css", "fuentes", "js")
@@ -30,11 +32,13 @@ def cargador() -> PackageLoader:
 
 def crear_entorno(*cargadores: BaseLoader) -> Environment:
     """Entorno Jinja con autoescape que busca primero en tus cargadores y luego en el diseño."""
-    return Environment(
+    entorno = Environment(
         loader=ChoiceLoader([*cargadores, cargador()]),
         autoescape=select_autoescape(["html", "xml"]),
         trim_blocks=False,
     )
+    entorno.globals["geometria_concejos"] = cargar_geometria  # para mapa_coloreado
+    return entorno
 
 
 def copiar_activos(destino: str | Path, subcarpeta: str = "diseno") -> Path:

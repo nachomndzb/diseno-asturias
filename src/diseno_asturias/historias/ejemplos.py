@@ -1,7 +1,7 @@
 """Datos FICTICIOS generados para las historias y la demostración.
 
-Todo es inventado y determinista (misma semilla, mismo resultado). Los concejos de la
-geometría de prueba se llaman ``Concejo FICTICIO n`` y no se parecen al territorio real.
+Todo es inventado y determinista (misma semilla, mismo resultado). Los límites del mapa son
+reales (IGN); los VALORES (población y tasa) son inventados y no corresponden a ningún concejo.
 """
 
 from __future__ import annotations
@@ -11,11 +11,7 @@ from typing import Any
 
 from ..concejos import CONCEJOS
 from ..datos import cortes_por_quintiles, lista_concejos
-
-COLUMNAS_GEOMETRIA = 13
-FILAS_GEOMETRIA = 6
-LADO_X = 40
-LADO_Y = 56
+from ..geometria import cargar
 
 
 def concejos_buscador() -> list[dict[str, str]]:
@@ -23,42 +19,20 @@ def concejos_buscador() -> list[dict[str, str]]:
     return lista_concejos("#ficha-{id}")
 
 
-def _vertices(azar: random.Random) -> list[list[tuple[float, float]]]:
-    """Rejilla de vértices con ruido: celdas vecinas comparten lados, como un mapa."""
-    malla = []
-    for j in range(FILAS_GEOMETRIA + 1):
-        fila = []
-        for i in range(COLUMNAS_GEOMETRIA + 1):
-            borde = i in (0, COLUMNAS_GEOMETRIA) or j in (0, FILAS_GEOMETRIA)
-            ruido = 4 if borde else 9
-            x = i * LADO_X + azar.uniform(-ruido, ruido)
-            y = j * LADO_Y + azar.uniform(-ruido, ruido)
-            fila.append((x, y))
-        malla.append(fila)
-    return malla
-
-
 def mapa_concejos() -> list[dict[str, Any]]:
-    """78 celdas de geometría FICTICIA con población y tasa FICTICIAS (3 sin dato, 9 pequeñas)."""
+    """Los 78 concejos con código INE real y población y tasa FICTICIAS (3 sin dato, 9 pequeñas).
+
+    La geometría (``real`` o ``teselas``) la pone el macro; aquí solo van los VALORES inventados.
+    """
     azar = random.Random(2099)
-    malla = _vertices(azar)
     concejos = []
-    for n in range(COLUMNAS_GEOMETRIA * FILAS_GEOMETRIA):
-        j, i = divmod(n, COLUMNAS_GEOMETRIA)
-        cuatro = [malla[j][i], malla[j][i + 1], malla[j + 1][i + 1], malla[j + 1][i]]
-        d = "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in cuatro) + " Z"
+    for n, codigo in enumerate(sorted(cargar("real")["concejos"])):
         poblacion = int(10 ** azar.uniform(2.4, 5.0))
         # Los concejos pequeños oscilan más: justo lo que el aviso debe advertir.
         valor = round(max(0.5, azar.gauss(12, 3 + 2500 / poblacion)), 1)
+        sin_dato = n in (7, 40, 66)
         concejos.append(
-            {
-                "nombre": f"Concejo FICTICIO {n + 1}",
-                "poblacion": poblacion,
-                "valor": None if n in (7, 40, 66) else valor,
-                "d": d,
-                "tx": round(sum(x for x, _ in cuatro) / 4, 1),
-                "ty": round(sum(y for _, y in cuatro) / 4, 1),
-            }
+            {"codigo_ine": codigo, "poblacion": poblacion, "valor": None if sin_dato else valor}
         )
     return concejos
 

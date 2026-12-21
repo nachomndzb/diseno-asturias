@@ -40,7 +40,8 @@
 {{ datos_descarga("demo-datos", "2099-01-15", "Responsable FICTICIO", "CC BY 4.0", "#pie", csv_url="https://ejemplo.invalid/datos.csv", json_url="https://ejemplo.invalid/datos.json", licencia_url="https://ejemplo.invalid/licencia", nivel=3, nota="Datos FICTICIOS.") }}
 
 <h2 id="mapa">Mapa y diagrama de puntos</h2>
-{{ mapa_coloreado("demo-mapa", "Ayudas por habitante FICTICIAS", "Mapa de 78 concejos FICTICIOS en cinco tramos. Datos inventados.", mapa_concejos, mapa_cortes, "euros por habitante", "Datos FICTICIOS de ejemplo", "2099-01-15", umbral_pequeno=1000, nota_geometria="Geometría FICTICIA de prueba. No representa el territorio real.") }}
+{{ mapa_coloreado("demo-mapa", "Ayudas por habitante FICTICIAS", "Mapa de los 78 concejos en cinco clases. Los límites son reales; los valores son inventados.", mapa_concejos, mapa_cortes, "euros por habitante", "Datos FICTICIOS de ejemplo", "2099-01-15", umbral_pequeno=1000, nota_geometria="Valores FICTICIOS de prueba. Solo los límites del mapa son reales.", geometria="real") }}
+{{ mapa_coloreado("demo-teselas", "Ayudas por habitante FICTICIAS (teselas)", "Una tesela por concejo, colocada según su posición real. Valores inventados.", mapa_concejos, mapa_cortes, "euros por habitante", "Datos FICTICIOS de ejemplo", "2099-01-15", umbral_pequeno=1000, geometria="teselas") }}
 {{ puntos_por_tramo("demo-puntos", "Puntuación por tramo de población (FICTICIA)", "Un punto por concejo FICTICIO en cada tramo de población.", puntos_tramos, 0, 100, [{"desde": 0, "hasta": 40, "nombre": "Baja"}, {"desde": 40, "hasta": 70, "nombre": "Media"}, {"desde": 70, "hasta": 100, "nombre": "Alta"}], "puntos de 100", "Datos FICTICIOS de ejemplo", "2099-01-15") }}
 
 <h2 id="asturianu">Tipografía y asturiano</h2>

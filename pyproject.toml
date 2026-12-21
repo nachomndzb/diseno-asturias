@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "diseno-asturias"
-version = "0.2.0"
+version = "0.3.0"
 description = "Sistema de diseño común de la cartera de transparencia de Asturias: CSS con tokens, fuentes autoalojadas, macros Jinja y tema de ECharts"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -22,6 +22,7 @@ where = ["src"]
 diseno_asturias = [
   "css/*.css", "fuentes/*", "js/*.js", "plantillas/*.html",
   "graficos/*.json", "graficos/*.mjs", "graficos/*.svg", "historias/*.yaml",
+  "geo/*.json", "geo/*.md",
 ]
 
 [tool.ruff]
@@ -33,6 +34,7 @@ select = ["E", "F", "I", "UP", "B"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["E501"]
+"scripts/*" = ["E501"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["diseno_asturias"]
