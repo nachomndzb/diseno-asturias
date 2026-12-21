@@ -12,10 +12,10 @@ Catálogo de todos los componentes con datos FICTICIOS: `docs/demo/index.html`.
 En el `pyproject.toml` del proyecto, fijando la versión:
 
 ```toml
-dependencies = ["diseno-asturias @ git+https://github.com/<organizacion>/diseno-asturias@v0.1.0"]
+dependencies = ["diseno-asturias @ git+https://github.com/nachomndzb/diseno-asturias@v0.1.0"]
 ```
 
-O a mano: `pip install "git+https://github.com/<organizacion>/diseno-asturias@v0.1.0"`.
+O a mano: `pip install "git+https://github.com/nachomndzb/diseno-asturias@v0.1.0"`.
 Para desarrollar el propio diseño: `pip install -e ".[dev]"`, y `ruff check . && pytest`.
 
 ## Usarlo en un proyecto
