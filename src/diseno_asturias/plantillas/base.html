@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="{{ idioma | default('es') }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block titulo %}{{ titulo | default('') }}{% endblock %}</title>
+{%- set ruta = ruta_diseno | default('diseno') %}
+<link rel="stylesheet" href="{{ ruta }}/css/fuentes.css">
+<link rel="stylesheet" href="{{ ruta }}/css/tokens.css">
+<link rel="stylesheet" href="{{ ruta }}/css/base.css">
+<link rel="stylesheet" href="{{ ruta }}/css/componentes.css">
+<link rel="stylesheet" href="{{ ruta }}/css/imprimir.css" media="print">
+{% block cabecera_html %}{% endblock %}
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+{% block avisos %}{% endblock %}
+{% block cabecera %}{% endblock %}
+<main id="contenido" tabindex="-1">
+{% block contenido %}{% endblock %}
+</main>
+{% block pie %}{% endblock %}
+{% block scripts %}{% endblock %}
+</body>
+</html>

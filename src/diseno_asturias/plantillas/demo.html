@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "macros.html" import cabecera, pie, aviso, etiqueta_ia, procedencia, cifra, tabla, ficha_concejo, grafico %}
+{% block titulo %}Catálogo de componentes (datos FICTICIOS) · Diseño Asturias{% endblock %}
+{% block cabecera_html %}<script src="diseno/js/ordenar.js" defer></script>{% endblock %}
+{% block avisos %}
+{% call aviso("ficticio", titulo="DATOS FICTICIOS.") %}Esta página es un catálogo de componentes. Todos los nombres, cifras y documentos están inventados y no corresponden a ningún ayuntamiento ni organismo.{% endcall %}
+{% endblock %}
+{% block cabecera %}{{ cabecera("Catálogo de Diseño Asturias", inicio="#", enlaces=enlaces, actual="#avisos", quienes_url="#pie", idiomas=idiomas) }}{% endblock %}
+{% block contenido %}
+<h1>Catálogo de componentes</h1>
+<p>Versión de demostración de <code>diseno-asturias</code>. Cada ejemplo usa datos FICTICIOS.</p>
+
+<h2 id="avisos">Avisos y etiqueta de IA</h2>
+{% call aviso("provisional") %}La metodología está en versión candidata y los resultados pueden cambiar. (Ejemplo FICTICIO.){% endcall %}
+{% call aviso("ia") %}Revisado por una persona FICTICIA. El texto oficial es el documento enlazado.{% endcall %}
+{% call aviso("ficticio") %}Datos inventados para probar la web.{% endcall %}
+<p>Etiqueta en línea: {{ etiqueta_ia(revisado_por="una persona FICTICIA") }}</p>
+
+<h2 id="cifra">Cifra con su procedencia</h2>
+{{ cifra("demo-cifra", "Presupuesto por habitante (FICTICIO)", "1.210,50", "euros", fuente) }}
+<p>La misma cita, suelta:</p>
+{{ procedencia(fuente.publicador, fuente.documento, fuente.fecha, fuente.pagina, fuente.huella, fuente.descarga, "demo-cifra") }}
+
+<h2 id="tabla">Tabla de datos</h2>
+{{ tabla("demo-tabla", "Ranking FICTICIO", columnas, filas_tabla, nota="Datos FICTICIOS. \"No evaluable\" no es lo mismo que cero. Pulsa una cabecera para ordenar (con JavaScript).", ordenable=True) }}
+
+<h2 id="ficha-demo">Ficha de concejo</h2>
+{{ ficha_concejo("Concejo FICTICIO de Valdeprueba", "99999", "2099", "Tramo FICTICIO B", areas, puntuacion="58 de 100", ficticio=True, nivel=3, corregir_url="#pie") }}
+
+<h2 id="grafico">Gráfico con tabla alternativa</h2>
+{{ grafico("demo-grafico", "Puntuación de ocho concejos FICTICIOS",
+   "Barras horizontales ordenadas de mayor a menor. El primero tiene 92 puntos y el último 21; la mediana es 62. Todos los datos son FICTICIOS.",
+   svg, "Datos FICTICIOS de ejemplo", "2099-01-15", columnas_grafico, filas_grafico) }}
+
+<h2 id="asturianu">Tipografía y asturiano</h2>
+<p class="texto-largo" lang="ast">Ḷḷena, ñ, ḷ, ḥ, Ḷ, Ḥ: los caracteres propios del asturianu salen con la fuente del diseño, no con la de reserva. Texto de ejemplo FICTICIO.</p>
+{% endblock %}
+{% block pie %}<div id="pie">{{ pie("2099 (FICTICIA)", "2099-01-15", metodologia_url="#", quienes_url="#pie", version_metodologia="0.0 (FICTICIA)") }}</div>{% endblock %}

@@ -1,0 +1,21 @@
+{
+  "grid": { "left": 190, "right": 60, "top": 34, "bottom": 36 },
+  "xAxis": { "type": "value", "min": 0, "max": 100, "name": "Puntos sobre 100 (FICTICIOS)", "nameLocation": "middle", "nameGap": 26 },
+  "yAxis": {
+    "type": "category",
+    "inverse": true,
+    "data": ["Concejo FICTICIO 1", "Concejo FICTICIO 2", "Concejo FICTICIO 3", "Concejo FICTICIO 4", "Concejo FICTICIO 5", "Concejo FICTICIO 6", "Concejo FICTICIO 7", "Concejo FICTICIO 8"]
+  },
+  "series": [
+    {
+      "type": "bar",
+      "barWidth": 22,
+      "data": [92, 81, 74, 66, 58, 47, 35, 21],
+      "label": { "show": true, "position": "right", "formatter": "{c}", "color": "#1a1a1a", "fontWeight": 700 },
+      "markLine": {
+        "symbol": "none",
+        "data": [{ "xAxis": 62, "label": { "formatter": "Mediana 62", "position": "start" } }]
+      }
+    }
+  ]
+}

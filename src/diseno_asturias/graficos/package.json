@@ -1,0 +1,9 @@
+{
+  "name": "diseno-asturias-graficos",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Paso opcional: renderiza gráficos ECharts a SVG en servidor",
+  "type": "module",
+  "license": "MIT",
+  "dependencies": { "echarts": "6.1.0" }
+}

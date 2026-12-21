@@ -1,0 +1,187 @@
+{#- Macros de diseno-asturias. Se importan con:
+    {% from "macros.html" import cabecera, pie, aviso, tabla, ficha_concejo, grafico %}
+    Los macros no ven las variables de la plantilla: todo entra por parámetros. -#}
+
+{% macro icono(nombre) -%}
+{#- Iconos de 16x16, solo decorativos (el significado va siempre en texto). -#}
+<svg class="icono" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+{%- if nombre == "cumple" %}<path d="M3 8.5l3.2 3.2L13 4.5"/>
+{%- elif nombre == "parcial" %}<circle cx="8" cy="8" r="5.5"/><path d="M8 2.5v11" stroke-width="2.5"/>
+{%- elif nombre == "no_cumple" %}<path d="M4 4l8 8M12 4l-8 8"/>
+{%- elif nombre == "no_aplica" %}<path d="M3.5 8h9"/>
+{%- elif nombre == "no_evaluable" %}<path d="M6 6.2a2.2 2.2 0 1 1 3.3 1.9C8.4 8.6 8 9.1 8 10M8 12.6v.4"/>
+{%- elif nombre == "provisional" %}<path d="M8 2l6.5 11.5h-13z"/><path d="M8 6.5v3.2M8 11.7v.3"/>
+{%- elif nombre == "ia" %}<path d="M8 1.5l1.6 4.9 4.9 1.6-4.9 1.6L8 14.5l-1.6-4.9L1.5 8l4.9-1.6z"/>
+{%- elif nombre == "ficticio" %}<circle cx="8" cy="8" r="6"/><path d="M5.5 5.5l5 5M10.5 5.5l-5 5"/>
+{%- endif %}</svg>
+{%- endmacro %}
+
+{% macro cabecera(marca, inicio="/", enlaces=[], actual=None, independiente_texto="Proyecto independiente", quienes_url="/quienes-somos/", idiomas=[], idioma_actual="es") -%}
+{#- Cabecera independiente: marca en serifa sobre papel y etiqueta fija de independencia.
+    `marca` es un nombre descriptivo propio; no uses escudos, banderas ni nombres de instituciones. -#}
+<header class="cabecera">
+  <div class="cabecera__fila">
+    <p class="marca"><a href="{{ inicio }}">{{ marca }}</a></p>
+    <p class="etiqueta-indep"><a href="{{ quienes_url }}">{{ independiente_texto }}</a></p>
+    <nav aria-label="Principal">
+      <ul>
+      {%- for e in enlaces %}
+        <li><a href="{{ e.url }}"{% if actual and e.url == actual %} aria-current="page"{% endif %}>{{ e.texto }}</a></li>
+      {%- endfor %}
+      </ul>
+    </nav>
+    {%- if idiomas %}
+    <nav class="idiomas" aria-label="Idioma">
+      <ul>
+      {%- for i in idiomas %}
+        <li><a href="{{ i.url }}" lang="{{ i.codigo }}" hreflang="{{ i.codigo }}"{% if i.codigo == idioma_actual %} aria-current="true"{% endif %}>{{ i.nombre }}</a></li>
+      {%- endfor %}
+      </ul>
+    </nav>
+    {%- endif %}
+  </div>
+</header>
+{%- endmacro %}
+
+{% macro aviso(tipo="provisional", titulo=None) -%}
+{#- tipo: provisional | ia | ficticio. El texto va dentro del bloque {% call %}.
+    Los avisos informan con role="status"; el ficticio usa role="alert". -#}
+{%- set palabras = {"provisional": "Datos provisionales.", "ia": "Resumen generado con IA.", "ficticio": "DATOS FICTICIOS."} %}
+<div class="aviso aviso--{{ tipo }}" role="{{ 'alert' if tipo == 'ficticio' else 'status' }}">
+  <span class="aviso__icono">{{ icono(tipo) }}</span>
+  <div class="aviso__cuerpo"><p><strong>{{ titulo or palabras[tipo] }}</strong> {% if caller %}{{ caller() }}{% endif %}</p></div>
+</div>
+{%- endmacro %}
+
+{% macro aviso_provisional(texto) -%}
+{% call aviso("provisional") %}{{ texto }}{% endcall %}
+{%- endmacro %}
+
+{% macro etiqueta_ia(revisado_por=None) -%}
+<span class="etiqueta-ia">{{ icono("ia") }}Resumen generado con IA</span>
+{%- if revisado_por %} <span class="nota">Revisado por {{ revisado_por }}.</span>{% endif %}
+{%- endmacro %}
+
+{% macro procedencia(publicador, documento, fecha=None, pagina=None, huella=None, descarga=None, ancla=None) -%}
+{#- Cita de procedencia: de dónde sale el dato. El publicador oficial figura como fuente, no como autor de la página. -#}
+<dl class="procedencia">
+  <dt>Publicador</dt><dd>{{ publicador }}</dd>
+  <dt>Documento</dt><dd>{{ documento }}</dd>
+  {%- if fecha %}<dt>Fecha</dt><dd><time datetime="{{ fecha }}">{{ fecha }}</time></dd>{% endif %}
+  {%- if pagina %}<dt>Página</dt><dd>{{ pagina }}</dd>{% endif %}
+  {%- if huella %}<dt>Huella</dt><dd><code>{{ huella }}</code></dd>{% endif %}
+  {%- if descarga %}<dt>Descarga</dt><dd><a href="{{ descarga }}">Documento original</a><br><span class="url">{{ descarga }}</span></dd>{% endif %}
+  {%- if ancla %}<dt>Ancla</dt><dd><a href="#{{ ancla }}"><code>#{{ ancla }}</code></a></dd>{% endif %}
+</dl>
+{%- endmacro %}
+
+{% macro cifra(id, etiqueta, valor, unidad=None, fuente={}) -%}
+{#- Una cifra con su procedencia pegada debajo (en <details>, accesible con teclado). `id` debe ser único en la página. -#}
+<div class="cifra" id="{{ id }}">
+  <p class="cifra__etiqueta" id="{{ id }}-etiqueta">{{ etiqueta }}</p>
+  <p class="cifra__valor"><data value="{{ valor }}">{{ valor }}</data>{% if unidad %} <span class="cifra__unidad">{{ unidad }}</span>{% endif %}</p>
+  <details>
+    <summary>De dónde sale esta cifra</summary>
+    {{ procedencia(fuente.publicador, fuente.documento, fuente.fecha, fuente.pagina, fuente.huella, fuente.descarga, id) }}
+  </details>
+</div>
+{%- endmacro %}
+
+{% macro tabla(id, titulo, columnas, filas, nota=None, ordenable=False) -%}
+{#- Tabla de datos accesible.
+    columnas: lista de {"texto", "num": bool, "unidad": opcional}. La primera columna es la cabecera de fila.
+    filas: lista de listas. Un valor None se pinta como "No evaluable" (distinto del cero).
+    Una celda puede ser {"valor": "...", "orden": 12.5} para ordenar por número. -#}
+<div class="tabla-datos" role="region" aria-labelledby="{{ id }}-titulo" tabindex="0">
+<table{% if ordenable %} class="ordenable"{% endif %}>
+  <caption id="{{ id }}-titulo">{{ titulo }}{% if nota %}<span class="nota">{{ nota }}</span>{% endif %}</caption>
+  <thead>
+    <tr>
+    {%- for c in columnas %}
+      <th scope="col"{% if c.num %} class="num"{% endif %}>{{ c.texto }}{% if c.unidad %}<span class="unidad">({{ c.unidad }})</span>{% endif %}</th>
+    {%- endfor %}
+    </tr>
+  </thead>
+  <tbody>
+  {%- for fila in filas %}
+    <tr>
+    {%- for celda in fila %}
+      {%- set v = celda.valor if celda is mapping else celda %}
+      {%- if loop.first %}
+      <th scope="row">{{ v }}</th>
+      {%- elif v is none %}
+      <td class="no-evaluable{% if columnas[loop.index0].num %} num{% endif %}">No evaluable</td>
+      {%- else %}
+      <td{% if columnas[loop.index0].num %} class="num"{% endif %}{% if celda is mapping and celda.orden is defined %} data-orden="{{ celda.orden }}"{% endif %}>{{ v }}</td>
+      {%- endif %}
+    {%- endfor %}
+    </tr>
+  {%- endfor %}
+  </tbody>
+</table>
+</div>
+{%- endmacro %}
+
+{% macro estado(clave) -%}
+{%- set textos = {"cumple": "Cumple", "parcial": "Cumple en parte", "no_cumple": "No cumple", "no_aplica": "No aplica", "no_evaluable": "No evaluable"} %}
+<span class="estado estado--{{ clave | replace('_', '-') }}">{{ icono(clave) }}{{ textos[clave] }}</span>
+{%- endmacro %}
+
+{% macro ficha_concejo(nombre, ine, edicion, tramo, areas, corregir_url="/corregir/", puntuacion=None, ficticio=False, nivel=1) -%}
+{#- nivel: nivel del encabezado del concejo (1 por defecto; usa 2 si la página ya tiene un h1). areas: lista de {"nombre", "indicadores": [{"id", "nombre", "estado", "valor", "fuente": {...}}]}. -#}
+<article class="ficha" aria-labelledby="ficha-{{ ine }}">
+  <h{{ nivel }} id="ficha-{{ ine }}">{{ nombre }}{% if ficticio %} <span class="etiqueta-indep">FICTICIO</span>{% endif %}</h{{ nivel }}>
+  <dl class="ficha__meta">
+    <div><dt>Código INE</dt><dd>{{ ine }}</dd></div>
+    <div><dt>Edición</dt><dd>{{ edicion }}</dd></div>
+    <div><dt>Tramo</dt><dd>{{ tramo }}</dd></div>
+    {%- if puntuacion is not none %}<div><dt>Puntuación</dt><dd class="ficha__puntuacion">{{ puntuacion }}</dd></div>{% endif %}
+  </dl>
+  {%- for area in areas %}
+  <section class="ficha__area" aria-labelledby="area-{{ ine }}-{{ loop.index }}">
+    <h{{ nivel + 1 }} id="area-{{ ine }}-{{ loop.index }}">{{ area.nombre }}</h{{ nivel + 1 }}>
+    <ul class="indicadores">
+    {%- for ind in area.indicadores %}
+      <li id="ind-{{ ind.id }}">
+        <p class="indicadores__nombre">{{ ind.nombre }}</p>
+        <div>
+          <p>{{ estado(ind.estado) }}{% if ind.valor %} <span class="num">{{ ind.valor }}</span>{% endif %}</p>
+          {%- if ind.fuente %}
+          <details><summary class="nota">Procedencia</summary>
+          {{ procedencia(ind.fuente.publicador, ind.fuente.documento, ind.fuente.fecha, ind.fuente.pagina, ind.fuente.huella, ind.fuente.descarga, "ind-" ~ ind.id) }}
+          </details>
+          {%- endif %}
+        </div>
+      </li>
+    {%- endfor %}
+    </ul>
+  </section>
+  {%- endfor %}
+  <p class="ficha__corregir"><a href="{{ corregir_url }}">Cómo corregir un dato</a></p>
+</article>
+{%- endmacro %}
+
+{% macro grafico(id, titulo, descripcion, svg, fuente, fecha, columnas, filas) -%}
+{#- Figura de gráfico: <figure> con <figcaption> (título, fuente y fecha), descripción escrita a mano
+    y la misma información en una tabla alternativa. `svg` es el SVG ya renderizado (cadena de confianza). -#}
+<figure class="grafico" id="{{ id }}">
+  <figcaption>
+    <strong class="grafico__titulo" id="{{ id }}-titulo">{{ titulo }}</strong>
+    <span class="grafico__fuente">Fuente: {{ fuente }}. Datos a <time datetime="{{ fecha }}">{{ fecha }}</time>.</span>
+  </figcaption>
+  <p class="grafico__descripcion" id="{{ id }}-descripcion">{{ descripcion }}</p>
+  <div class="grafico__lienzo" role="img" aria-labelledby="{{ id }}-titulo {{ id }}-descripcion">{{ svg | safe }}</div>
+  <details class="grafico__datos">
+    <summary>Ver los datos en una tabla</summary>
+    {{ tabla(id ~ "-tabla", titulo ~ ": datos", columnas, filas) }}
+  </details>
+</figure>
+{%- endmacro %}
+
+{% macro pie(edicion, generado, metodologia_url="/metodologia/", quienes_url="/quienes-somos/", licencia_datos="CC BY 4.0", licencia_datos_url="https://creativecommons.org/licenses/by/4.0/deed.es", licencia_codigo="MIT", version_metodologia=None) -%}
+<footer class="pie">
+  <p>Edición: {{ edicion }}{% if version_metodologia %} · Metodología {{ version_metodologia }}{% endif %} · Generado el <time datetime="{{ generado }}">{{ generado }}</time>. <a href="{{ metodologia_url }}">Metodología</a>.</p>
+  <p>Datos bajo licencia <a href="{{ licencia_datos_url }}">{{ licencia_datos }}</a>. Código bajo licencia {{ licencia_codigo }}.</p>
+  <p class="pie__independencia">Proyecto independiente. No es una web del Principado de Asturias, del Gobierno de España ni de ningún ayuntamiento. <a href="{{ quienes_url }}">Quiénes somos</a>.</p>
+</footer>
+{%- endmacro %}

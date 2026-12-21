@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "diseno-asturias"
+version = "0.1.0"
+description = "Sistema de diseño común de la cartera de transparencia de Asturias: CSS con tokens, fuentes autoalojadas, macros Jinja y tema de ECharts"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["jinja2>=3.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5", "fonttools>=4.50", "brotli>=1.1", "html5lib>=1.1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+diseno_asturias = [
+  "css/*.css", "fuentes/*", "js/*.js", "plantillas/*.html",
+  "graficos/*.json", "graficos/*.mjs", "graficos/*.svg",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["diseno_asturias"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

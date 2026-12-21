@@ -1,0 +1,37 @@
+/* Reinicio, tipografía, enlaces y foco */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font: var(--t0) / var(--interlineado) var(--fuente-texto);
+  color: var(--tinta);
+  background: var(--papel);
+}
+main { max-width: var(--ancho-datos); margin: 0 auto; padding: var(--e-4); }
+h1, h2, h3, h4 { font-family: var(--fuente-titulo); font-weight: 700; line-height: var(--interlineado-titulo); }
+h1 { font-size: var(--t4); margin: var(--e-5) 0 var(--e-3); }
+h2 { font-size: var(--t2); margin: var(--e-6) 0 var(--e-3); padding-bottom: var(--e-1); border-bottom: var(--borde); }
+h3 { font-size: var(--t1); margin: var(--e-5) 0 var(--e-2); }
+.texto-largo { max-width: var(--ancho-texto); font-family: var(--fuente-titulo); }
+.texto-largo h1, .texto-largo h2, .texto-largo h3 { font-family: var(--fuente-titulo); }
+a { color: var(--enlace); text-underline-offset: 0.15em; }
+a:visited { color: var(--enlace-visitado); }
+a:hover { text-decoration-thickness: 2px; }
+code, kbd, .id { font-family: var(--fuente-mono); font-size: 0.92em; }
+.id { font-weight: 700; }
+small, .nota { font-size: var(--t-1); color: var(--tinta-suave); }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Foco visible: 3 px, contraste mayor de 3:1 sobre todos los fondos (WCAG 1.4.11) */
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+:focus:not(:focus-visible) { outline: none; }
+main:focus-visible { outline-offset: -3px; }
+.sobre-oscuro :focus-visible, thead th:focus-visible, .saltar:focus-visible { outline-color: var(--foco-inverso); outline-offset: -3px; }
+
+.saltar { position: absolute; left: -999px; top: 0; z-index: 10; padding: var(--e-2) var(--e-4); background: var(--tinta); color: var(--blanco); }
+.saltar:focus { left: 0; }
+.solo-lectores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+@media (max-width: 40rem) { main { padding: var(--e-3); } }

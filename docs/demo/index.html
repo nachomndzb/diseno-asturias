@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo de componentes (datos FICTICIOS) · Diseño Asturias</title>
+<link rel="stylesheet" href="diseno/css/fuentes.css">
+<link rel="stylesheet" href="diseno/css/tokens.css">
+<link rel="stylesheet" href="diseno/css/base.css">
+<link rel="stylesheet" href="diseno/css/componentes.css">
+<link rel="stylesheet" href="diseno/css/imprimir.css" media="print">
+<script src="diseno/js/ordenar.js" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+
+<div class="aviso aviso--ficticio" role="alert">
+  <span class="aviso__icono"><svg class="icono" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M5.5 5.5l5 5M10.5 5.5l-5 5"/></svg></span>
+  <div class="aviso__cuerpo"><p><strong>DATOS FICTICIOS.</strong> Esta página es un catálogo de componentes. Todos los nombres, cifras y documentos están inventados y no corresponden a ningún ayuntamiento ni organismo.</p></div>
+</div>
+
+<header class="cabecera">
+  <div class="cabecera__fila">
+    <p class="marca"><a href="#">Catálogo de Diseño Asturias</a></p>
+    <p class="etiqueta-indep"><a href="#pie">Proyecto independiente</a></p>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#avisos" aria-current="page">Avisos</a></li>
+        <li><a href="#cifra">Cifra</a></li>
+        <li><a href="#tabla">Tabla</a></li>
+        <li><a href="#ficha">Ficha</a></li>
+        <li><a href="#grafico">Gráfico</a></li>
+      </ul>
+    </nav>
+    <nav class="idiomas" aria-label="Idioma">
+      <ul>
+        <li><a href="#" lang="es" hreflang="es" aria-current="true">Castellano</a></li>
+        <li><a href="#asturianu" lang="ast" hreflang="ast">Asturianu</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="contenido" tabindex="-1">
+
+<h1>Catálogo de componentes</h1>
+<p>Versión de demostración de <code>diseno-asturias</code>. Cada ejemplo usa datos FICTICIOS.</p>
+
+<h2 id="avisos">Avisos y etiqueta de IA</h2>
+
+<div class="aviso aviso--provisional" role="status">
+  <span class="aviso__icono"><svg class="icono" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2l6.5 11.5h-13z"/><path d="M8 6.5v3.2M8 11.7v.3"/></svg></span>
+  <div class="aviso__cuerpo"><p><strong>Datos provisionales.</strong> La metodología está en versión candidata y los resultados pueden cambiar. (Ejemplo FICTICIO.)</p></div>
+</div>
+
+<div class="aviso aviso--ia" role="status">
+  <span class="aviso__icono"><svg class="icono" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5l1.6 4.9 4.9 1.6-4.9 1.6L8 14.5l-1.6-4.9L1.5 8l4.9-1.6z"/></svg></span>
+  <div class="aviso__cuerpo"><p><strong>Resumen generado con IA.</strong> Revisado por una persona FICTICIA. El texto oficial es el documento enlazado.</p></div>
+</div>
+
+<div class="aviso aviso--ficticio" role="alert">
+  <span class="aviso__icono"><svg class="icono" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M5.5 5.5l5 5M10.5 5.5l-5 5"/></svg></span>
+  <div class="aviso__cuerpo"><p><strong>DATOS FICTICIOS.</strong> Datos inventados para probar la web.</p></div>
+</div>
+<p>Etiqueta en línea: <span class="etiqueta-ia"><svg class="icono" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5l1.6 4.9 4.9 1.6-4.9 1.6L8 14.5l-1.6-4.9L1.5 8l4.9-1.6z"/></svg>Resumen generado con IA</span> <span class="nota">Revisado por una persona FICTICIA.</span></p>
+
+<h2 id="cifra">Cifra con su procedencia</h2>
+<div class="cifra" id="demo-cifra">
+  <p class="cifra__etiqueta" id="demo-cifra-etiqueta">Presupuesto por habitante (FICTICIO)</p>
+  <p class="cifra__valor"><data value="1.210,50">1.210,50</data> <span class="cifra__unidad">euros</span></p>
+  <details>
+    <summary>De dónde sale esta cifra</summary>
+    <dl class="procedencia">
+  <dt>Publicador</dt><dd>Organismo FICTICIO de ejemplo</dd>
+  <dt>Documento</dt><dd>Memoria FICTICIA 2099</dd><dt>Fecha</dt><dd><time datetime="2099-01-15">2099-01-15</time></dd><dt>Página</dt><dd>12</dd><dt>Huella</dt><dd><code>sha256:0000ficticio0000</code></dd><dt>Descarga</dt><dd><a href="https://ejemplo.invalid/memoria-ficticia.pdf">Documento original</a><br><span class="url">https://ejemplo.invalid/memoria-ficticia.pdf</span></dd><dt>Ancla</dt><dd><a href="#demo-cifra"><code>#demo-cifra</code></a></dd>
+</dl>
+  </details>
+</div>
+<p>La misma cita, suelta:</p>
+<dl class="procedencia">
+  <dt>Publicador</dt><dd>Organismo FICTICIO de ejemplo</dd>
+  <dt>Documento</dt><dd>Memoria FICTICIA 2099</dd><dt>Fecha</dt><dd><time datetime="2099-01-15">2099-01-15</time></dd><dt>Página</dt><dd>12</dd><dt>Huella</dt><dd><code>sha256:0000ficticio0000</code></dd><dt>Descarga</dt><dd><a href="https://ejemplo.invalid/memoria-ficticia.pdf">Documento original</a><br><span class="url">https://ejemplo.invalid/memoria-ficticia.pdf</span></dd><dt>Ancla</dt><dd><a href="#demo-cifra"><code>#demo-cifra</code></a></dd>
+</dl>
+
+<h2 id="tabla">Tabla de datos</h2>
+<div class="tabla-datos" role="region" aria-labelledby="demo-tabla-titulo" tabindex="0">
+<table class="ordenable">
+  <caption id="demo-tabla-titulo">Ranking FICTICIO<span class="nota">Datos FICTICIOS. &#34;No evaluable&#34; no es lo mismo que cero. Pulsa una cabecera para ordenar (con JavaScript).</span></caption>
+  <thead>
+    <tr>
+      <th scope="col">Concejo FICTICIO</th>
+      <th scope="col" class="num">Puntuación<span class="unidad">(puntos de 100)</span></th>
+      <th scope="col" class="num">Presupuesto por habitante<span class="unidad">(euros)</span></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Concejo FICTICIO 1</th>
+      <td class="num" data-orden="92">92</td>
+      <td class="num" data-orden="1210.5">1.210,50</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 2</th>
+      <td class="num" data-orden="81">81</td>
+      <td class="num" data-orden="980.0">980,00</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 3</th>
+      <td class="num" data-orden="74">74</td>
+      <td class="no-evaluable num">No evaluable</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 4</th>
+      <td class="num" data-orden="66">66</td>
+      <td class="num" data-orden="1105.25">1.105,25</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 5</th>
+      <td class="num" data-orden="58">58</td>
+      <td class="num" data-orden="890.4">890,40</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 6</th>
+      <td class="num" data-orden="47">47</td>
+      <td class="no-evaluable num">No evaluable</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 7</th>
+      <td class="num" data-orden="35">35</td>
+      <td class="num" data-orden="760.0">760,00</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 8</th>
+      <td class="num" data-orden="21">21</td>
+      <td class="num" data-orden="702.8">702,80</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="ficha-demo">Ficha de concejo</h2>
+<article class="ficha" aria-labelledby="ficha-99999">
+  <h3 id="ficha-99999">Concejo FICTICIO de Valdeprueba <span class="etiqueta-indep">FICTICIO</span></h3>
+  <dl class="ficha__meta">
+    <div><dt>Código INE</dt><dd>99999</dd></div>
+    <div><dt>Edición</dt><dd>2099</dd></div>
+    <div><dt>Tramo</dt><dd>Tramo FICTICIO B</dd></div><div><dt>Puntuación</dt><dd class="ficha__puntuacion">58 de 100</dd></div>
+  </dl>
+  <section class="ficha__area" aria-labelledby="area-99999-1">
+    <h4 id="area-99999-1">Información económica</h4>
+    <ul class="indicadores">
+      <li id="ind-demo-1">
+        <p class="indicadores__nombre">Presupuesto publicado</p>
+        <div>
+          <p>
+<span class="estado estado--cumple"><svg class="icono" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg>Cumple</span> <span class="num">1.210,50 euros por habitante</span></p>
+          <details><summary class="nota">Procedencia</summary>
+          <dl class="procedencia">
+  <dt>Publicador</dt><dd>Organismo FICTICIO de ejemplo</dd>
+  <dt>Documento</dt><dd>Memoria FICTICIA 2099</dd><dt>Fecha</dt><dd><time datetime="2099-01-15">2099-01-15</time></dd><dt>Página</dt><dd>12</dd><dt>Huella</dt><dd><code>sha256:0000ficticio0000</code></dd><dt>Descarga</dt><dd><a href="https://ejemplo.invalid/memoria-ficticia.pdf">Documento original</a><br><span class="url">https://ejemplo.invalid/memoria-ficticia.pdf</span></dd><dt>Ancla</dt><dd><a href="#ind-demo-1"><code>#ind-demo-1</code></a></dd>
+</dl>
+          </details>
+        </div>
+      </li>
+      <li id="ind-demo-2">
+        <p class="indicadores__nombre">Ejecución trimestral</p>
+        <div>
+          <p>
+<span class="estado estado--parcial"><svg class="icono" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5v11" stroke-width="2.5"/></svg>Cumple en parte</span> <span class="num">3 de 4 trimestres</span></p>
+          <details><summary class="nota">Procedencia</summary>
+          <dl class="procedencia">
+  <dt>Publicador</dt><dd>Organismo FICTICIO de ejemplo</dd>
+  <dt>Documento</dt><dd>Memoria FICTICIA 2099</dd><dt>Fecha</dt><dd><time datetime="2099-01-15">2099-01-15</time></dd><dt>Página</dt><dd>12</dd><dt>Huella</dt><dd><code>sha256:0000ficticio0000</code></dd><dt>Descarga</dt><dd><a href="https://ejemplo.invalid/memoria-ficticia.pdf">Documento original</a><br><span class="url">https://ejemplo.invalid/memoria-ficticia.pdf</span></dd><dt>Ancla</dt><dd><a href="#ind-demo-2"><code>#ind-demo-2</code></a></dd>
+</dl>
+          </details>
+        </div>
+      </li>
+      <li id="ind-demo-3">
+        <p class="indicadores__nombre">Deuda viva</p>
+        <div>
+          <p>
+<span class="estado estado--no-cumple"><svg class="icono" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>No cumple</span></p>
+        </div>
+      </li>
+    </ul>
+  </section>
+  <section class="ficha__area" aria-labelledby="area-99999-2">
+    <h4 id="area-99999-2">Información institucional</h4>
+    <ul class="indicadores">
+      <li id="ind-demo-4">
+        <p class="indicadores__nombre">Agenda de la alcaldía</p>
+        <div>
+          <p>
+<span class="estado estado--no-aplica"><svg class="icono" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h9"/></svg>No aplica</span></p>
+        </div>
+      </li>
+      <li id="ind-demo-5">
+        <p class="indicadores__nombre">Retribuciones</p>
+        <div>
+          <p>
+<span class="estado estado--no-evaluable"><svg class="icono" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6.2a2.2 2.2 0 1 1 3.3 1.9C8.4 8.6 8 9.1 8 10M8 12.6v.4"/></svg>No evaluable</span></p>
+        </div>
+      </li>
+    </ul>
+  </section>
+  <p class="ficha__corregir"><a href="#pie">Cómo corregir un dato</a></p>
+</article>
+
+<h2 id="grafico">Gráfico con tabla alternativa</h2>
+<figure class="grafico" id="demo-grafico">
+  <figcaption>
+    <strong class="grafico__titulo" id="demo-grafico-titulo">Puntuación de ocho concejos FICTICIOS</strong>
+    <span class="grafico__fuente">Fuente: Datos FICTICIOS de ejemplo. Datos a <time datetime="2099-01-15">2099-01-15</time>.</span>
+  </figcaption>
+  <p class="grafico__descripcion" id="demo-grafico-descripcion">Barras horizontales ordenadas de mayor a menor. El primero tiene 92 puntos y el último 21; la mediana es 62. Todos los datos son FICTICIOS.</p>
+  <div class="grafico__lienzo" role="img" aria-labelledby="demo-grafico-titulo demo-grafico-descripcion"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" baseProfile="full" viewBox="0 0 720 380">
+<rect width="720" height="380" x="0" y="0" fill="#ffffff"></rect>
+<path d="M190.5 34L190.5 335" fill="none" pointer-events="visible" stroke="#c8c8c8" class="zr0-cls-0"></path>
+<path d="M284.5 34L284.5 335" fill="none" pointer-events="visible" stroke="#c8c8c8" class="zr0-cls-0"></path>
+<path d="M378.5 34L378.5 335" fill="none" pointer-events="visible" stroke="#c8c8c8" class="zr0-cls-0"></path>
+<path d="M472.5 34L472.5 335" fill="none" pointer-events="visible" stroke="#c8c8c8" class="zr0-cls-0"></path>
+<path d="M566.5 34L566.5 335" fill="none" pointer-events="visible" stroke="#c8c8c8" class="zr0-cls-0"></path>
+<path d="M660.5 34L660.5 335" fill="none" pointer-events="visible" stroke="#c8c8c8" class="zr0-cls-0"></path>
+<path d="M190.5 34L190.5 335" fill="none" pointer-events="visible" stroke="#4a4a4a" stroke-linecap="round" class="zr0-cls-0"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:14px;font-family:Source Sans 3, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;" xml:space="preserve" y="7" transform="translate(425 361)" fill="#1a1a1a">Puntos sobre 100 (FICTICIOS)</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:14px;font-family:Source Sans 3, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;" xml:space="preserve" transform="translate(182 52.8125)" fill="#1a1a1a">Concejo FICTICIO 1</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:14px;font-family:Source Sans 3, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;" xml:space="preserve" transform="translate(182 90.4375)" fill="#1a1a1a">Concejo FICTICIO 2</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:14px;font-family:Source Sans 3, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;" xml:space="preserve" transform="translate(182 128.0625)" fill="#1a1a1a">Concejo FICTICIO 3</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:14px;font-family:Source Sans 3, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;" xml:space="preserve" transform="translate(182 165.6875)" fill="#1a1a1a">Concejo FICTICIO 4</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:14px;font-family:Source Sans 3, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;" xml:space="preserve" transform="translate(182 203.3125)" fill="#1a1a1a">Concejo FICTICIO 5</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:14px;font-family:Source Sans 3, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;" xml:space="preserve" transform="translate(182 240.9375)" fill="#1a1a1a">Concejo FICTICIO 6</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:14px;font-family:Source Sans 3, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;" xml:space="preserve" transform="translate(182 278.5625)" fill="#1a1a1a">Concejo FICTICIO 7</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:14px;font-family:Source Sans 3, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;" xml:space="preserve" transform="translate(182 316.1875)" fill="#1a1a1a">Concejo FICTICIO 8</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:Source Sans 3, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;" y="6.5" transform="translate(190 343)" fill="#4a4a4a">0</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:Source Sans 3, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;" y="6.5" transform="translate(284 343)" fill="#4a4a4a">20</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:Source Sans 3, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;" y="6.5" transform="translate(378 343)" fill="#4a4a4a">40</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:Source Sans 3, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;" y="6.5" transform="translate(472 343)" fill="#4a4a4a">60</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:Source Sans 3, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;" y="6.5" transform="translate(566 343)" fill="#4a4a4a">80</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:Source Sans 3, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;" y="6.5" transform="translate(660 343)" fill="#4a4a4a">100</text>
+<path d="M190.5 42.3l431.4 0l0 21l-431.4 0Z" fill="#0b3d6e" stroke="#ffffff" ecmeta_series_index="0" ecmeta_data_index="0" ecmeta_ssr_type="chart" class="zr0-cls-1"></path>
+<path d="M190.5 79.9l379.7 0l0 21l-379.7 0Z" fill="#0b3d6e" stroke="#ffffff" ecmeta_series_index="0" ecmeta_data_index="1" ecmeta_ssr_type="chart" class="zr0-cls-1"></path>
+<path d="M190.5 117.6l346.8 0l0 21l-346.8 0Z" fill="#0b3d6e" stroke="#ffffff" ecmeta_series_index="0" ecmeta_data_index="2" ecmeta_ssr_type="chart" class="zr0-cls-1"></path>
+<path d="M190.5 155.2l309.2 0l0 21l-309.2 0Z" fill="#0b3d6e" stroke="#ffffff" ecmeta_series_index="0" ecmeta_data_index="3" ecmeta_ssr_type="chart" class="zr0-cls-1"></path>
+<path d="M190.5 192.8l271.6 0l0 21l-271.6 0Z" fill="#0b3d6e" stroke="#ffffff" ecmeta_series_index="0" ecmeta_data_index="4" ecmeta_ssr_type="chart" class="zr0-cls-1"></path>
+<path d="M190.5 230.4l219.9 0l0 21l-219.9 0Z" fill="#0b3d6e" stroke="#ffffff" ecmeta_series_index="0" ecmeta_data_index="5" ecmeta_ssr_type="chart" class="zr0-cls-1"></path>
+<path d="M190.5 268.1l163.5 0l0 21l-163.5 0Z" fill="#0b3d6e" stroke="#ffffff" ecmeta_series_index="0" ecmeta_data_index="6" ecmeta_ssr_type="chart" class="zr0-cls-1"></path>
+<path d="M190.5 305.7l97.7 0l0 21l-97.7 0Z" fill="#0b3d6e" stroke="#ffffff" ecmeta_series_index="0" ecmeta_data_index="7" ecmeta_ssr_type="chart" class="zr0-cls-1"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:14px;font-family:Source Sans 3, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;font-weight:700;" transform="translate(627.4 52.8125)" fill="#1a1a1a">92</text>
+<text dominant-baseline="central" text-anchor="start" style="font-size:14px;font-family:Source Sans 3, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;font-weight:700;" transform="translate(575.7 90.4375)" fill="#1a1a1a">81</text>
+<text dominant-baseline="central" text-anchor="start" style="font-size:14px;font-family:Source Sans 3, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;font-weight:700;" transform="translate(542.8 128.0625)" fill="#1a1a1a">74</text>
+<text dominant-baseline="central" text-anchor="start" style="font-size:14px;font-family:Source Sans 3, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;font-weight:700;" transform="translate(505.2 165.6875)" fill="#1a1a1a">66</text>
+<text dominant-baseline="central" text-anchor="start" style="font-size:14px;font-family:Source Sans 3, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;font-weight:700;" transform="translate(467.6 203.3125)" fill="#1a1a1a">58</text>
+<text dominant-baseline="central" text-anchor="start" style="font-size:14px;font-family:Source Sans 3, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;font-weight:700;" transform="translate(415.9 240.9375)" fill="#1a1a1a">47</text>
+<text dominant-baseline="central" text-anchor="start" style="font-size:14px;font-family:Source Sans 3, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;font-weight:700;" transform="translate(359.5 278.5625)" fill="#1a1a1a">35</text>
+<text dominant-baseline="central" text-anchor="start" style="font-size:14px;font-family:Source Sans 3, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;font-weight:700;" transform="translate(293.7 316.1875)" fill="#1a1a1a">21</text>
+<path d="M482 34L482 335" fill="none" pointer-events="visible" stroke="#b4531a" stroke-width="2" stroke-dasharray="8,4" ecmeta_series_index="0" ecmeta_data_index="0" ecmeta_ssr_type="chart" class="zr0-cls-2"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:14px;font-family:Source Sans 3, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;" xml:space="preserve" y="-7" transform="translate(481.4 29)" fill="#7a3a10">Mediana 62</text>
+<style ><![CDATA[
+.zr0-cls-0:hover {
+pointer-events:none;
+}
+.zr0-cls-1:hover {
+cursor:pointer;
+fill:rgba(12,67,121,1);
+}
+.zr0-cls-2:hover {
+cursor:pointer;
+stroke-width:3;
+}
+
+]]>
+
+</style>
+</svg></div>
+  <details class="grafico__datos">
+    <summary>Ver los datos en una tabla</summary>
+    <div class="tabla-datos" role="region" aria-labelledby="demo-grafico-tabla-titulo" tabindex="0">
+<table>
+  <caption id="demo-grafico-tabla-titulo">Puntuación de ocho concejos FICTICIOS: datos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Concejo FICTICIO</th>
+      <th scope="col" class="num">Puntuación<span class="unidad">(puntos de 100)</span></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Concejo FICTICIO 1</th>
+      <td class="num">92</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 2</th>
+      <td class="num">81</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 3</th>
+      <td class="num">74</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 4</th>
+      <td class="num">66</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 5</th>
+      <td class="num">58</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 6</th>
+      <td class="num">47</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 7</th>
+      <td class="num">35</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 8</th>
+      <td class="num">21</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+  </details>
+</figure>
+
+<h2 id="asturianu">Tipografía y asturiano</h2>
+<p class="texto-largo" lang="ast">Ḷḷena, ñ, ḷ, ḥ, Ḷ, Ḥ: los caracteres propios del asturianu salen con la fuente del diseño, no con la de reserva. Texto de ejemplo FICTICIO.</p>
+
+</main>
+<div id="pie"><footer class="pie">
+  <p>Edición: 2099 (FICTICIA) · Metodología 0.0 (FICTICIA) · Generado el <time datetime="2099-01-15">2099-01-15</time>. <a href="#">Metodología</a>.</p>
+  <p>Datos bajo licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>. Código bajo licencia MIT.</p>
+  <p class="pie__independencia">Proyecto independiente. No es una web del Principado de Asturias, del Gobierno de España ni de ningún ayuntamiento. <a href="#pie">Quiénes somos</a>.</p>
+</footer></div>
+
+</body>
+</html>

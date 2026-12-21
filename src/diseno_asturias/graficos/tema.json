@@ -1,0 +1,31 @@
+{
+  "color": ["#0b3d6e", "#b4531a", "#2a7f62", "#7a3b8f", "#8a6d00", "#b0284a", "#1f78a8", "#4d4d4d"],
+  "backgroundColor": "#ffffff",
+  "animation": false,
+  "textStyle": {
+    "fontFamily": "Source Sans 3, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+    "fontSize": 14,
+    "color": "#1a1a1a"
+  },
+  "title": {
+    "textStyle": { "fontFamily": "Source Serif 4, Georgia, serif", "fontWeight": 700, "color": "#1a1a1a" },
+    "subtextStyle": { "color": "#4a4a4a" }
+  },
+  "categoryAxis": {
+    "axisLine": { "show": true, "lineStyle": { "color": "#4a4a4a" } },
+    "axisTick": { "show": false },
+    "axisLabel": { "color": "#1a1a1a", "fontSize": 14 },
+    "splitLine": { "show": false }
+  },
+  "valueAxis": {
+    "axisLine": { "show": false },
+    "axisTick": { "show": false },
+    "axisLabel": { "color": "#4a4a4a", "fontSize": 13 },
+    "splitLine": { "show": true, "lineStyle": { "color": "#c8c8c8", "type": "solid" } }
+  },
+  "bar": { "itemStyle": { "borderColor": "#ffffff", "borderWidth": 1 } },
+  "line": { "lineStyle": { "width": 3 }, "symbolSize": 8 },
+  "markLine": { "lineStyle": { "color": "#b4531a", "type": "dashed", "width": 2 }, "label": { "color": "#7a3a10" } },
+  "legend": { "textStyle": { "color": "#1a1a1a" } },
+  "aria": { "enabled": false }
+}

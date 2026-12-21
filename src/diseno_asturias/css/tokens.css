@@ -1,0 +1,83 @@
+/* diseno-asturias: tokens. Todos los pares de color se comprueban en tests/test_contraste.py */
+:root {
+  /* Color */
+  --papel: #fbf8f1;
+  --blanco: #ffffff;
+  --tinta: #1a1a1a;
+  --tinta-suave: #4a4a4a;
+  --acento: #0b3d6e;
+  --enlace: #0b4f9c;
+  --enlace-visitado: #5b2a86;
+  --borde-color: #c8c8c8;
+  --fila: #f4f6f8;
+
+  /* Foco (WCAG 1.4.11: mínimo 3:1). Sustituye al naranja #ff9800 (2,16:1) */
+  --foco: #1a1a1a;
+  --foco-inverso: #ffffff;
+
+  /* Avisos */
+  --aviso-fondo: #fff3cd;
+  --aviso-texto: #3d2e00;
+  --aviso-borde: #7a5b00;
+  --ia-fondo: #ece6fa;
+  --ia-texto: #2b1b5a;
+  --ia-borde: #5b3fa8;
+  --ficticio-fondo: #ffe0e0;
+  --ficticio-texto: #5a0f0f;
+  --ficticio-borde: #8a1c1c;
+
+  /* No evaluable / no remitido (distinto del cero) */
+  --no-evaluable: #767676;
+  --no-evaluable-texto: #595959;
+  --no-evaluable-fondo: #f0f0f0;
+
+  /* Estados de indicador */
+  --estado-cumple: #1d6b50;
+  --estado-parcial: #8a5a00;
+  --estado-no-cumple: #a3262a;
+
+  /* Paleta categórica para gráficos (orden fijo, 3:1 como mínimo sobre papel) */
+  --serie-1: #0b3d6e;
+  --serie-2: #b4531a;
+  --serie-3: #2a7f62;
+  --serie-4: #7a3b8f;
+  --serie-5: #8a6d00;
+  --serie-6: #b0284a;
+  --serie-7: #1f78a8;
+  --serie-8: #4d4d4d;
+
+  /* Escala secuencial (mapas y tramos: llevan contorno, ver README) */
+  --sec-1: #eaf1f8;
+  --sec-2: #c3d6ea;
+  --sec-3: #8fb2d4;
+  --sec-4: #5a8bbd;
+  --sec-5: #2f63a0;
+  --sec-6: #0b3d6e;
+  --sec-7: #06264a;
+
+  /* Tipografía */
+  --fuente-texto: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fuente-titulo: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --fuente-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --t-1: 0.85rem;
+  --t0: 1rem;
+  --t1: 1.2rem;
+  --t2: 1.44rem;
+  --t3: 1.73rem;
+  --t4: clamp(1.9rem, 4vw, 2.5rem);
+  --interlineado: 1.55;
+  --interlineado-titulo: 1.3;
+  --ancho-texto: 55rem;
+  --ancho-datos: 75rem;
+
+  /* Espaciado y forma */
+  --e-1: 0.25rem;
+  --e-2: 0.5rem;
+  --e-3: 0.75rem;
+  --e-4: 1rem;
+  --e-5: 1.5rem;
+  --e-6: 2.5rem;
+  --radio: 4px;
+  --borde: 1px solid var(--borde-color);
+  --objetivo-min: 44px;
+}
