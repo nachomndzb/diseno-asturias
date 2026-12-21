@@ -1,0 +1,55 @@
+name: Pruebas
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python (ruff y pytest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: pytest
+
+  storybook:
+    name: Storybook (build y axe)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      # El renderizador de historias es Python: las macros Jinja son la fuente de verdad.
+      - run: pip install -e ".[dev]"
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: storybook/package-lock.json
+      - name: Instalar dependencias de Storybook
+        working-directory: storybook
+        run: npm ci
+      - name: Instalar Chromium
+        working-directory: storybook
+        run: npx playwright install --with-deps chromium
+      - name: Construir Storybook
+        working-directory: storybook
+        env:
+          PYTHON: python
+        run: npm run build-storybook
+      - name: Probar las historias (axe a 320 y 1280 px)
+        working-directory: storybook
+        run: npm run test-storybook
