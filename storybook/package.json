@@ -13,9 +13,9 @@
     "storybook": "storybook dev -p 6006 --no-open",
     "prebuild-storybook": "npm run historias",
     "build-storybook": "storybook build",
-    "test-storybook": "test-storybook --url http://127.0.0.1:6007",
     "servir": "http-server storybook-static -p 6007 -a 127.0.0.1 --silent",
-    "test-storybook:ci": "npm run build-storybook && start-server-and-test servir http://127.0.0.1:6007 test-storybook"
+    "pretest-storybook": "node -e \"require('fs').accessSync('storybook-static/index.json')\" || (echo 'Falta storybook-static: ejecuta antes npm run build-storybook' && exit 1)",
+    "test-storybook": "start-server-and-test servir http://127.0.0.1:6007 \"test-storybook --url http://127.0.0.1:6007\""
   },
   "devDependencies": {
     "@storybook/addon-a11y": "10.6.11",

@@ -15,6 +15,7 @@
 /* Avisos: icono + palabra clave + frase, nunca solo color */
 .aviso { display: flex; gap: var(--e-3); align-items: flex-start; margin: var(--e-4) 0; padding: var(--e-3) var(--e-4); border: 2px solid; border-radius: var(--radio); }
 .aviso__icono { flex: none; width: 1.5rem; height: 1.5rem; margin-top: 0.1rem; }
+.aviso__cuerpo { min-width: 0; overflow-wrap: anywhere; }
 .aviso__cuerpo > :first-child { margin-top: 0; }
 .aviso__cuerpo > :last-child { margin-bottom: 0; }
 .aviso--provisional { background: var(--aviso-fondo); color: var(--aviso-texto); border-color: var(--aviso-borde); }
