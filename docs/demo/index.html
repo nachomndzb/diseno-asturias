@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="diseno/css/base.css">
 <link rel="stylesheet" href="diseno/css/componentes.css">
 <link rel="stylesheet" href="diseno/css/imprimir.css" media="print">
-<script src="diseno/js/ordenar.js" defer></script>
+<script src="diseno/js/ordenar.js" defer></script><script src="diseno/js/tabla_filtrable.js" defer></script><script src="diseno/js/buscador_concejo.js" defer></script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -31,6 +31,8 @@
         <li><a href="#tabla">Tabla</a></li>
         <li><a href="#ficha">Ficha</a></li>
         <li><a href="#grafico">Gráfico</a></li>
+        <li><a href="#navegacion">Navegación</a></li>
+        <li><a href="#mapa">Mapa</a></li>
       </ul>
     </nav>
     <nav class="idiomas" aria-label="Idioma">
@@ -315,6 +317,1717 @@ stroke-width:3;
     <tr>
       <th scope="row">Concejo FICTICIO 8</th>
       <td class="num">21</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+  </details>
+</figure>
+
+<h2 id="navegacion">Navegar y entender los datos</h2>
+<section class="resumen-claro" id="demo-resumen" aria-labelledby="demo-resumen-titulo">
+  <h3 id="demo-resumen-titulo">En pocas palabras</h3>
+  <dl>
+    <div><dt>Qué muestra</dt><dd>Cuánto dinero FICTICIO reparten cinco entidades inventadas, de 2022 a 2025.</dd></div>
+    <div><dt>Cifra clave</dt><dd><strong class="resumen-claro__cifra">1.234.567 euros</strong> en subvenciones FICTICIAS en total.</dd></div>
+    <div><dt>Actualizado</dt><dd><time datetime="2099-01-15">2099-01-15</time></dd></div>
+    <div><dt>Fuente</dt><dd>Datos FICTICIOS de ejemplo</dd></div>
+  </dl>
+</section>
+<div class="filtrable" id="demo-filtrable" data-filtrable data-por-pagina="20">
+  <fieldset class="filtrable__filtros" hidden>
+    <legend>Filtrar la tabla</legend>
+    <div class="filtrable__campos">
+      <div class="campo">
+        <label for="demo-filtrable-f1">Año</label>
+        <select id="demo-filtrable-f1" data-col="1" data-tipo="select">
+          <option value="">Todos</option>
+          <option>2025</option>
+          <option>2024</option>
+          <option>2023</option>
+          <option>2022</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="demo-filtrable-f2">Entidad</label>
+        <select id="demo-filtrable-f2" data-col="2" data-tipo="select">
+          <option value="">Todos</option>
+          <option>Entidad FICTICIA 1</option>
+          <option>Entidad FICTICIA 2</option>
+          <option>Entidad FICTICIA 3</option>
+          <option>Entidad FICTICIA 4</option>
+          <option>Entidad FICTICIA 5</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="demo-filtrable-f3">Materia</label>
+        <select id="demo-filtrable-f3" data-col="3" data-tipo="select">
+          <option value="">Todos</option>
+          <option>Cultura</option>
+          <option>Deporte</option>
+          <option>Empleo</option>
+          <option>Medio rural</option>
+          <option>Servicios sociales</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="demo-filtrable-f4d">Importe, desde (euros)</label>
+        <input id="demo-filtrable-f4d" type="number" min="0" inputmode="decimal" data-col="4" data-tipo="desde">
+      </div>
+      <div class="campo">
+        <label for="demo-filtrable-f4h">Importe, hasta (euros)</label>
+        <input id="demo-filtrable-f4h" type="number" min="0" inputmode="decimal" data-col="4" data-tipo="hasta">
+      </div>
+    </div>
+    <p><button type="button" class="boton" data-accion="quitar">Quitar los filtros</button></p>
+  </fieldset>
+  <p class="filtrable__resultados nota" id="demo-filtrable-resultados" role="status" aria-live="polite" aria-atomic="true">60 filas.</p>
+  <div class="tabla-datos" role="region" aria-labelledby="demo-filtrable-tabla-titulo" tabindex="0">
+<table class="ordenable">
+  <caption id="demo-filtrable-tabla-titulo">Subvenciones FICTICIAS<span class="nota">Datos FICTICIOS. Con JavaScript puedes filtrar y ordenar.</span></caption>
+  <thead>
+    <tr>
+      <th scope="col">Subvención</th>
+      <th scope="col">Año</th>
+      <th scope="col">Entidad</th>
+      <th scope="col">Materia</th>
+      <th scope="col" class="num">Importe<span class="unidad">(euros)</span></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Subvención FICTICIA 001</th>
+      <td>2022</td>
+      <td>Entidad FICTICIA 1</td>
+      <td>Deporte</td>
+      <td class="num" data-orden="21460.07">21.460,07</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 002</th>
+      <td>2023</td>
+      <td>Entidad FICTICIA 3</td>
+      <td>Cultura</td>
+      <td class="num" data-orden="63780.9">63.780,90</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 003</th>
+      <td>2023</td>
+      <td>Entidad FICTICIA 5</td>
+      <td>Deporte</td>
+      <td class="num" data-orden="54018.95">54.018,95</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 004</th>
+      <td>2022</td>
+      <td>Entidad FICTICIA 4</td>
+      <td>Deporte</td>
+      <td class="num" data-orden="34297.84">34.297,84</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 005</th>
+      <td>2022</td>
+      <td>Entidad FICTICIA 4</td>
+      <td>Empleo</td>
+      <td class="num" data-orden="56678.54">56.678,54</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 006</th>
+      <td>2024</td>
+      <td>Entidad FICTICIA 1</td>
+      <td>Empleo</td>
+      <td class="num" data-orden="32703.78">32.703,78</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 007</th>
+      <td>2023</td>
+      <td>Entidad FICTICIA 5</td>
+      <td>Cultura</td>
+      <td class="num" data-orden="20925.02">20.925,02</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 008</th>
+      <td>2024</td>
+      <td>Entidad FICTICIA 3</td>
+      <td>Empleo</td>
+      <td class="num" data-orden="747.58">747,58</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 009</th>
+      <td>2025</td>
+      <td>Entidad FICTICIA 2</td>
+      <td>Servicios sociales</td>
+      <td class="num" data-orden="25171.05">25.171,05</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 010</th>
+      <td>2025</td>
+      <td>Entidad FICTICIA 2</td>
+      <td>Servicios sociales</td>
+      <td class="num" data-orden="74893.36">74.893,36</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 011</th>
+      <td>2023</td>
+      <td>Entidad FICTICIA 5</td>
+      <td>Empleo</td>
+      <td class="num" data-orden="65198.89">65.198,89</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 012</th>
+      <td>2024</td>
+      <td>Entidad FICTICIA 4</td>
+      <td>Cultura</td>
+      <td class="num" data-orden="64750.29">64.750,29</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 013</th>
+      <td>2025</td>
+      <td>Entidad FICTICIA 5</td>
+      <td>Cultura</td>
+      <td class="num" data-orden="68696.85">68.696,85</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 014</th>
+      <td>2024</td>
+      <td>Entidad FICTICIA 4</td>
+      <td>Servicios sociales</td>
+      <td class="num" data-orden="27159.4">27.159,40</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 015</th>
+      <td>2022</td>
+      <td>Entidad FICTICIA 2</td>
+      <td>Deporte</td>
+      <td class="num" data-orden="44530.59">44.530,59</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 016</th>
+      <td>2024</td>
+      <td>Entidad FICTICIA 2</td>
+      <td>Empleo</td>
+      <td class="num" data-orden="27769.13">27.769,13</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 017</th>
+      <td>2023</td>
+      <td>Entidad FICTICIA 1</td>
+      <td>Empleo</td>
+      <td class="num" data-orden="37620.88">37.620,88</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 018</th>
+      <td>2024</td>
+      <td>Entidad FICTICIA 4</td>
+      <td>Deporte</td>
+      <td class="num" data-orden="710.95">710,95</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 019</th>
+      <td>2025</td>
+      <td>Entidad FICTICIA 1</td>
+      <td>Medio rural</td>
+      <td class="num" data-orden="52299.42">52.299,42</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 020</th>
+      <td>2023</td>
+      <td>Entidad FICTICIA 3</td>
+      <td>Cultura</td>
+      <td class="num" data-orden="40131.9">40.131,90</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 021</th>
+      <td>2022</td>
+      <td>Entidad FICTICIA 4</td>
+      <td>Empleo</td>
+      <td class="num" data-orden="49563.57">49.563,57</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 022</th>
+      <td>2022</td>
+      <td>Entidad FICTICIA 2</td>
+      <td>Medio rural</td>
+      <td class="num" data-orden="88466.73">88.466,73</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 023</th>
+      <td>2022</td>
+      <td>Entidad FICTICIA 5</td>
+      <td>Deporte</td>
+      <td class="num" data-orden="61633.55">61.633,55</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 024</th>
+      <td>2025</td>
+      <td>Entidad FICTICIA 4</td>
+      <td>Servicios sociales</td>
+      <td class="num" data-orden="63609.33">63.609,33</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 025</th>
+      <td>2022</td>
+      <td>Entidad FICTICIA 1</td>
+      <td>Servicios sociales</td>
+      <td class="num" data-orden="38454.53">38.454,53</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 026</th>
+      <td>2025</td>
+      <td>Entidad FICTICIA 3</td>
+      <td>Medio rural</td>
+      <td class="num" data-orden="36066.31">36.066,31</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 027</th>
+      <td>2023</td>
+      <td>Entidad FICTICIA 1</td>
+      <td>Deporte</td>
+      <td class="num" data-orden="12832.96">12.832,96</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 028</th>
+      <td>2024</td>
+      <td>Entidad FICTICIA 5</td>
+      <td>Servicios sociales</td>
+      <td class="num" data-orden="39801.27">39.801,27</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 029</th>
+      <td>2025</td>
+      <td>Entidad FICTICIA 4</td>
+      <td>Deporte</td>
+      <td class="num" data-orden="9284.71">9.284,71</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 030</th>
+      <td>2023</td>
+      <td>Entidad FICTICIA 4</td>
+      <td>Servicios sociales</td>
+      <td class="num" data-orden="57340.67">57.340,67</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 031</th>
+      <td>2023</td>
+      <td>Entidad FICTICIA 3</td>
+      <td>Servicios sociales</td>
+      <td class="num" data-orden="75737.37">75.737,37</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 032</th>
+      <td>2022</td>
+      <td>Entidad FICTICIA 2</td>
+      <td>Servicios sociales</td>
+      <td class="num" data-orden="44851.5">44.851,50</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 033</th>
+      <td>2022</td>
+      <td>Entidad FICTICIA 4</td>
+      <td>Servicios sociales</td>
+      <td class="num" data-orden="69409.44">69.409,44</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 034</th>
+      <td>2024</td>
+      <td>Entidad FICTICIA 1</td>
+      <td>Deporte</td>
+      <td class="num" data-orden="79734.83">79.734,83</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 035</th>
+      <td>2024</td>
+      <td>Entidad FICTICIA 5</td>
+      <td>Empleo</td>
+      <td class="num" data-orden="30370.84">30.370,84</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 036</th>
+      <td>2023</td>
+      <td>Entidad FICTICIA 2</td>
+      <td>Empleo</td>
+      <td class="num" data-orden="52805.39">52.805,39</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 037</th>
+      <td>2023</td>
+      <td>Entidad FICTICIA 5</td>
+      <td>Medio rural</td>
+      <td class="num" data-orden="30014.11">30.014,11</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 038</th>
+      <td>2024</td>
+      <td>Entidad FICTICIA 1</td>
+      <td>Cultura</td>
+      <td class="num" data-orden="72220.46">72.220,46</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 039</th>
+      <td>2024</td>
+      <td>Entidad FICTICIA 1</td>
+      <td>Servicios sociales</td>
+      <td class="num" data-orden="29306.05">29.306,05</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 040</th>
+      <td>2024</td>
+      <td>Entidad FICTICIA 4</td>
+      <td>Medio rural</td>
+      <td class="num" data-orden="33154.52">33.154,52</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 041</th>
+      <td>2022</td>
+      <td>Entidad FICTICIA 5</td>
+      <td>Servicios sociales</td>
+      <td class="num" data-orden="63606.76">63.606,76</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 042</th>
+      <td>2024</td>
+      <td>Entidad FICTICIA 2</td>
+      <td>Deporte</td>
+      <td class="num" data-orden="12145.61">12.145,61</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 043</th>
+      <td>2025</td>
+      <td>Entidad FICTICIA 1</td>
+      <td>Empleo</td>
+      <td class="num" data-orden="12766.23">12.766,23</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 044</th>
+      <td>2023</td>
+      <td>Entidad FICTICIA 3</td>
+      <td>Medio rural</td>
+      <td class="num" data-orden="50572.75">50.572,75</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 045</th>
+      <td>2022</td>
+      <td>Entidad FICTICIA 5</td>
+      <td>Cultura</td>
+      <td class="num" data-orden="36145.23">36.145,23</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 046</th>
+      <td>2025</td>
+      <td>Entidad FICTICIA 5</td>
+      <td>Deporte</td>
+      <td class="num" data-orden="75471.01">75.471,01</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 047</th>
+      <td>2022</td>
+      <td>Entidad FICTICIA 2</td>
+      <td>Cultura</td>
+      <td class="num" data-orden="9261.45">9.261,45</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 048</th>
+      <td>2024</td>
+      <td>Entidad FICTICIA 2</td>
+      <td>Deporte</td>
+      <td class="num" data-orden="19739.82">19.739,82</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 049</th>
+      <td>2025</td>
+      <td>Entidad FICTICIA 2</td>
+      <td>Empleo</td>
+      <td class="num" data-orden="30078.23">30.078,23</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 050</th>
+      <td>2022</td>
+      <td>Entidad FICTICIA 2</td>
+      <td>Medio rural</td>
+      <td class="num" data-orden="41163.58">41.163,58</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 051</th>
+      <td>2024</td>
+      <td>Entidad FICTICIA 1</td>
+      <td>Medio rural</td>
+      <td class="num" data-orden="66875.74">66.875,74</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 052</th>
+      <td>2022</td>
+      <td>Entidad FICTICIA 2</td>
+      <td>Servicios sociales</td>
+      <td class="num" data-orden="26470.45">26.470,45</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 053</th>
+      <td>2022</td>
+      <td>Entidad FICTICIA 2</td>
+      <td>Cultura</td>
+      <td class="num" data-orden="20097.74">20.097,74</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 054</th>
+      <td>2023</td>
+      <td>Entidad FICTICIA 5</td>
+      <td>Empleo</td>
+      <td class="num" data-orden="19368.96">19.368,96</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 055</th>
+      <td>2023</td>
+      <td>Entidad FICTICIA 2</td>
+      <td>Cultura</td>
+      <td class="num" data-orden="37357.24">37.357,24</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 056</th>
+      <td>2022</td>
+      <td>Entidad FICTICIA 2</td>
+      <td>Cultura</td>
+      <td class="num" data-orden="73892.64">73.892,64</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 057</th>
+      <td>2023</td>
+      <td>Entidad FICTICIA 2</td>
+      <td>Deporte</td>
+      <td class="num" data-orden="28730.37">28.730,37</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 058</th>
+      <td>2022</td>
+      <td>Entidad FICTICIA 1</td>
+      <td>Empleo</td>
+      <td class="num" data-orden="18237.7">18.237,70</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 059</th>
+      <td>2024</td>
+      <td>Entidad FICTICIA 5</td>
+      <td>Empleo</td>
+      <td class="num" data-orden="59762.81">59.762,81</td>
+    </tr>
+    <tr>
+      <th scope="row">Subvención FICTICIA 060</th>
+      <td>2022</td>
+      <td>Entidad FICTICIA 5</td>
+      <td>Servicios sociales</td>
+      <td class="num" data-orden="2439.51">2.439,51</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+  <nav class="paginacion" aria-label="Paginación de la tabla" hidden></nav>
+</div>
+<div class="buscador" id="demo-buscador" data-buscador>
+  <form class="buscador__form" action="#demo-buscador-lista" method="get">
+    <label for="demo-buscador-campo">Busca tu concejo</label>
+    <p class="nota" id="demo-buscador-ayuda">Escribe el nombre y elige de la lista.</p>
+    <div class="buscador__fila">
+      <input id="demo-buscador-campo" name="concejo" type="text" list="demo-buscador-opciones" autocomplete="off" aria-describedby="demo-buscador-ayuda demo-buscador-resultados">
+      <button type="submit" class="boton">Ir a la ficha</button>
+    </div>
+    <datalist id="demo-buscador-opciones">
+      <option value="Allande" data-url="#ficha-allande"></option>
+      <option value="Aller" data-url="#ficha-aller"></option>
+      <option value="Amieva" data-url="#ficha-amieva"></option>
+      <option value="Avilés" data-url="#ficha-aviles"></option>
+      <option value="Belmonte de Miranda" data-url="#ficha-belmonte-de-miranda"></option>
+      <option value="Bimenes" data-url="#ficha-bimenes"></option>
+      <option value="Boal" data-url="#ficha-boal"></option>
+      <option value="Cabrales" data-url="#ficha-cabrales"></option>
+      <option value="Cabranes" data-url="#ficha-cabranes"></option>
+      <option value="Candamo" data-url="#ficha-candamo"></option>
+      <option value="Cangas de Onís" data-url="#ficha-cangas-de-onis"></option>
+      <option value="Cangas del Narcea" data-url="#ficha-cangas-del-narcea"></option>
+      <option value="Caravia" data-url="#ficha-caravia"></option>
+      <option value="Carreño" data-url="#ficha-carreno"></option>
+      <option value="Caso" data-url="#ficha-caso"></option>
+      <option value="Castrillón" data-url="#ficha-castrillon"></option>
+      <option value="Castropol" data-url="#ficha-castropol"></option>
+      <option value="Coaña" data-url="#ficha-coana"></option>
+      <option value="Colunga" data-url="#ficha-colunga"></option>
+      <option value="Corvera de Asturias" data-url="#ficha-corvera-de-asturias"></option>
+      <option value="Cudillero" data-url="#ficha-cudillero"></option>
+      <option value="Degaña" data-url="#ficha-degana"></option>
+      <option value="El Franco" data-url="#ficha-el-franco"></option>
+      <option value="Gijón" data-url="#ficha-gijon"></option>
+      <option value="Gozón" data-url="#ficha-gozon"></option>
+      <option value="Grado" data-url="#ficha-grado"></option>
+      <option value="Grandas de Salime" data-url="#ficha-grandas-de-salime"></option>
+      <option value="Ibias" data-url="#ficha-ibias"></option>
+      <option value="Illano" data-url="#ficha-illano"></option>
+      <option value="Illas" data-url="#ficha-illas"></option>
+      <option value="Langreo" data-url="#ficha-langreo"></option>
+      <option value="Laviana" data-url="#ficha-laviana"></option>
+      <option value="Lena" data-url="#ficha-lena"></option>
+      <option value="Llanera" data-url="#ficha-llanera"></option>
+      <option value="Llanes" data-url="#ficha-llanes"></option>
+      <option value="Mieres" data-url="#ficha-mieres"></option>
+      <option value="Morcín" data-url="#ficha-morcin"></option>
+      <option value="Muros de Nalón" data-url="#ficha-muros-de-nalon"></option>
+      <option value="Nava" data-url="#ficha-nava"></option>
+      <option value="Navia" data-url="#ficha-navia"></option>
+      <option value="Noreña" data-url="#ficha-norena"></option>
+      <option value="Onís" data-url="#ficha-onis"></option>
+      <option value="Oviedo" data-url="#ficha-oviedo"></option>
+      <option value="Parres" data-url="#ficha-parres"></option>
+      <option value="Pesoz" data-url="#ficha-pesoz"></option>
+      <option value="Peñamellera Alta" data-url="#ficha-penamellera-alta"></option>
+      <option value="Peñamellera Baja" data-url="#ficha-penamellera-baja"></option>
+      <option value="Piloña" data-url="#ficha-pilona"></option>
+      <option value="Ponga" data-url="#ficha-ponga"></option>
+      <option value="Pravia" data-url="#ficha-pravia"></option>
+      <option value="Proaza" data-url="#ficha-proaza"></option>
+      <option value="Quirós" data-url="#ficha-quiros"></option>
+      <option value="Las Regueras" data-url="#ficha-las-regueras"></option>
+      <option value="Ribadedeva" data-url="#ficha-ribadedeva"></option>
+      <option value="Ribadesella" data-url="#ficha-ribadesella"></option>
+      <option value="Ribera de Arriba" data-url="#ficha-ribera-de-arriba"></option>
+      <option value="Riosa" data-url="#ficha-riosa"></option>
+      <option value="Salas" data-url="#ficha-salas"></option>
+      <option value="San Martín de Oscos" data-url="#ficha-san-martin-de-oscos"></option>
+      <option value="San Martín del Rey Aurelio" data-url="#ficha-san-martin-del-rey-aurelio"></option>
+      <option value="San Tirso de Abres" data-url="#ficha-san-tirso-de-abres"></option>
+      <option value="Santa Eulalia de Oscos" data-url="#ficha-santa-eulalia-de-oscos"></option>
+      <option value="Santo Adriano" data-url="#ficha-santo-adriano"></option>
+      <option value="Sariego" data-url="#ficha-sariego"></option>
+      <option value="Siero" data-url="#ficha-siero"></option>
+      <option value="Sobrescobio" data-url="#ficha-sobrescobio"></option>
+      <option value="Somiedo" data-url="#ficha-somiedo"></option>
+      <option value="Soto del Barco" data-url="#ficha-soto-del-barco"></option>
+      <option value="Tapia de Casariego" data-url="#ficha-tapia-de-casariego"></option>
+      <option value="Taramundi" data-url="#ficha-taramundi"></option>
+      <option value="Teverga" data-url="#ficha-teverga"></option>
+      <option value="Tineo" data-url="#ficha-tineo"></option>
+      <option value="Valdés" data-url="#ficha-valdes"></option>
+      <option value="Vegadeo" data-url="#ficha-vegadeo"></option>
+      <option value="Villanueva de Oscos" data-url="#ficha-villanueva-de-oscos"></option>
+      <option value="Villaviciosa" data-url="#ficha-villaviciosa"></option>
+      <option value="Villayón" data-url="#ficha-villayon"></option>
+      <option value="Yernes y Tameza" data-url="#ficha-yernes-y-tameza"></option>
+    </datalist>
+  </form>
+  <p class="nota" id="demo-buscador-resultados" role="status" aria-live="polite" aria-atomic="true">78 concejos.</p>
+  <details class="buscador__lista" id="demo-buscador-lista">
+    <summary>Ver la lista de los 78 concejos</summary>
+    <ul>
+      <li><a href="#ficha-allande">Allande</a></li>
+      <li><a href="#ficha-aller">Aller</a></li>
+      <li><a href="#ficha-amieva">Amieva</a></li>
+      <li><a href="#ficha-aviles">Avilés</a></li>
+      <li><a href="#ficha-belmonte-de-miranda">Belmonte de Miranda</a></li>
+      <li><a href="#ficha-bimenes">Bimenes</a></li>
+      <li><a href="#ficha-boal">Boal</a></li>
+      <li><a href="#ficha-cabrales">Cabrales</a></li>
+      <li><a href="#ficha-cabranes">Cabranes</a></li>
+      <li><a href="#ficha-candamo">Candamo</a></li>
+      <li><a href="#ficha-cangas-de-onis">Cangas de Onís</a></li>
+      <li><a href="#ficha-cangas-del-narcea">Cangas del Narcea</a></li>
+      <li><a href="#ficha-caravia">Caravia</a></li>
+      <li><a href="#ficha-carreno">Carreño</a></li>
+      <li><a href="#ficha-caso">Caso</a></li>
+      <li><a href="#ficha-castrillon">Castrillón</a></li>
+      <li><a href="#ficha-castropol">Castropol</a></li>
+      <li><a href="#ficha-coana">Coaña</a></li>
+      <li><a href="#ficha-colunga">Colunga</a></li>
+      <li><a href="#ficha-corvera-de-asturias">Corvera de Asturias</a></li>
+      <li><a href="#ficha-cudillero">Cudillero</a></li>
+      <li><a href="#ficha-degana">Degaña</a></li>
+      <li><a href="#ficha-el-franco">El Franco</a></li>
+      <li><a href="#ficha-gijon">Gijón</a></li>
+      <li><a href="#ficha-gozon">Gozón</a></li>
+      <li><a href="#ficha-grado">Grado</a></li>
+      <li><a href="#ficha-grandas-de-salime">Grandas de Salime</a></li>
+      <li><a href="#ficha-ibias">Ibias</a></li>
+      <li><a href="#ficha-illano">Illano</a></li>
+      <li><a href="#ficha-illas">Illas</a></li>
+      <li><a href="#ficha-langreo">Langreo</a></li>
+      <li><a href="#ficha-laviana">Laviana</a></li>
+      <li><a href="#ficha-lena">Lena</a></li>
+      <li><a href="#ficha-llanera">Llanera</a></li>
+      <li><a href="#ficha-llanes">Llanes</a></li>
+      <li><a href="#ficha-mieres">Mieres</a></li>
+      <li><a href="#ficha-morcin">Morcín</a></li>
+      <li><a href="#ficha-muros-de-nalon">Muros de Nalón</a></li>
+      <li><a href="#ficha-nava">Nava</a></li>
+      <li><a href="#ficha-navia">Navia</a></li>
+      <li><a href="#ficha-norena">Noreña</a></li>
+      <li><a href="#ficha-onis">Onís</a></li>
+      <li><a href="#ficha-oviedo">Oviedo</a></li>
+      <li><a href="#ficha-parres">Parres</a></li>
+      <li><a href="#ficha-pesoz">Pesoz</a></li>
+      <li><a href="#ficha-penamellera-alta">Peñamellera Alta</a></li>
+      <li><a href="#ficha-penamellera-baja">Peñamellera Baja</a></li>
+      <li><a href="#ficha-pilona">Piloña</a></li>
+      <li><a href="#ficha-ponga">Ponga</a></li>
+      <li><a href="#ficha-pravia">Pravia</a></li>
+      <li><a href="#ficha-proaza">Proaza</a></li>
+      <li><a href="#ficha-quiros">Quirós</a></li>
+      <li><a href="#ficha-las-regueras">Las Regueras</a></li>
+      <li><a href="#ficha-ribadedeva">Ribadedeva</a></li>
+      <li><a href="#ficha-ribadesella">Ribadesella</a></li>
+      <li><a href="#ficha-ribera-de-arriba">Ribera de Arriba</a></li>
+      <li><a href="#ficha-riosa">Riosa</a></li>
+      <li><a href="#ficha-salas">Salas</a></li>
+      <li><a href="#ficha-san-martin-de-oscos">San Martín de Oscos</a></li>
+      <li><a href="#ficha-san-martin-del-rey-aurelio">San Martín del Rey Aurelio</a></li>
+      <li><a href="#ficha-san-tirso-de-abres">San Tirso de Abres</a></li>
+      <li><a href="#ficha-santa-eulalia-de-oscos">Santa Eulalia de Oscos</a></li>
+      <li><a href="#ficha-santo-adriano">Santo Adriano</a></li>
+      <li><a href="#ficha-sariego">Sariego</a></li>
+      <li><a href="#ficha-siero">Siero</a></li>
+      <li><a href="#ficha-sobrescobio">Sobrescobio</a></li>
+      <li><a href="#ficha-somiedo">Somiedo</a></li>
+      <li><a href="#ficha-soto-del-barco">Soto del Barco</a></li>
+      <li><a href="#ficha-tapia-de-casariego">Tapia de Casariego</a></li>
+      <li><a href="#ficha-taramundi">Taramundi</a></li>
+      <li><a href="#ficha-teverga">Teverga</a></li>
+      <li><a href="#ficha-tineo">Tineo</a></li>
+      <li><a href="#ficha-valdes">Valdés</a></li>
+      <li><a href="#ficha-vegadeo">Vegadeo</a></li>
+      <li><a href="#ficha-villanueva-de-oscos">Villanueva de Oscos</a></li>
+      <li><a href="#ficha-villaviciosa">Villaviciosa</a></li>
+      <li><a href="#ficha-villayon">Villayón</a></li>
+      <li><a href="#ficha-yernes-y-tameza">Yernes y Tameza</a></li>
+    </ul>
+  </details>
+</div>
+<section class="linea-temporal" id="demo-linea" aria-labelledby="demo-linea-titulo">
+  <h3 id="demo-linea-titulo">Agenda FICTICIA</h3>
+  <ol class="linea-temporal__lista">
+    <li>
+      <p class="linea-temporal__fecha"><time datetime="2099-01-10">10 de enero de 2099</time></p>
+      <p class="linea-temporal__hecho">Reunión FICTICIA con vecinos de un barrio inventado.</p>
+      <p class="linea-temporal__fuente nota">Fuente: <a href="https://ejemplo.invalid/agenda/1">Agenda FICTICIA</a></p>
+    </li>
+    <li>
+      <p class="linea-temporal__fecha"><time datetime="2099-02-28">28 de febrero de 2099</time></p>
+      <p class="linea-temporal__hecho">Pleno FICTICIO: se aprueba un presupuesto inventado.</p>
+      <p class="linea-temporal__fuente nota">Fuente: Acta FICTICIA</p>
+    </li>
+  </ol>
+</section>
+<section class="datos-descarga" id="demo-datos" aria-labelledby="demo-datos-titulo">
+  <h3 id="demo-datos-titulo">Datos</h3><p>Datos FICTICIOS.</p>
+  <ul class="datos-descarga__formatos">
+    <li><a class="boton" href="https://ejemplo.invalid/datos.csv" download>Descargar en CSV</a></li>
+    <li><a class="boton" href="https://ejemplo.invalid/datos.json" download>Descargar en JSON</a></li>
+  </ul>
+  <dl class="datos-descarga__meta">
+    <div><dt>Actualizado</dt><dd><time datetime="2099-01-15">2099-01-15</time></dd></div>
+    <div><dt>Responsable</dt><dd>Responsable FICTICIO</dd></div>
+    <div><dt>Licencia</dt><dd><a href="https://ejemplo.invalid/licencia">CC BY 4.0</a></dd></div>
+    <div><dt>Diccionario de datos</dt><dd><a href="#pie">Qué significa cada columna</a></dd></div>
+  </dl>
+</section>
+
+<h2 id="mapa">Mapa y diagrama de puntos</h2>
+
+<figure class="grafico mapa" id="demo-mapa">
+  <figcaption>
+    <strong class="grafico__titulo" id="demo-mapa-titulo">Ayudas por habitante FICTICIAS</strong>
+    <span class="grafico__fuente">Fuente: Datos FICTICIOS de ejemplo. Datos a <time datetime="2099-01-15">2099-01-15</time>.</span>
+  </figcaption>
+  <p class="grafico__descripcion" id="demo-mapa-descripcion">Mapa de 78 concejos FICTICIOS en cinco tramos. Datos inventados.</p><p class="nota">Geometría FICTICIA de prueba. No representa el territorio real.</p>
+  <div class="grafico__lienzo" role="img" aria-labelledby="demo-mapa-titulo demo-mapa-descripcion">
+    <svg viewBox="0 0 520 336" focusable="false">
+      <g class="tramo tramo--1">
+        <path d="M2.7 1.7 L37.6 -1.8 L32.4 64.4 L3.5 53.5 Z" class="pequeno"><title>Concejo FICTICIO 1: 3,9 euros por habitante, tramo 1; concejo pequeño</title></path>
+        <text x="19.0" y="29.4" text-anchor="middle" dominant-baseline="central">1</text>
+      </g>
+      <g class="tramo tramo--3">
+        <path d="M37.6 -1.8 L76.4 -2.0 L73.2 54.6 L32.4 64.4 Z"><title>Concejo FICTICIO 2: 11,1 euros por habitante, tramo 3</title></path>
+        <text x="54.9" y="28.8" text-anchor="middle" dominant-baseline="central">3</text>
+      </g>
+      <g class="tramo tramo--5">
+        <path d="M76.4 -2.0 L123.9 -2.3 L116.1 64.1 L73.2 54.6 Z"><title>Concejo FICTICIO 3: 15,5 euros por habitante, tramo 5</title></path>
+        <text x="97.4" y="28.6" text-anchor="middle" dominant-baseline="central">5</text>
+      </g>
+      <g class="tramo tramo--3">
+        <path d="M123.9 -2.3 L162.8 -0.5 L151.8 52.2 L116.1 64.1 Z"><title>Concejo FICTICIO 4: 10,8 euros por habitante, tramo 3</title></path>
+        <text x="138.6" y="28.4" text-anchor="middle" dominant-baseline="central">3</text>
+      </g>
+      <g class="tramo tramo--1">
+        <path d="M162.8 -0.5 L199.3 1.8 L195.2 48.3 L151.8 52.2 Z"><title>Concejo FICTICIO 5: 3,9 euros por habitante, tramo 1</title></path>
+        <text x="177.3" y="25.4" text-anchor="middle" dominant-baseline="central">1</text>
+      </g>
+      <g class="tramo tramo--1">
+        <path d="M199.3 1.8 L242.6 3.0 L239.4 55.5 L195.2 48.3 Z"><title>Concejo FICTICIO 6: 6,5 euros por habitante, tramo 1</title></path>
+        <text x="219.1" y="27.1" text-anchor="middle" dominant-baseline="central">1</text>
+      </g>
+      <g class="tramo tramo--3">
+        <path d="M242.6 3.0 L279.4 3.4 L287.2 60.7 L239.4 55.5 Z"><title>Concejo FICTICIO 7: 10,8 euros por habitante, tramo 3</title></path>
+        <text x="262.1" y="30.6" text-anchor="middle" dominant-baseline="central">3</text>
+      </g>
+      <g class="tramo tramo--nd">
+        <path d="M279.4 3.4 L323.4 3.4 L317.0 62.5 L287.2 60.7 Z"><title>Concejo FICTICIO 8: no evaluable</title></path>
+        <text x="301.8" y="32.5" text-anchor="middle" dominant-baseline="central">n/e</text>
+      </g>
+      <g class="tramo tramo--5">
+        <path d="M323.4 3.4 L356.7 -1.2 L357.0 61.4 L317.0 62.5 Z" class="pequeno"><title>Concejo FICTICIO 9: 15,5 euros por habitante, tramo 5; concejo pequeño</title></path>
+        <text x="338.5" y="31.5" text-anchor="middle" dominant-baseline="central">5</text>
+      </g>
+      <g class="tramo tramo--1">
+        <path d="M356.7 -1.2 L403.8 -0.1 L391.2 52.3 L357.0 61.4 Z" class="pequeno"><title>Concejo FICTICIO 10: 7,5 euros por habitante, tramo 1; concejo pequeño</title></path>
+        <text x="377.2" y="28.1" text-anchor="middle" dominant-baseline="central">1</text>
+      </g>
+      <g class="tramo tramo--5">
+        <path d="M403.8 -0.1 L436.1 -0.2 L434.5 48.8 L391.2 52.3 Z"><title>Concejo FICTICIO 11: 15,6 euros por habitante, tramo 5</title></path>
+        <text x="416.4" y="25.2" text-anchor="middle" dominant-baseline="central">5</text>
+      </g>
+      <g class="tramo tramo--5">
+        <path d="M436.1 -0.2 L483.1 -2.1 L477.8 47.5 L434.5 48.8 Z" class="pequeno"><title>Concejo FICTICIO 12: 19,3 euros por habitante, tramo 5; concejo pequeño</title></path>
+        <text x="457.9" y="23.5" text-anchor="middle" dominant-baseline="central">5</text>
+      </g>
+      <g class="tramo tramo--4">
+        <path d="M483.1 -2.1 L516.5 -0.3 L519.1 52.4 L477.8 47.5 Z"><title>Concejo FICTICIO 13: 13,4 euros por habitante, tramo 4</title></path>
+        <text x="499.1" y="24.4" text-anchor="middle" dominant-baseline="central">4</text>
+      </g>
+      <g class="tramo tramo--1">
+        <path d="M3.5 53.5 L32.4 64.4 L32.1 109.3 L0.2 109.8 Z" class="pequeno"><title>Concejo FICTICIO 14: 4,3 euros por habitante, tramo 1; concejo pequeño</title></path>
+        <text x="17.0" y="84.2" text-anchor="middle" dominant-baseline="central">1</text>
+      </g>
+      <g class="tramo tramo--3">
+        <path d="M32.4 64.4 L73.2 54.6 L75.9 120.9 L32.1 109.3 Z"><title>Concejo FICTICIO 15: 11,4 euros por habitante, tramo 3</title></path>
+        <text x="53.4" y="87.3" text-anchor="middle" dominant-baseline="central">3</text>
+      </g>
+      <g class="tramo tramo--2">
+        <path d="M73.2 54.6 L116.1 64.1 L123.5 119.3 L75.9 120.9 Z" class="pequeno"><title>Concejo FICTICIO 16: 10,1 euros por habitante, tramo 2; concejo pequeño</title></path>
+        <text x="97.2" y="89.7" text-anchor="middle" dominant-baseline="central">2</text>
+      </g>
+      <g class="tramo tramo--5">
+        <path d="M116.1 64.1 L151.8 52.2 L161.2 104.8 L123.5 119.3 Z" class="pequeno"><title>Concejo FICTICIO 17: 17,7 euros por habitante, tramo 5; concejo pequeño</title></path>
+        <text x="138.2" y="85.1" text-anchor="middle" dominant-baseline="central">5</text>
+      </g>
+      <g class="tramo tramo--3">
+        <path d="M151.8 52.2 L195.2 48.3 L205.7 118.3 L161.2 104.8 Z"><title>Concejo FICTICIO 18: 10,8 euros por habitante, tramo 3</title></path>
+        <text x="178.5" y="80.9" text-anchor="middle" dominant-baseline="central">3</text>
+      </g>
+      <g class="tramo tramo--5">
+        <path d="M195.2 48.3 L239.4 55.5 L247.8 116.5 L205.7 118.3 Z"><title>Concejo FICTICIO 19: 17,7 euros por habitante, tramo 5</title></path>
+        <text x="222.0" y="84.7" text-anchor="middle" dominant-baseline="central">5</text>
+      </g>
+      <g class="tramo tramo--1">
+        <path d="M239.4 55.5 L287.2 60.7 L276.5 108.9 L247.8 116.5 Z" class="pequeno"><title>Concejo FICTICIO 20: 3,9 euros por habitante, tramo 1; concejo pequeño</title></path>
+        <text x="262.7" y="85.4" text-anchor="middle" dominant-baseline="central">1</text>
+      </g>
+      <g class="tramo tramo--1">
+        <path d="M287.2 60.7 L317.0 62.5 L313.2 118.3 L276.5 108.9 Z"><title>Concejo FICTICIO 21: 8,8 euros por habitante, tramo 1</title></path>
+        <text x="298.5" y="87.6" text-anchor="middle" dominant-baseline="central">1</text>
+      </g>
+      <g class="tramo tramo--4">
+        <path d="M317.0 62.5 L357.0 61.4 L365.3 114.6 L313.2 118.3 Z" class="pequeno"><title>Concejo FICTICIO 22: 12,2 euros por habitante, tramo 4; concejo pequeño</title></path>
+        <text x="338.1" y="89.2" text-anchor="middle" dominant-baseline="central">4</text>
+      </g>
+      <g class="tramo tramo--5">
+        <path d="M357.0 61.4 L391.2 52.3 L396.9 116.3 L365.3 114.6 Z"><title>Concejo FICTICIO 23: 18,9 euros por habitante, tramo 5</title></path>
+        <text x="377.6" y="86.2" text-anchor="middle" dominant-baseline="central">5</text>
+      </g>
+      <g class="tramo tramo--1">
+        <path d="M391.2 52.3 L434.5 48.8 L445.6 114.3 L396.9 116.3 Z"><title>Concejo FICTICIO 24: 8,6 euros por habitante, tramo 1</title></path>
+        <text x="417.1" y="82.9" text-anchor="middle" dominant-baseline="central">1</text>
+      </g>
+      <g class="tramo tramo--5">
+        <path d="M434.5 48.8 L477.8 47.5 L476.5 115.8 L445.6 114.3 Z" class="pequeno"><title>Concejo FICTICIO 25: 18,9 euros por habitante, tramo 5; concejo pequeño</title></path>
+        <text x="458.6" y="81.6" text-anchor="middle" dominant-baseline="central">5</text>
+      </g>
+      <g class="tramo tramo--2">
+        <path d="M477.8 47.5 L519.1 52.4 L519.0 115.3 L476.5 115.8 Z"><title>Concejo FICTICIO 26: 10,0 euros por habitante, tramo 2</title></path>
+        <text x="498.1" y="82.7" text-anchor="middle" dominant-baseline="central">2</text>
+      </g>
+      <g class="tramo tramo--3">
+        <path d="M0.2 109.8 L32.1 109.3 L37.1 159.6 L-2.2 170.8 Z"><title>Concejo FICTICIO 27: 11,3 euros por habitante, tramo 3</title></path>
+        <text x="16.8" y="137.4" text-anchor="middle" dominant-baseline="central">3</text>
+      </g>
+      <g class="tramo tramo--5">
+        <path d="M32.1 109.3 L75.9 120.9 L81.6 164.4 L37.1 159.6 Z"><title>Concejo FICTICIO 28: 17,1 euros por habitante, tramo 5</title></path>
+        <text x="56.7" y="138.6" text-anchor="middle" dominant-baseline="central">5</text>
+      </g>
+      <g class="tramo tramo--2">
+        <path d="M75.9 120.9 L123.5 119.3 L112.8 161.1 L81.6 164.4 Z"><title>Concejo FICTICIO 29: 9,0 euros por habitante, tramo 2</title></path>
+        <text x="98.5" y="141.4" text-anchor="middle" dominant-baseline="central">2</text>
+      </g>
+      <g class="tramo tramo--1">
+        <path d="M123.5 119.3 L161.2 104.8 L161.5 162.6 L112.8 161.1 Z"><title>Concejo FICTICIO 30: 6,3 euros por habitante, tramo 1</title></path>
+        <text x="139.8" y="136.9" text-anchor="middle" dominant-baseline="central">1</text>
+      </g>
+      <g class="tramo tramo--4">
+        <path d="M161.2 104.8 L205.7 118.3 L196.5 175.0 L161.5 162.6 Z"><title>Concejo FICTICIO 31: 14,6 euros por habitante, tramo 4</title></path>
+        <text x="181.2" y="140.2" text-anchor="middle" dominant-baseline="central">4</text>
+      </g>
+      <g class="tramo tramo--3">
+        <path d="M205.7 118.3 L247.8 116.5 L231.3 168.2 L196.5 175.0 Z"><title>Concejo FICTICIO 32: 11,3 euros por habitante, tramo 3</title></path>
+        <text x="220.3" y="144.5" text-anchor="middle" dominant-baseline="central">3</text>
+      </g>
+      <g class="tramo tramo--5">
+        <path d="M247.8 116.5 L276.5 108.9 L274.5 169.7 L231.3 168.2 Z"><title>Concejo FICTICIO 33: 17,9 euros por habitante, tramo 5</title></path>
+        <text x="257.5" y="140.8" text-anchor="middle" dominant-baseline="central">5</text>
+      </g>
+      <g class="tramo tramo--4">
+        <path d="M276.5 108.9 L313.2 118.3 L315.3 173.9 L274.5 169.7 Z"><title>Concejo FICTICIO 34: 15,0 euros por habitante, tramo 4</title></path>
+        <text x="294.9" y="142.7" text-anchor="middle" dominant-baseline="central">4</text>
+      </g>
+      <g class="tramo tramo--1">
+        <path d="M313.2 118.3 L365.3 114.6 L367.8 168.1 L315.3 173.9 Z"><title>Concejo FICTICIO 35: 5,9 euros por habitante, tramo 1</title></path>
+        <text x="340.4" y="143.7" text-anchor="middle" dominant-baseline="central">1</text>
+      </g>
+      <g class="tramo tramo--2">
+        <path d="M365.3 114.6 L396.9 116.3 L400.5 169.1 L367.8 168.1 Z"><title>Concejo FICTICIO 36: 9,5 euros por habitante, tramo 2</title></path>
+        <text x="382.6" y="142.1" text-anchor="middle" dominant-baseline="central">2</text>
+      </g>
+      <g class="tramo tramo--4">
+        <path d="M396.9 116.3 L445.6 114.3 L448.4 169.7 L400.5 169.1 Z" class="pequeno"><title>Concejo FICTICIO 37: 13,1 euros por habitante, tramo 4; concejo pequeño</title></path>
+        <text x="422.9" y="142.4" text-anchor="middle" dominant-baseline="central">4</text>
+      </g>
+      <g class="tramo tramo--2">
+        <path d="M445.6 114.3 L476.5 115.8 L481.0 176.0 L448.4 169.7 Z"><title>Concejo FICTICIO 38: 9,3 euros por habitante, tramo 2</title></path>
+        <text x="462.9" y="143.9" text-anchor="middle" dominant-baseline="central">2</text>
+      </g>
+      <g class="tramo tramo--4">
+        <path d="M476.5 115.8 L519.0 115.3 L522.2 167.7 L481.0 176.0 Z"><title>Concejo FICTICIO 39: 12,2 euros por habitante, tramo 4</title></path>
+        <text x="499.6" y="143.7" text-anchor="middle" dominant-baseline="central">4</text>
+      </g>
+      <g class="tramo tramo--2">
+        <path d="M-2.2 170.8 L37.1 159.6 L31.8 228.6 L1.6 226.9 Z"><title>Concejo FICTICIO 40: 9,8 euros por habitante, tramo 2</title></path>
+        <text x="17.1" y="196.5" text-anchor="middle" dominant-baseline="central">2</text>
+      </g>
+      <g class="tramo tramo--nd">
+        <path d="M37.1 159.6 L81.6 164.4 L85.6 227.2 L31.8 228.6 Z"><title>Concejo FICTICIO 41: no evaluable</title></path>
+        <text x="59.0" y="195.0" text-anchor="middle" dominant-baseline="central">n/e</text>
+      </g>
+      <g class="tramo tramo--1">
+        <path d="M81.6 164.4 L112.8 161.1 L119.8 225.7 L85.6 227.2 Z"><title>Concejo FICTICIO 42: 6,1 euros por habitante, tramo 1</title></path>
+        <text x="100.0" y="194.6" text-anchor="middle" dominant-baseline="central">1</text>
+      </g>
+      <g class="tramo tramo--2">
+        <path d="M112.8 161.1 L161.5 162.6 L161.9 226.4 L119.8 225.7 Z"><title>Concejo FICTICIO 43: 9,8 euros por habitante, tramo 2</title></path>
+        <text x="139.0" y="194.0" text-anchor="middle" dominant-baseline="central">2</text>
+      </g>
+      <g class="tramo tramo--2">
+        <path d="M161.5 162.6 L196.5 175.0 L193.9 215.9 L161.9 226.4 Z"><title>Concejo FICTICIO 44: 9,7 euros por habitante, tramo 2</title></path>
+        <text x="178.4" y="195.0" text-anchor="middle" dominant-baseline="central">2</text>
+      </g>
+      <g class="tramo tramo--3">
+        <path d="M196.5 175.0 L231.3 168.2 L231.5 228.1 L193.9 215.9 Z"><title>Concejo FICTICIO 45: 11,1 euros por habitante, tramo 3</title></path>
+        <text x="213.3" y="196.8" text-anchor="middle" dominant-baseline="central">3</text>
+      </g>
+      <g class="tramo tramo--3">
+        <path d="M231.3 168.2 L274.5 169.7 L273.5 229.1 L231.5 228.1 Z"><title>Concejo FICTICIO 46: 11,2 euros por habitante, tramo 3</title></path>
+        <text x="252.7" y="198.8" text-anchor="middle" dominant-baseline="central">3</text>
+      </g>
+      <g class="tramo tramo--4">
+        <path d="M274.5 169.7 L315.3 173.9 L311.2 231.1 L273.5 229.1 Z"><title>Concejo FICTICIO 47: 12,5 euros por habitante, tramo 4</title></path>
+        <text x="293.6" y="200.9" text-anchor="middle" dominant-baseline="central">4</text>
+      </g>
+      <g class="tramo tramo--1">
+        <path d="M315.3 173.9 L367.8 168.1 L358.4 216.6 L311.2 231.1 Z"><title>Concejo FICTICIO 48: 8,2 euros por habitante, tramo 1</title></path>
+        <text x="338.2" y="197.4" text-anchor="middle" dominant-baseline="central">1</text>
+      </g>
+      <g class="tramo tramo--2">
+        <path d="M367.8 168.1 L400.5 169.1 L400.0 226.6 L358.4 216.6 Z"><title>Concejo FICTICIO 49: 9,4 euros por habitante, tramo 2</title></path>
+        <text x="381.7" y="195.1" text-anchor="middle" dominant-baseline="central">2</text>
+      </g>
+      <g class="tramo tramo--3">
+        <path d="M400.5 169.1 L448.4 169.7 L431.5 230.2 L400.0 226.6 Z"><title>Concejo FICTICIO 50: 10,2 euros por habitante, tramo 3</title></path>
+        <text x="420.1" y="198.9" text-anchor="middle" dominant-baseline="central">3</text>
+      </g>
+      <g class="tramo tramo--5">
+        <path d="M448.4 169.7 L481.0 176.0 L483.8 220.7 L431.5 230.2 Z"><title>Concejo FICTICIO 51: 19,0 euros por habitante, tramo 5</title></path>
+        <text x="461.2" y="199.1" text-anchor="middle" dominant-baseline="central">5</text>
+      </g>
+      <g class="tramo tramo--1">
+        <path d="M481.0 176.0 L522.2 167.7 L516.4 221.9 L483.8 220.7 Z"><title>Concejo FICTICIO 52: 6,9 euros por habitante, tramo 1</title></path>
+        <text x="500.8" y="196.6" text-anchor="middle" dominant-baseline="central">1</text>
+      </g>
+      <g class="tramo tramo--3">
+        <path d="M1.6 226.9 L31.8 228.6 L44.2 274.3 L3.4 276.4 Z"><title>Concejo FICTICIO 53: 11,4 euros por habitante, tramo 3</title></path>
+        <text x="20.3" y="251.6" text-anchor="middle" dominant-baseline="central">3</text>
+      </g>
+      <g class="tramo tramo--2">
+        <path d="M31.8 228.6 L85.6 227.2 L88.4 277.7 L44.2 274.3 Z"><title>Concejo FICTICIO 54: 9,6 euros por habitante, tramo 2</title></path>
+        <text x="62.5" y="252.0" text-anchor="middle" dominant-baseline="central">2</text>
+      </g>
+      <g class="tramo tramo--4">
+        <path d="M85.6 227.2 L119.8 225.7 L111.9 272.8 L88.4 277.7 Z"><title>Concejo FICTICIO 55: 13,7 euros por habitante, tramo 4</title></path>
+        <text x="101.4" y="250.8" text-anchor="middle" dominant-baseline="central">4</text>
+      </g>
+      <g class="tramo tramo--5">
+        <path d="M119.8 225.7 L161.9 226.4 L156.2 286.6 L111.9 272.8 Z" class="pequeno"><title>Concejo FICTICIO 56: 17,0 euros por habitante, tramo 5; concejo pequeño</title></path>
+        <text x="137.4" y="252.9" text-anchor="middle" dominant-baseline="central">5</text>
+      </g>
+      <g class="tramo tramo--3">
+        <path d="M161.9 226.4 L193.9 215.9 L207.3 272.6 L156.2 286.6 Z"><title>Concejo FICTICIO 57: 11,2 euros por habitante, tramo 3</title></path>
+        <text x="179.8" y="250.4" text-anchor="middle" dominant-baseline="central">3</text>
+      </g>
+      <g class="tramo tramo--4">
+        <path d="M193.9 215.9 L231.5 228.1 L234.2 282.9 L207.3 272.6 Z"><title>Concejo FICTICIO 58: 12,5 euros por habitante, tramo 4</title></path>
+        <text x="216.7" y="249.9" text-anchor="middle" dominant-baseline="central">4</text>
+      </g>
+      <g class="tramo tramo--5">
+        <path d="M231.5 228.1 L273.5 229.1 L280.7 274.8 L234.2 282.9 Z" class="pequeno"><title>Concejo FICTICIO 59: 23,1 euros por habitante, tramo 5; concejo pequeño</title></path>
+        <text x="255.0" y="253.7" text-anchor="middle" dominant-baseline="central">5</text>
+      </g>
+      <g class="tramo tramo--4">
+        <path d="M273.5 229.1 L311.2 231.1 L313.4 279.8 L280.7 274.8 Z"><title>Concejo FICTICIO 60: 12,7 euros por habitante, tramo 4</title></path>
+        <text x="294.7" y="253.7" text-anchor="middle" dominant-baseline="central">4</text>
+      </g>
+      <g class="tramo tramo--1">
+        <path d="M311.2 231.1 L358.4 216.6 L352.0 288.0 L313.4 279.8 Z" class="pequeno"><title>Concejo FICTICIO 61: 7,8 euros por habitante, tramo 1; concejo pequeño</title></path>
+        <text x="333.8" y="253.9" text-anchor="middle" dominant-baseline="central">1</text>
+      </g>
+      <g class="tramo tramo--3">
+        <path d="M358.4 216.6 L400.0 226.6 L393.5 276.5 L352.0 288.0 Z"><title>Concejo FICTICIO 62: 10,7 euros por habitante, tramo 3</title></path>
+        <text x="376.0" y="251.9" text-anchor="middle" dominant-baseline="central">3</text>
+      </g>
+      <g class="tramo tramo--3">
+        <path d="M400.0 226.6 L431.5 230.2 L440.0 284.0 L393.5 276.5 Z" class="pequeno"><title>Concejo FICTICIO 63: 12,0 euros por habitante, tramo 3; concejo pequeño</title></path>
+        <text x="416.3" y="254.3" text-anchor="middle" dominant-baseline="central">3</text>
+      </g>
+      <g class="tramo tramo--1">
+        <path d="M431.5 230.2 L483.8 220.7 L483.6 274.7 L440.0 284.0 Z" class="pequeno"><title>Concejo FICTICIO 64: 1,5 euros por habitante, tramo 1; concejo pequeño</title></path>
+        <text x="459.7" y="252.4" text-anchor="middle" dominant-baseline="central">1</text>
+      </g>
+      <g class="tramo tramo--2">
+        <path d="M483.8 220.7 L516.4 221.9 L521.5 281.0 L483.6 274.7 Z"><title>Concejo FICTICIO 65: 9,7 euros por habitante, tramo 2</title></path>
+        <text x="501.3" y="249.6" text-anchor="middle" dominant-baseline="central">2</text>
+      </g>
+      <g class="tramo tramo--5">
+        <path d="M3.4 276.4 L44.2 274.3 L38.4 332.7 L-0.0 337.5 Z"><title>Concejo FICTICIO 66: 17,1 euros por habitante, tramo 5</title></path>
+        <text x="21.5" y="305.2" text-anchor="middle" dominant-baseline="central">5</text>
+      </g>
+      <g class="tramo tramo--nd">
+        <path d="M44.2 274.3 L88.4 277.7 L78.3 334.5 L38.4 332.7 Z"><title>Concejo FICTICIO 67: no evaluable</title></path>
+        <text x="62.3" y="304.8" text-anchor="middle" dominant-baseline="central">n/e</text>
+      </g>
+      <g class="tramo tramo--4">
+        <path d="M88.4 277.7 L111.9 272.8 L123.1 338.9 L78.3 334.5 Z"><title>Concejo FICTICIO 68: 12,3 euros por habitante, tramo 4</title></path>
+        <text x="100.4" y="306.0" text-anchor="middle" dominant-baseline="central">4</text>
+      </g>
+      <g class="tramo tramo--2">
+        <path d="M111.9 272.8 L156.2 286.6 L156.6 337.1 L123.1 338.9 Z"><title>Concejo FICTICIO 69: 9,8 euros por habitante, tramo 2</title></path>
+        <text x="136.9" y="308.8" text-anchor="middle" dominant-baseline="central">2</text>
+      </g>
+      <g class="tramo tramo--3">
+        <path d="M156.2 286.6 L207.3 272.6 L196.3 332.0 L156.6 337.1 Z"><title>Concejo FICTICIO 70: 10,8 euros por habitante, tramo 3</title></path>
+        <text x="179.1" y="307.1" text-anchor="middle" dominant-baseline="central">3</text>
+      </g>
+      <g class="tramo tramo--4">
+        <path d="M207.3 272.6 L234.2 282.9 L239.6 339.5 L196.3 332.0 Z"><title>Concejo FICTICIO 71: 12,1 euros por habitante, tramo 4</title></path>
+        <text x="219.3" y="306.8" text-anchor="middle" dominant-baseline="central">4</text>
+      </g>
+      <g class="tramo tramo--4">
+        <path d="M234.2 282.9 L280.7 274.8 L277.5 336.9 L239.6 339.5 Z"><title>Concejo FICTICIO 72: 13,9 euros por habitante, tramo 4</title></path>
+        <text x="258.0" y="308.5" text-anchor="middle" dominant-baseline="central">4</text>
+      </g>
+      <g class="tramo tramo--2">
+        <path d="M280.7 274.8 L313.4 279.8 L320.9 338.2 L277.5 336.9 Z"><title>Concejo FICTICIO 73: 9,3 euros por habitante, tramo 2</title></path>
+        <text x="298.1" y="307.4" text-anchor="middle" dominant-baseline="central">2</text>
+      </g>
+      <g class="tramo tramo--2">
+        <path d="M313.4 279.8 L352.0 288.0 L356.6 333.7 L320.9 338.2 Z"><title>Concejo FICTICIO 74: 9,2 euros por habitante, tramo 2</title></path>
+        <text x="335.7" y="309.9" text-anchor="middle" dominant-baseline="central">2</text>
+      </g>
+      <g class="tramo tramo--4">
+        <path d="M352.0 288.0 L393.5 276.5 L400.4 338.3 L356.6 333.7 Z"><title>Concejo FICTICIO 75: 14,2 euros por habitante, tramo 4</title></path>
+        <text x="375.6" y="309.1" text-anchor="middle" dominant-baseline="central">4</text>
+      </g>
+      <g class="tramo tramo--5">
+        <path d="M393.5 276.5 L440.0 284.0 L443.5 335.4 L400.4 338.3 Z" class="pequeno"><title>Concejo FICTICIO 76: 24,0 euros por habitante, tramo 5; concejo pequeño</title></path>
+        <text x="419.4" y="308.6" text-anchor="middle" dominant-baseline="central">5</text>
+      </g>
+      <g class="tramo tramo--4">
+        <path d="M440.0 284.0 L483.6 274.7 L477.9 332.3 L443.5 335.4 Z"><title>Concejo FICTICIO 77: 13,4 euros por habitante, tramo 4</title></path>
+        <text x="461.3" y="306.6" text-anchor="middle" dominant-baseline="central">4</text>
+      </g>
+      <g class="tramo tramo--2">
+        <path d="M483.6 274.7 L521.5 281.0 L521.6 337.9 L477.9 332.3 Z"><title>Concejo FICTICIO 78: 8,9 euros por habitante, tramo 2</title></path>
+        <text x="501.2" y="306.5" text-anchor="middle" dominant-baseline="central">2</text>
+      </g>
+    </svg>
+  </div>
+  <ul class="leyenda" aria-label="Leyenda: tramos de euros por habitante">
+    <li><span class="muestra tramo tramo--1">1</span>Menos de 8,9</li>
+    <li><span class="muestra tramo tramo--2">2</span>De 8,9 a menos de 10,2</li>
+    <li><span class="muestra tramo tramo--3">3</span>De 10,2 a menos de 12,1</li>
+    <li><span class="muestra tramo tramo--4">4</span>De 12,1 a menos de 15,5</li>
+    <li><span class="muestra tramo tramo--5">5</span>15,5 o más</li>
+    <li><span class="muestra tramo tramo--nd">n/e</span>No evaluable</li><li><span class="muestra tramo tramo--nd pequeno-muestra"></span>Borde discontinuo: concejo pequeño</li>
+  </ul>
+  
+<div class="aviso aviso--provisional" role="status">
+  <span class="aviso__icono"><svg class="icono" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2l6.5 11.5h-13z"/><path d="M8 6.5v3.2M8 11.7v.3"/></svg></span>
+  <div class="aviso__cuerpo"><p><strong>Concejos pequeños.</strong> 17 concejos tienen menos de 1.000 habitantes: con tan pocos vecinos, la tasa cambia mucho de un año a otro. Van con borde discontinuo y marcados en la tabla.</p></div>
+</div>
+  <details class="grafico__datos">
+    <summary>Ver los datos en una tabla, de mayor a menor</summary>
+    <div class="tabla-datos" role="region" aria-labelledby="demo-mapa-tabla-titulo" tabindex="0">
+<table>
+  <caption id="demo-mapa-tabla-titulo">Ayudas por habitante FICTICIAS: datos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Concejo</th>
+      <th scope="col" class="num">Población<span class="unidad">(habitantes)</span></th>
+      <th scope="col" class="num">Tasa<span class="unidad">(euros por habitante)</span></th>
+      <th scope="col" class="num">Tramo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Concejo FICTICIO 76 (pequeño)</th>
+      <td class="num" data-orden="404">404</td>
+      <td class="num" data-orden="24.0">24,0</td>
+      <td class="num">5</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 59 (pequeño)</th>
+      <td class="num" data-orden="323">323</td>
+      <td class="num" data-orden="23.1">23,1</td>
+      <td class="num">5</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 12 (pequeño)</th>
+      <td class="num" data-orden="967">967</td>
+      <td class="num" data-orden="19.3">19,3</td>
+      <td class="num">5</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 51</th>
+      <td class="num" data-orden="19117">19.117</td>
+      <td class="num" data-orden="19.0">19,0</td>
+      <td class="num">5</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 23</th>
+      <td class="num" data-orden="5273">5.273</td>
+      <td class="num" data-orden="18.9">18,9</td>
+      <td class="num">5</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 25 (pequeño)</th>
+      <td class="num" data-orden="842">842</td>
+      <td class="num" data-orden="18.9">18,9</td>
+      <td class="num">5</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 33</th>
+      <td class="num" data-orden="1732">1.732</td>
+      <td class="num" data-orden="17.9">17,9</td>
+      <td class="num">5</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 17 (pequeño)</th>
+      <td class="num" data-orden="425">425</td>
+      <td class="num" data-orden="17.7">17,7</td>
+      <td class="num">5</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 19</th>
+      <td class="num" data-orden="1246">1.246</td>
+      <td class="num" data-orden="17.7">17,7</td>
+      <td class="num">5</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 28</th>
+      <td class="num" data-orden="11770">11.770</td>
+      <td class="num" data-orden="17.1">17,1</td>
+      <td class="num">5</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 66</th>
+      <td class="num" data-orden="71022">71.022</td>
+      <td class="num" data-orden="17.1">17,1</td>
+      <td class="num">5</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 56 (pequeño)</th>
+      <td class="num" data-orden="991">991</td>
+      <td class="num" data-orden="17.0">17,0</td>
+      <td class="num">5</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 11</th>
+      <td class="num" data-orden="3874">3.874</td>
+      <td class="num" data-orden="15.6">15,6</td>
+      <td class="num">5</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 3</th>
+      <td class="num" data-orden="2707">2.707</td>
+      <td class="num" data-orden="15.5">15,5</td>
+      <td class="num">5</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 9 (pequeño)</th>
+      <td class="num" data-orden="618">618</td>
+      <td class="num" data-orden="15.5">15,5</td>
+      <td class="num">5</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 34</th>
+      <td class="num" data-orden="1238">1.238</td>
+      <td class="num" data-orden="15.0">15,0</td>
+      <td class="num">4</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 31</th>
+      <td class="num" data-orden="40775">40.775</td>
+      <td class="num" data-orden="14.6">14,6</td>
+      <td class="num">4</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 75</th>
+      <td class="num" data-orden="3781">3.781</td>
+      <td class="num" data-orden="14.2">14,2</td>
+      <td class="num">4</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 72</th>
+      <td class="num" data-orden="19537">19.537</td>
+      <td class="num" data-orden="13.9">13,9</td>
+      <td class="num">4</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 55</th>
+      <td class="num" data-orden="25486">25.486</td>
+      <td class="num" data-orden="13.7">13,7</td>
+      <td class="num">4</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 13</th>
+      <td class="num" data-orden="17298">17.298</td>
+      <td class="num" data-orden="13.4">13,4</td>
+      <td class="num">4</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 77</th>
+      <td class="num" data-orden="91720">91.720</td>
+      <td class="num" data-orden="13.4">13,4</td>
+      <td class="num">4</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 37 (pequeño)</th>
+      <td class="num" data-orden="403">403</td>
+      <td class="num" data-orden="13.1">13,1</td>
+      <td class="num">4</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 60</th>
+      <td class="num" data-orden="5559">5.559</td>
+      <td class="num" data-orden="12.7">12,7</td>
+      <td class="num">4</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 47</th>
+      <td class="num" data-orden="97619">97.619</td>
+      <td class="num" data-orden="12.5">12,5</td>
+      <td class="num">4</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 58</th>
+      <td class="num" data-orden="64582">64.582</td>
+      <td class="num" data-orden="12.5">12,5</td>
+      <td class="num">4</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 68</th>
+      <td class="num" data-orden="36007">36.007</td>
+      <td class="num" data-orden="12.3">12,3</td>
+      <td class="num">4</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 22 (pequeño)</th>
+      <td class="num" data-orden="786">786</td>
+      <td class="num" data-orden="12.2">12,2</td>
+      <td class="num">4</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 39</th>
+      <td class="num" data-orden="1152">1.152</td>
+      <td class="num" data-orden="12.2">12,2</td>
+      <td class="num">4</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 71</th>
+      <td class="num" data-orden="2168">2.168</td>
+      <td class="num" data-orden="12.1">12,1</td>
+      <td class="num">4</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 63 (pequeño)</th>
+      <td class="num" data-orden="479">479</td>
+      <td class="num" data-orden="12.0">12,0</td>
+      <td class="num">3</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 15</th>
+      <td class="num" data-orden="57731">57.731</td>
+      <td class="num" data-orden="11.4">11,4</td>
+      <td class="num">3</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 53</th>
+      <td class="num" data-orden="9345">9.345</td>
+      <td class="num" data-orden="11.4">11,4</td>
+      <td class="num">3</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 27</th>
+      <td class="num" data-orden="4175">4.175</td>
+      <td class="num" data-orden="11.3">11,3</td>
+      <td class="num">3</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 32</th>
+      <td class="num" data-orden="5658">5.658</td>
+      <td class="num" data-orden="11.3">11,3</td>
+      <td class="num">3</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 46</th>
+      <td class="num" data-orden="9288">9.288</td>
+      <td class="num" data-orden="11.2">11,2</td>
+      <td class="num">3</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 57</th>
+      <td class="num" data-orden="41654">41.654</td>
+      <td class="num" data-orden="11.2">11,2</td>
+      <td class="num">3</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 2</th>
+      <td class="num" data-orden="53830">53.830</td>
+      <td class="num" data-orden="11.1">11,1</td>
+      <td class="num">3</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 45</th>
+      <td class="num" data-orden="51224">51.224</td>
+      <td class="num" data-orden="11.1">11,1</td>
+      <td class="num">3</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 4</th>
+      <td class="num" data-orden="2110">2.110</td>
+      <td class="num" data-orden="10.8">10,8</td>
+      <td class="num">3</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 7</th>
+      <td class="num" data-orden="7667">7.667</td>
+      <td class="num" data-orden="10.8">10,8</td>
+      <td class="num">3</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 18</th>
+      <td class="num" data-orden="2945">2.945</td>
+      <td class="num" data-orden="10.8">10,8</td>
+      <td class="num">3</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 70</th>
+      <td class="num" data-orden="56885">56.885</td>
+      <td class="num" data-orden="10.8">10,8</td>
+      <td class="num">3</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 62</th>
+      <td class="num" data-orden="15117">15.117</td>
+      <td class="num" data-orden="10.7">10,7</td>
+      <td class="num">3</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 50</th>
+      <td class="num" data-orden="2505">2.505</td>
+      <td class="num" data-orden="10.2">10,2</td>
+      <td class="num">3</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 16 (pequeño)</th>
+      <td class="num" data-orden="626">626</td>
+      <td class="num" data-orden="10.1">10,1</td>
+      <td class="num">2</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 26</th>
+      <td class="num" data-orden="2510">2.510</td>
+      <td class="num" data-orden="10.0">10,0</td>
+      <td class="num">2</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 40</th>
+      <td class="num" data-orden="14586">14.586</td>
+      <td class="num" data-orden="9.8">9,8</td>
+      <td class="num">2</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 43</th>
+      <td class="num" data-orden="50830">50.830</td>
+      <td class="num" data-orden="9.8">9,8</td>
+      <td class="num">2</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 69</th>
+      <td class="num" data-orden="26313">26.313</td>
+      <td class="num" data-orden="9.8">9,8</td>
+      <td class="num">2</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 44</th>
+      <td class="num" data-orden="2077">2.077</td>
+      <td class="num" data-orden="9.7">9,7</td>
+      <td class="num">2</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 65</th>
+      <td class="num" data-orden="58967">58.967</td>
+      <td class="num" data-orden="9.7">9,7</td>
+      <td class="num">2</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 54</th>
+      <td class="num" data-orden="3016">3.016</td>
+      <td class="num" data-orden="9.6">9,6</td>
+      <td class="num">2</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 36</th>
+      <td class="num" data-orden="31227">31.227</td>
+      <td class="num" data-orden="9.5">9,5</td>
+      <td class="num">2</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 49</th>
+      <td class="num" data-orden="1260">1.260</td>
+      <td class="num" data-orden="9.4">9,4</td>
+      <td class="num">2</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 38</th>
+      <td class="num" data-orden="3602">3.602</td>
+      <td class="num" data-orden="9.3">9,3</td>
+      <td class="num">2</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 73</th>
+      <td class="num" data-orden="73645">73.645</td>
+      <td class="num" data-orden="9.3">9,3</td>
+      <td class="num">2</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 74</th>
+      <td class="num" data-orden="48589">48.589</td>
+      <td class="num" data-orden="9.2">9,2</td>
+      <td class="num">2</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 29</th>
+      <td class="num" data-orden="1991">1.991</td>
+      <td class="num" data-orden="9.0">9,0</td>
+      <td class="num">2</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 78</th>
+      <td class="num" data-orden="9620">9.620</td>
+      <td class="num" data-orden="8.9">8,9</td>
+      <td class="num">2</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 21</th>
+      <td class="num" data-orden="63763">63.763</td>
+      <td class="num" data-orden="8.8">8,8</td>
+      <td class="num">1</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 24</th>
+      <td class="num" data-orden="22278">22.278</td>
+      <td class="num" data-orden="8.6">8,6</td>
+      <td class="num">1</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 48</th>
+      <td class="num" data-orden="1665">1.665</td>
+      <td class="num" data-orden="8.2">8,2</td>
+      <td class="num">1</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 61 (pequeño)</th>
+      <td class="num" data-orden="288">288</td>
+      <td class="num" data-orden="7.8">7,8</td>
+      <td class="num">1</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 10 (pequeño)</th>
+      <td class="num" data-orden="828">828</td>
+      <td class="num" data-orden="7.5">7,5</td>
+      <td class="num">1</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 52</th>
+      <td class="num" data-orden="2459">2.459</td>
+      <td class="num" data-orden="6.9">6,9</td>
+      <td class="num">1</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 6</th>
+      <td class="num" data-orden="12868">12.868</td>
+      <td class="num" data-orden="6.5">6,5</td>
+      <td class="num">1</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 30</th>
+      <td class="num" data-orden="4163">4.163</td>
+      <td class="num" data-orden="6.3">6,3</td>
+      <td class="num">1</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 42</th>
+      <td class="num" data-orden="3448">3.448</td>
+      <td class="num" data-orden="6.1">6,1</td>
+      <td class="num">1</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 35</th>
+      <td class="num" data-orden="21296">21.296</td>
+      <td class="num" data-orden="5.9">5,9</td>
+      <td class="num">1</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 14 (pequeño)</th>
+      <td class="num" data-orden="632">632</td>
+      <td class="num" data-orden="4.3">4,3</td>
+      <td class="num">1</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 1 (pequeño)</th>
+      <td class="num" data-orden="735">735</td>
+      <td class="num" data-orden="3.9">3,9</td>
+      <td class="num">1</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 5</th>
+      <td class="num" data-orden="22738">22.738</td>
+      <td class="num" data-orden="3.9">3,9</td>
+      <td class="num">1</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 20 (pequeño)</th>
+      <td class="num" data-orden="963">963</td>
+      <td class="num" data-orden="3.9">3,9</td>
+      <td class="num">1</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 64 (pequeño)</th>
+      <td class="num" data-orden="756">756</td>
+      <td class="num" data-orden="1.5">1,5</td>
+      <td class="num">1</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 8</th>
+      <td class="num" data-orden="14671">14.671</td>
+      <td class="no-evaluable num">No evaluable</td>
+      <td class="no-evaluable num">No evaluable</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 41</th>
+      <td class="num" data-orden="16604">16.604</td>
+      <td class="no-evaluable num">No evaluable</td>
+      <td class="no-evaluable num">No evaluable</td>
+    </tr>
+    <tr>
+      <th scope="row">Concejo FICTICIO 67</th>
+      <td class="num" data-orden="52747">52.747</td>
+      <td class="no-evaluable num">No evaluable</td>
+      <td class="no-evaluable num">No evaluable</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+  </details>
+</figure>
+
+<figure class="grafico puntos" id="demo-puntos">
+  <figcaption>
+    <strong class="grafico__titulo" id="demo-puntos-titulo">Puntuación por tramo de población (FICTICIA)</strong>
+    <span class="grafico__fuente">Fuente: Datos FICTICIOS de ejemplo. Datos a <time datetime="2099-01-15">2099-01-15</time>.</span>
+  </figcaption>
+  <p class="grafico__descripcion" id="demo-puntos-descripcion">Un punto por concejo FICTICIO en cada tramo de población.</p>
+  <div class="grafico__lienzo" role="img" aria-labelledby="demo-puntos-titulo demo-puntos-descripcion">
+    <div class="puntos__bandas">
+      <span class="puntos__banda-nombre" style="left: 0.00%; width: 40.00%">Baja</span>
+      <span class="puntos__banda-nombre" style="left: 40.00%; width: 30.00%">Media</span>
+      <span class="puntos__banda-nombre" style="left: 70.00%; width: 30.00%">Alta</span>
+    </div>
+    <ol class="puntos__filas">
+      <li class="puntos__fila">
+        <p class="puntos__nombre">Menos de 500 habitantes <span class="nota">12 de 14 evaluables</span></p>
+        <div class="puntos__pista" style="height: 4.2rem">
+          <span class="puntos__banda" style="left: 0.00%; width: 40.00%"></span>
+          <span class="puntos__banda puntos__banda--par" style="left: 40.00%; width: 30.00%"></span>
+          <span class="puntos__banda" style="left: 70.00%; width: 30.00%"></span><span class="puntos__mediana" style="left: 37.50%"></span>
+          <span class="puntos__punto" style="left: 5.00%; bottom: 0.3rem"></span>
+          <span class="puntos__punto" style="left: 15.00%; bottom: 0.3rem"></span>
+          <span class="puntos__punto" style="left: 15.00%; bottom: 1.2rem"></span>
+          <span class="puntos__punto" style="left: 15.00%; bottom: 2.1rem"></span>
+          <span class="puntos__punto" style="left: 30.00%; bottom: 0.3rem"></span>
+          <span class="puntos__punto" style="left: 35.00%; bottom: 0.3rem"></span>
+          <span class="puntos__punto" style="left: 40.00%; bottom: 0.3rem"></span>
+          <span class="puntos__punto" style="left: 45.00%; bottom: 0.3rem"></span>
+          <span class="puntos__punto" style="left: 60.00%; bottom: 0.3rem"></span>
+          <span class="puntos__punto" style="left: 65.00%; bottom: 0.3rem"></span>
+          <span class="puntos__punto" style="left: 80.00%; bottom: 0.3rem"></span>
+          <span class="puntos__punto" style="left: 95.00%; bottom: 0.3rem"></span>
+        </div>
+      </li>
+      <li class="puntos__fila">
+        <p class="puntos__nombre">De 500 a 2.000 <span class="nota">19 de 22 evaluables</span></p>
+        <div class="puntos__pista" style="height: 4.2rem">
+          <span class="puntos__banda" style="left: 0.00%; width: 40.00%"></span>
+          <span class="puntos__banda puntos__banda--par" style="left: 40.00%; width: 30.00%"></span>
+          <span class="puntos__banda" style="left: 70.00%; width: 30.00%"></span><span class="puntos__mediana" style="left: 55.00%"></span>
+          <span class="puntos__punto" style="left: 10.00%; bottom: 0.3rem"></span>
+          <span class="puntos__punto" style="left: 20.00%; bottom: 0.3rem"></span>
+          <span class="puntos__punto" style="left: 20.00%; bottom: 1.2rem"></span>
+          <span class="puntos__punto" style="left: 20.00%; bottom: 2.1rem"></span>
+          <span class="puntos__punto" style="left: 30.00%; bottom: 0.3rem"></span>
+          <span class="puntos__punto" style="left: 30.00%; bottom: 1.2rem"></span>
+          <span class="puntos__punto" style="left: 30.00%; bottom: 2.1rem"></span>
+          <span class="puntos__punto" style="left: 45.00%; bottom: 0.3rem"></span>
+          <span class="puntos__punto" style="left: 55.00%; bottom: 0.3rem"></span>
+          <span class="puntos__punto" style="left: 55.00%; bottom: 1.2rem"></span>
+          <span class="puntos__punto" style="left: 60.00%; bottom: 0.3rem"></span>
+          <span class="puntos__punto" style="left: 60.00%; bottom: 1.2rem"></span>
+          <span class="puntos__punto" style="left: 65.00%; bottom: 0.3rem"></span>
+          <span class="puntos__punto" style="left: 65.00%; bottom: 1.2rem"></span>
+          <span class="puntos__punto" style="left: 70.00%; bottom: 0.3rem"></span>
+          <span class="puntos__punto" style="left: 75.00%; bottom: 0.3rem"></span>
+          <span class="puntos__punto" style="left: 75.00%; bottom: 1.2rem"></span>
+          <span class="puntos__punto" style="left: 75.00%; bottom: 2.1rem"></span>
+          <span class="puntos__punto" style="left: 80.00%; bottom: 0.3rem"></span>
+        </div>
+      </li>
+      <li class="puntos__fila">
+        <p class="puntos__nombre">De 2.000 a 10.000 <span class="nota">21 de 24 evaluables</span></p>
+        <div class="puntos__pista" style="height: 4.2rem">
+          <span class="puntos__banda" style="left: 0.00%; width: 40.00%"></span>
+          <span class="puntos__banda puntos__banda--par" style="left: 40.00%; width: 30.00%"></span>
+          <span class="puntos__banda" style="left: 70.00%; width: 30.00%"></span><span class="puntos__mediana" style="left: 40.00%"></span>
+          <span class="puntos__punto" style="left: 5.00%; bottom: 0.3rem"></span>
+          <span class="puntos__punto" style="left: 5.00%; bottom: 1.2rem"></span>
+          <span class="puntos__punto" style="left: 10.00%; bottom: 0.3rem"></span>
+          <span class="puntos__punto" style="left: 25.00%; bottom: 0.3rem"></span>
+          <span class="puntos__punto" style="left: 30.00%; bottom: 0.3rem"></span>
+          <span class="puntos__punto" style="left: 30.00%; bottom: 1.2rem"></span>
+          <span class="puntos__punto" style="left: 35.00%; bottom: 0.3rem"></span>
+          <span class="puntos__punto" style="left: 35.00%; bottom: 1.2rem"></span>
+          <span class="puntos__punto" style="left: 35.00%; bottom: 2.1rem"></span>
+          <span class="puntos__punto" style="left: 35.00%; bottom: 3.0rem"></span>
+          <span class="puntos__punto" style="left: 40.00%; bottom: 0.3rem"></span>
+          <span class="puntos__punto" style="left: 50.00%; bottom: 0.3rem"></span>
+          <span class="puntos__punto" style="left: 50.00%; bottom: 1.2rem"></span>
+          <span class="puntos__punto" style="left: 50.00%; bottom: 2.1rem"></span>
+          <span class="puntos__punto" style="left: 55.00%; bottom: 0.3rem"></span>
+          <span class="puntos__punto" style="left: 60.00%; bottom: 0.3rem"></span>
+          <span class="puntos__punto" style="left: 65.00%; bottom: 0.3rem"></span>
+          <span class="puntos__punto" style="left: 80.00%; bottom: 0.3rem"></span>
+          <span class="puntos__punto" style="left: 85.00%; bottom: 0.3rem"></span>
+          <span class="puntos__punto" style="left: 85.00%; bottom: 1.2rem"></span>
+          <span class="puntos__punto" style="left: 95.00%; bottom: 0.3rem"></span>
+        </div>
+      </li>
+      <li class="puntos__fila">
+        <p class="puntos__nombre">De 10.000 a 50.000 <span class="nota">12 de 14 evaluables</span></p>
+        <div class="puntos__pista" style="height: 4.2rem">
+          <span class="puntos__banda" style="left: 0.00%; width: 40.00%"></span>
+          <span class="puntos__banda puntos__banda--par" style="left: 40.00%; width: 30.00%"></span>
+          <span class="puntos__banda" style="left: 70.00%; width: 30.00%"></span><span class="puntos__mediana" style="left: 47.50%"></span>
+          <span class="puntos__punto" style="left: 5.00%; bottom: 0.3rem"></span>
+          <span class="puntos__punto" style="left: 5.00%; bottom: 1.2rem"></span>
+          <span class="puntos__punto" style="left: 5.00%; bottom: 2.1rem"></span>
+          <span class="puntos__punto" style="left: 15.00%; bottom: 0.3rem"></span>
+          <span class="puntos__punto" style="left: 20.00%; bottom: 0.3rem"></span>
+          <span class="puntos__punto" style="left: 45.00%; bottom: 0.3rem"></span>
+          <span class="puntos__punto" style="left: 50.00%; bottom: 0.3rem"></span>
+          <span class="puntos__punto" style="left: 55.00%; bottom: 0.3rem"></span>
+          <span class="puntos__punto" style="left: 60.00%; bottom: 0.3rem"></span>
+          <span class="puntos__punto" style="left: 70.00%; bottom: 0.3rem"></span>
+          <span class="puntos__punto" style="left: 90.00%; bottom: 0.3rem"></span>
+          <span class="puntos__punto" style="left: 95.00%; bottom: 0.3rem"></span>
+        </div>
+      </li>
+      <li class="puntos__fila">
+        <p class="puntos__nombre">Más de 50.000 <span class="nota">4 de 4 evaluables</span></p>
+        <div class="puntos__pista" style="height: 4.2rem">
+          <span class="puntos__banda" style="left: 0.00%; width: 40.00%"></span>
+          <span class="puntos__banda puntos__banda--par" style="left: 40.00%; width: 30.00%"></span>
+          <span class="puntos__banda" style="left: 70.00%; width: 30.00%"></span><span class="puntos__mediana" style="left: 37.50%"></span>
+          <span class="puntos__punto" style="left: 15.00%; bottom: 0.3rem"></span>
+          <span class="puntos__punto" style="left: 20.00%; bottom: 0.3rem"></span>
+          <span class="puntos__punto" style="left: 55.00%; bottom: 0.3rem"></span>
+          <span class="puntos__punto" style="left: 85.00%; bottom: 0.3rem"></span>
+        </div>
+      </li>
+    </ol>
+    <p class="puntos__escala nota"><span>0</span><span>puntos de 100</span><span>100</span></p>
+    <p class="nota">Cada punto es un concejo. Los concejos con el mismo valor se apilan. La raya vertical marca la mediana del tramo.</p>
+  </div>
+  <details class="grafico__datos">
+    <summary>Ver los datos en una tabla</summary>
+    <div class="tabla-datos" role="region" aria-labelledby="demo-puntos-tabla-titulo" tabindex="0">
+<table>
+  <caption id="demo-puntos-tabla-titulo">Puntuación por tramo de población (FICTICIA): datos</caption>
+  <thead>
+    <tr>
+      <th scope="col">Tramo de población</th>
+      <th scope="col" class="num">Evaluables</th>
+      <th scope="col" class="num">Mínimo<span class="unidad">(puntos de 100)</span></th>
+      <th scope="col" class="num">Mediana<span class="unidad">(puntos de 100)</span></th>
+      <th scope="col" class="num">Máximo<span class="unidad">(puntos de 100)</span></th>
+      <th scope="col" class="num">Valores repetidos</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Menos de 500 habitantes</th>
+      <td class="num" data-orden="12">12 de 14</td>
+      <td class="num" data-orden="5.0">5,0</td>
+      <td class="num" data-orden="37.5">37,5</td>
+      <td class="num" data-orden="95.0">95,0</td>
+      <td class="num" data-orden="1">1</td>
+    </tr>
+    <tr>
+      <th scope="row">De 500 a 2.000</th>
+      <td class="num" data-orden="19">19 de 22</td>
+      <td class="num" data-orden="10.0">10,0</td>
+      <td class="num" data-orden="55.0">55,0</td>
+      <td class="num" data-orden="80.0">80,0</td>
+      <td class="num" data-orden="6">6</td>
+    </tr>
+    <tr>
+      <th scope="row">De 2.000 a 10.000</th>
+      <td class="num" data-orden="21">21 de 24</td>
+      <td class="num" data-orden="5.0">5,0</td>
+      <td class="num" data-orden="40.0">40,0</td>
+      <td class="num" data-orden="95.0">95,0</td>
+      <td class="num" data-orden="5">5</td>
+    </tr>
+    <tr>
+      <th scope="row">De 10.000 a 50.000</th>
+      <td class="num" data-orden="12">12 de 14</td>
+      <td class="num" data-orden="5.0">5,0</td>
+      <td class="num" data-orden="47.5">47,5</td>
+      <td class="num" data-orden="95.0">95,0</td>
+      <td class="num" data-orden="1">1</td>
+    </tr>
+    <tr>
+      <th scope="row">Más de 50.000</th>
+      <td class="num" data-orden="4">4 de 4</td>
+      <td class="num" data-orden="15.0">15,0</td>
+      <td class="num" data-orden="37.5">37,5</td>
+      <td class="num" data-orden="85.0">85,0</td>
+      <td class="num" data-orden="0">0</td>
     </tr>
   </tbody>
 </table>

@@ -1,6 +1,7 @@
 // Opcional: ordenar tablas al pulsar un encabezado. Sin este script las tablas funcionan igual.
 (function () {
   document.querySelectorAll("table.ordenable").forEach(function (tabla) {
+    if (tabla.closest(".filtrable")) return; // las gestiona tabla_filtrable.js
     var cuerpo = tabla.tBodies[0];
     tabla.tHead.querySelectorAll("th").forEach(function (th, col) {
       th.tabIndex = 0;
