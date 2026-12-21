@@ -1,0 +1,28 @@
+componente: procedencia
+titulo: Procedencia
+descripcion: Cita de procedencia, de dónde sale el dato. El publicador oficial figura como fuente, no como autor de la página.
+variantes:
+  - nombre: completa
+    descripcion: Todos los campos, con descarga y ancla.
+    argumentos:
+      publicador: Organismo FICTICIO de ejemplo
+      documento: Memoria FICTICIA 2099
+      fecha: "2099-01-15"
+      pagina: "12"
+      huella: "sha256:0000ficticio0000"
+      descarga: https://ejemplo.invalid/memoria-ficticia.pdf
+      ancla: ejemplo-procedencia
+  - nombre: minima
+    descripcion: Solo publicador y documento.
+    argumentos: {publicador: Organismo FICTICIO de ejemplo, documento: Memoria FICTICIA 2099}
+  - nombre: sin_descarga
+    descripcion: Con fecha y página pero sin descarga.
+    argumentos: {publicador: Organismo FICTICIO de ejemplo, documento: Memoria FICTICIA 2099, fecha: "2099-01-15", pagina: "12"}
+  - nombre: nombres_largos
+    descripcion: Caso límite, nombres y dirección muy largos. Deben partirse sin desbordar.
+    argumentos:
+      publicador: Consejería FICTICIA de Hacienda, Transparencia y Participación Ciudadana de un territorio inventado
+      documento: Memoria FICTICIA de ejecución presupuestaria y de cumplimiento de las obligaciones de publicidad activa 2099
+      fecha: "2099-01-15"
+      huella: "sha256:0000ficticio00000000ficticio00000000ficticio00000000ficticio0000"
+      descarga: https://ejemplo.invalid/documentos/ficticios/2099/memoria-de-ejecucion-presupuestaria-y-de-cumplimiento-de-obligaciones.pdf

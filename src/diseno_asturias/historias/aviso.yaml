@@ -1,0 +1,28 @@
+componente: aviso
+titulo: Aviso
+descripcion: Aviso con icono y palabra clave, nunca solo color. El texto va en el contenido del bloque. El ficticio usa role alert y los demás role status.
+variantes:
+  - nombre: provisional
+    descripcion: Datos provisionales.
+    argumentos: {tipo: provisional}
+    contenido: La metodología está en versión candidata y los resultados pueden cambiar. (Ejemplo FICTICIO.)
+  - nombre: ia
+    titulo: Generado con IA
+    descripcion: Contenido generado con IA.
+    argumentos: {tipo: ia}
+    contenido: Revisado por una persona FICTICIA. El texto oficial es el documento enlazado.
+  - nombre: ficticio
+    descripcion: Datos inventados.
+    argumentos: {tipo: ficticio}
+    contenido: Datos inventados para probar la web.
+  - nombre: titulo_propio
+    descripcion: Palabra clave sustituida con el parámetro titulo.
+    argumentos: {tipo: provisional, titulo: "Aviso FICTICIO."}
+    contenido: El título del aviso se puede cambiar.
+  - nombre: texto_largo
+    descripcion: Caso límite, un párrafo largo. Debe partirse sin desbordar.
+    argumentos: {tipo: ficticio}
+    contenido: >-
+      Este texto FICTICIO es deliberadamente largo para comprobar que el aviso se ajusta al ancho de una pantalla
+      de 320 píxeles, incluso con una palabra muy larga como electroencefalografistamente o una dirección como
+      https://ejemplo.invalid/una/ruta/muy/larga/que/no/existe/documento-ficticio-2099.pdf, sin barra de desplazamiento horizontal.

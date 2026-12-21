@@ -1,0 +1,7 @@
+componente: aviso_provisional
+titulo: Aviso provisional
+descripcion: Atajo del aviso de datos provisionales, con el texto como parámetro.
+variantes:
+  - nombre: basico
+    descripcion: Aviso de datos provisionales.
+    argumentos: {texto: Los resultados pueden cambiar. (Ejemplo FICTICIO.)}

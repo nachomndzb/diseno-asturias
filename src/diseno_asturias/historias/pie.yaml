@@ -1,0 +1,11 @@
+componente: pie
+titulo: Pie
+descripcion: Pie con licencias y aviso de independencia.
+pantalla_completa: true
+variantes:
+  - nombre: basico
+    descripcion: Pie con edición y fecha de generación FICTICIAS.
+    argumentos: {edicion: 2099 (FICTICIA), generado: "2099-01-15", metodologia_url: "#", quienes_url: "#"}
+  - nombre: con_metodologia
+    descripcion: Con versión de metodología.
+    argumentos: {edicion: 2099 (FICTICIA), generado: "2099-01-15", metodologia_url: "#", quienes_url: "#", version_metodologia: 0.0 (FICTICIA)}

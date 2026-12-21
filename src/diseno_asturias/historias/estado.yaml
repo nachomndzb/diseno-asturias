@@ -1,0 +1,9 @@
+componente: estado
+titulo: Estado
+descripcion: Estado de un indicador con icono y palabra. Cinco claves cerradas.
+variantes:
+  - {nombre: cumple, descripcion: Cumple., argumentos: {clave: cumple}, envoltorio: p}
+  - {nombre: parcial, descripcion: Cumple en parte., argumentos: {clave: parcial}, envoltorio: p}
+  - {nombre: no_cumple, descripcion: No cumple., argumentos: {clave: no_cumple}, envoltorio: p}
+  - {nombre: no_aplica, descripcion: No aplica., argumentos: {clave: no_aplica}, envoltorio: p}
+  - {nombre: no_evaluable, descripcion: No evaluable., argumentos: {clave: no_evaluable}, envoltorio: p}

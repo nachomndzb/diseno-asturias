@@ -8,7 +8,10 @@
     "node": ">=26"
   },
   "scripts": {
+    "historias": "PYTHONPATH=../src ${PYTHON:-python3} -m diseno_asturias.historias",
+    "prestorybook": "npm run historias",
     "storybook": "storybook dev -p 6006 --no-open",
+    "prebuild-storybook": "npm run historias",
     "build-storybook": "storybook build",
     "test-storybook": "test-storybook --url http://127.0.0.1:6007",
     "servir": "http-server storybook-static -p 6007 -a 127.0.0.1 --silent",

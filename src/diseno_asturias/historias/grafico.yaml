@@ -1,0 +1,40 @@
+componente: grafico
+titulo: Gráfico
+descripcion: Figura con figcaption, descripción escrita a mano, SVG con role img y la misma información en una tabla alternativa.
+variantes:
+  - nombre: barras
+    descripcion: Barras horizontales de ocho concejos FICTICIOS, con el SVG de ejemplo del paquete.
+    argumentos:
+      id: grafico-barras
+      titulo: Puntuación de ocho concejos FICTICIOS
+      descripcion: Barras horizontales ordenadas de mayor a menor. El primero tiene 92 puntos y el último 21; la mediana es 62. Todos los datos son FICTICIOS.
+      svg: {"@svg": ejemplo_barras.svg}
+      fuente: Datos FICTICIOS de ejemplo
+      fecha: "2099-01-15"
+      columnas:
+        - {texto: Concejo FICTICIO}
+        - {texto: Puntuación, num: true, unidad: puntos de 100}
+      filas:
+        - [Concejo FICTICIO 1, 92]
+        - [Concejo FICTICIO 2, 81]
+        - [Concejo FICTICIO 3, 74]
+        - [Concejo FICTICIO 4, 66]
+        - [Concejo FICTICIO 5, 58]
+        - [Concejo FICTICIO 6, 47]
+        - [Concejo FICTICIO 7, 35]
+        - [Concejo FICTICIO 8, 21]
+  - nombre: titulo_largo
+    descripcion: Caso límite, título, descripción y fuente largos.
+    argumentos:
+      id: grafico-largo
+      titulo: Puntuación de ocho concejos FICTICIOS de la costa, la montaña y las cuencas mineras en la edición inventada de 2099
+      descripcion: Barras horizontales ordenadas de mayor a menor con una descripción deliberadamente larga para comprobar que el texto se ajusta al ancho de una pantalla de 320 píxeles sin desbordar. Todos los datos son FICTICIOS.
+      svg: {"@svg": ejemplo_barras.svg}
+      fuente: Datos FICTICIOS de ejemplo de un organismo inventado con un nombre muy largo
+      fecha: "2099-01-15"
+      columnas:
+        - {texto: Concejo FICTICIO}
+        - {texto: Puntuación, num: true}
+      filas:
+        - [Concejo FICTICIO 1, 92]
+        - [Concejo FICTICIO 2, 81]

@@ -1,0 +1,78 @@
+componente: ficha_concejo
+titulo: Ficha de concejo
+descripcion: Ficha con áreas, indicadores y estados. El parámetro nivel fija el encabezado del concejo (1 por defecto; 2 si la página ya tiene un h1).
+variantes:
+  - nombre: completa
+    descripcion: Tres áreas de ejemplo con todos los estados, puntuación y procedencia.
+    argumentos: &ficha
+      nombre: Concejo FICTICIO de Valdeprueba
+      ine: "99999"
+      edicion: "2099"
+      tramo: Tramo FICTICIO B
+      puntuacion: 58 de 100
+      ficticio: true
+      corregir_url: "#"
+      areas:
+        - nombre: Información económica
+          indicadores:
+            - {id: ficha-1, nombre: Presupuesto publicado, estado: cumple, valor: 1.210,50 euros por habitante, fuente: &fuente
+                {publicador: Organismo FICTICIO de ejemplo, documento: Memoria FICTICIA 2099, fecha: "2099-01-15", pagina: "12", huella: "sha256:0000ficticio0000", descarga: "https://ejemplo.invalid/memoria-ficticia.pdf"}}
+            - {id: ficha-2, nombre: Ejecución trimestral, estado: parcial, valor: 3 de 4 trimestres, fuente: *fuente}
+            - {id: ficha-3, nombre: Deuda viva, estado: no_cumple}
+        - nombre: Información institucional
+          indicadores:
+            - {id: ficha-4, nombre: Agenda de la alcaldía, estado: no_aplica}
+            - {id: ficha-5, nombre: Retribuciones, estado: no_evaluable}
+  - nombre: nombre_largo
+    descripcion: Caso límite, nombre de concejo muy largo.
+    argumentos:
+      nombre: Concejo FICTICIO de San Martín de los Montes del Alto Valle de la Ribera Nueva y Villa Vieja
+      ine: "99998"
+      edicion: "2099"
+      tramo: Tramo FICTICIO A
+      ficticio: true
+      corregir_url: "#"
+      areas:
+        - nombre: Información económica con un nombre de área también bastante largo para probar el ajuste
+          indicadores:
+            - {id: largo-1, nombre: Indicador FICTICIO con un nombre extraordinariamente largo que debe partirse en varias líneas sin desbordar, estado: parcial, valor: 3 de 4 trimestres}
+  - nombre: sin_puntuacion
+    descripcion: Sin puntuación y sin marca de ficticio.
+    argumentos:
+      nombre: Concejo FICTICIO de Valdeprueba
+      ine: "99997"
+      edicion: "2099"
+      tramo: Tramo FICTICIO C
+      corregir_url: "#"
+      areas:
+        - nombre: Información económica
+          indicadores:
+            - {id: sinp-1, nombre: Presupuesto publicado, estado: cumple}
+  - nombre: nivel_2
+    descripcion: Encabezado de nivel 2, para una página que ya tiene su h1.
+    argumentos:
+      nombre: Concejo FICTICIO de Valdeprueba
+      ine: "99996"
+      edicion: "2099"
+      tramo: Tramo FICTICIO B
+      ficticio: true
+      nivel: 2
+      corregir_url: "#"
+      areas:
+        - nombre: Información económica
+          indicadores:
+            - {id: niv-1, nombre: Presupuesto publicado, estado: cumple}
+  - nombre: asturiano
+    descripcion: Texto en asturianu con ḷ y ḥ.
+    lang: ast
+    argumentos:
+      nombre: Conceyu FICTICIU de Ḷḷena
+      ine: "99995"
+      edicion: "2099"
+      tramo: Tramu FICTICIU B
+      ficticio: true
+      corregir_url: "#"
+      areas:
+        - nombre: Información económica
+          indicadores:
+            - {id: ast-1, nombre: Presupuestu espublizáu (ḷḷ, ḥ), estado: cumple, valor: 1.210,50 euros}
