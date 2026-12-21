@@ -39,6 +39,7 @@ class Variante:
     lang: str | None = None
     titulo: str | None = None
     sin_js: bool = False
+    ancho: str | None = None
 
 
 @dataclass
@@ -81,6 +82,7 @@ def cargar_componentes() -> list[Componente]:
                 lang=v.get("lang"),
                 titulo=v.get("titulo"),
                 sin_js=v.get("sin_js", False),
+                ancho=v.get("ancho"),
             )
             for v in datos["variantes"]
         ]
@@ -199,6 +201,12 @@ def generar_historias(salida: Path | str = SALIDA_POR_DEFECTO) -> list[Path]:
                 "  parameters: { docs: { description: { story: "
                 f"{_js(variante.descripcion)} }} }}"
                 + (", sinJs: true" if variante.sin_js else "")
+                + (
+                    ", globals: { viewport: { value: "
+                    f"{_js(variante.ancho)}, isRotated: false }} }}"
+                    if variante.ancho
+                    else ""
+                )
                 + " },\n"
                 "};"
             )

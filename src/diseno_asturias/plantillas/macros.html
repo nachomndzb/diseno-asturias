@@ -421,6 +421,202 @@
 </figure>
 {%- endmacro %}
 
+{% macro mapa_teselas(id, titulo, descripcion, concejos, indicadores, umbral_pequeno=None, nivel=3, estado_en_hash=True) -%}
+{#- Mapa de teselas: un cuadrado por concejo (rejilla real de 16 por 6), cada uno un enlace a su ficha. Los 78 concejos
+    pesan igual: el tamaño no representa el área. `indicadores` (de 1 a 5): lista de {"clave", "nombre", "unidad",
+    "cortes" (de 1 a 4 límites entre clases, de menor a mayor), "fuente", "fecha", y opcionales "decimales", "n_minimo",
+    "n_nombre", "nombres_clases", "etiquetas_valor"}. `concejos`: lista de {"codigo_ine", "poblacion", "tramo" (nombre del
+    tramo de población), "url", "datos": {clave: {"valor", "n", "estado"}}}. "clase" es una banda de valor; "tramo" queda
+    para la población. Cuatro estados distintos de las clases, cada uno con texto y con otra señal que el color: s/d sin
+    dato (fondo blanco), n/i datos insuficientes (n por debajo de `n_minimo`; rayado), n/e no evaluable (gris) y borde
+    discontinuo para concejos de menos de `umbral_pequeno` habitantes. Sin JavaScript se ve un mapa por indicador,
+    apilados (pequeños múltiples), cada uno con su leyenda, su descripción y su tabla. Con js/mapa_teselas.js sale el
+    selector de indicador, el panel del concejo, el resalte de su tramo de población, las flechas del teclado, los avisos
+    aria-live y el estado en el hash de la URL (#indicador=...&tramo=...&concejo=...; con estado_en_hash=False no
+    se toca el hash). No se envuelve en role="img": los enlaces siguen siendo enlaces. -#}
+{%- set p = preparar_teselas(concejos, indicadores, umbral_pequeno) %}
+<section class="mapa-teselas" id="{{ id }}" aria-labelledby="{{ id }}-titulo" data-mapa-teselas data-columnas="{{ p.columnas }}" data-filas="{{ p.filas }}"{% if estado_en_hash %} data-hash{% endif %}>
+  <h{{ nivel }} id="{{ id }}-titulo">{{ titulo }}</h{{ nivel }}>
+  <p>{{ descripcion }}</p>
+  <p class="solo-lectores" role="status" aria-live="polite" aria-atomic="true" data-vivo></p>
+  <div class="mapa-teselas__controles" data-controles hidden>
+    {%- if p.indicadores | length > 1 %}
+    <fieldset class="mapa-teselas__selector" data-selector>
+      <legend>Indicador del mapa</legend>
+      {%- for ind in p.indicadores %}
+      <div class="mapa-teselas__opcion"><input type="radio" name="{{ id }}-indicador" id="{{ id }}-r-{{ ind.clave }}" value="{{ ind.clave }}"{% if loop.first %} checked{% endif %}><label for="{{ id }}-r-{{ ind.clave }}">{{ ind.nombre }}</label></div>
+      {%- endfor %}
+    </fieldset>
+    {%- endif %}
+    {%- if p.tramos %}
+    <div class="campo mapa-teselas__resalte">
+      <label for="{{ id }}-resalte">Resaltar los concejos de un tramo de población</label>
+      <select id="{{ id }}-resalte" data-resalte>
+        <option value="">Ninguno</option>
+        {%- for t in p.tramos %}
+        <option value="{{ t.clave }}">{{ t.nombre }}</option>
+        {%- endfor %}
+      </select>
+      <p class="nota">También con la barra espaciadora sobre un concejo. Escape quita el resalte.</p>
+    </div>
+    {%- endif %}
+    <div class="mapa-teselas__panel" data-panel>
+      <p class="mapa-teselas__panel-texto" data-panel-texto>Pasa el ratón o el foco por un concejo para ver su valor, el número de casos (n) y la fuente.</p>
+      <p data-panel-ficha hidden><a href="#" data-panel-enlace></a></p>
+    </div>
+    <p class="nota">Flechas para moverse por el mapa, Intro para abrir la ficha, barra espaciadora para resaltar el tramo de población, Tab para salir.</p>
+  </div>
+  {%- if p.pequenos %}
+  {% call aviso("provisional", titulo="Concejos pequeños.") %}{{ p.pequenos }} concejos tienen menos de {{ _miles(umbral_pequeno) }} habitantes: con tan pocos vecinos, el valor cambia mucho de un año a otro. Llevan borde discontinuo y están marcados en la tabla.{% endcall %}
+  {%- endif %}
+  {%- for ind in p.indicadores %}
+  <figure class="mapa-teselas__indicador" id="{{ id }}-{{ ind.clave }}" data-indicador="{{ ind.clave }}" data-nombre="{{ ind.nombre }}" data-anuncio="{{ ind.anuncio }}" data-fuente="Fuente: {{ ind.fuente }}, datos a {{ ind.fecha }}.">
+    <figcaption>
+      <strong class="grafico__titulo" id="{{ id }}-{{ ind.clave }}-titulo">{{ ind.nombre }}{% if ind.unidad and ind.unidad | lower not in ind.nombre | lower %} ({{ ind.unidad }}){% endif %}</strong>
+      <span class="grafico__fuente">Fuente: {{ ind.fuente }}. Datos a <time datetime="{{ ind.fecha }}">{{ ind.fecha }}</time>.</span>
+    </figcaption>
+    <p class="grafico__descripcion" id="{{ id }}-{{ ind.clave }}-descripcion">{{ ind.resumen }}</p>
+    <p class="nota"><a href="#{{ id }}-{{ ind.clave }}-datos">Saltar el mapa e ir a la tabla</a></p>
+    <div class="mapa-teselas__lienzo" data-lienzo>
+      <ul class="teselas" role="list" aria-label="Mapa de teselas, un cuadrado por concejo: {{ ind.nombre }}" style="--columnas: {{ p.columnas }}">
+      {%- for it in ind["items"] %}
+        <li style="grid-column: {{ it.col + 1 }}; grid-row: {{ it.fila + 1 }}"><a class="tesela clase {{ it.clase_css }}{% if it.pequeno %} pequeno{% endif %}" href="{{ it.url }}" aria-label="{{ it.etiqueta }}" data-ine="{{ it.codigo }}" data-col="{{ it.col }}" data-fila="{{ it.fila }}" data-tramo="{{ it.tramo }}" data-nombre="{{ it.nombre }}"><span class="tesela__txt" aria-hidden="true">{{ it.texto }}</span></a></li>
+      {%- endfor %}
+      </ul>
+    </div>
+    <p class="grafico__atribucion">{{ p.atribucion | replace(" ign.es", "") }} <a href="{{ p.atribucion_url }}">ign.es</a>. {{ p.nota_derivada }}</p>
+    <ul class="leyenda" aria-label="Leyenda: clases de {{ ind.nombre }}">
+      {%- for fila in ind.leyenda %}
+      <li><span class="muestra clase clase--{{ fila.clase }}" aria-hidden="true">{{ fila.clase }}</span>{{ fila.texto }}</li>
+      {%- endfor %}
+      {%- if "sd" in ind.presentes %}
+      <li><span class="muestra tesela--sd" aria-hidden="true">s/d</span>Sin dato: no remitido o no publicado</li>
+      {%- endif %}
+      {%- if "ni" in ind.presentes %}
+      <li><span class="muestra tesela--ni" aria-hidden="true"><span class="tesela__txt">n/i</span></span>Datos insuficientes: n por debajo de {{ ind.n_minimo }} {{ ind.n_nombre }}; el valor no se pinta</li>
+      {%- endif %}
+      {%- if "ne" in ind.presentes %}
+      <li><span class="muestra tesela--ne" aria-hidden="true">n/e</span>No evaluable: la metodología no permite calcularlo</li>
+      {%- endif %}
+      {%- if p.pequenos %}
+      <li><span class="muestra clase clase--nd pequeno-muestra" aria-hidden="true"></span>Borde discontinuo: concejo pequeño</li>
+      {%- endif %}
+      <li data-solo-js hidden><span class="muestra clase clase--nd mismo-muestra" aria-hidden="true"></span>Anillo doble: mismo tramo de población que el concejo elegido</li>
+    </ul>
+    <details class="grafico__datos" id="{{ id }}-{{ ind.clave }}-datos">
+      <summary>Ver los datos en una tabla, de mayor a menor</summary>
+      {{ tabla(id ~ "-" ~ ind.clave ~ "-tabla", ind.nombre ~ ": datos",
+          [{"texto": "Concejo"}, {"texto": "Población", "num": true, "unidad": "habitantes"}, {"texto": "Tramo de población"},
+           {"texto": "Valor", "num": true, "unidad": ind.unidad}, {"texto": "n", "num": true, "unidad": ind.n_nombre}, {"texto": "Clase", "num": true}],
+          ind.tabla) }}
+    </details>
+  </figure>
+  {%- endfor %}
+</section>
+{%- endmacro %}
+
+{% macro mapa_situacion(id, codigo_ine, alt=None, incluir_trazados=True) -%}
+{#- Miniatura de situación de un concejo: los 78 contornos reales del IGN, el del concejo resaltado y un anillo a su
+    alrededor, sin color de datos. El SVG lleva role="img" y un texto alternativo propio (por defecto, "Situación de
+    Llanes en el oriente de Asturias. Limita con ..."; o el tuyo en `alt`). Los 78 trazados (unos 41 KB) se escriben UNA
+    vez por página en un <symbol> oculto y cada miniatura los reutiliza con <use>: en una página con varias miniaturas
+    pasa incluir_trazados=False a todas menos a la primera. La atribución del IGN sale a pie. -#}
+{%- set g = geometria_concejos("real") %}
+{%- set c = g.concejos[codigo_ine] %}
+{%- set s = situacion_texto(codigo_ine) %}
+{%- set texto = alt or ("Situación de " ~ s.nombre ~ " en " ~ s.zona ~ (". Limita con " ~ (s.vecinos | join(", ")) if s.vecinos else "") ~ ".") %}
+{%- set ancho = g.caja.split()[2] %}
+{%- set alto = g.caja.split()[3] %}
+{%- if incluir_trazados %}
+<svg class="situacion-trazados" width="0" height="0" aria-hidden="true" focusable="false"><defs><symbol id="situacion-concejos" viewBox="{{ g.caja }}">
+{%- for k, cc in g.concejos.items() %}<path id="situacion-{{ k }}" d="{{ cc.d }}"/>{% endfor -%}
+</symbol></defs></svg>
+{%- endif %}
+<figure class="situacion" id="{{ id }}">
+  <svg viewBox="{{ g.caja }}" role="img" aria-label="{{ texto }}" focusable="false">
+    <use href="#situacion-concejos" class="situacion__base" width="{{ ancho }}" height="{{ alto }}"/>
+    <use href="#situacion-{{ codigo_ine }}" class="situacion__resalte"/>
+    <circle class="situacion__halo" cx="{{ c.centroide[0] }}" cy="{{ c.centroide[1] }}" r="19"/>
+    <circle class="situacion__anillo" cx="{{ c.centroide[0] }}" cy="{{ c.centroide[1] }}" r="19"/>
+  </svg>
+  <figcaption>{{ s.nombre }}, en {{ s.zona }}</figcaption>
+  <p class="grafico__atribucion">{{ g.atribucion | replace(" ign.es", "") }} <a href="{{ g.atribucion_url }}">ign.es</a>. {{ g.nota_derivada }}</p>
+</figure>
+{%- endmacro %}
+
+{% macro embudo(id, titulo, descripcion, grupos, tipo, unidad, fuente, fecha, x_nombre="Población", sucesos_nombre="Sucesos", multiplicador=1, eje_x="log", sobredispersion=True, objetivo=None, decimales=1, etiqueta_y=None) -%}
+{#- Gráfico de embudo (funnel plot): el valor de cada concejo frente a su tamaño, con los límites de control al 95 % y al
+    99,8 % alrededor del valor global, calculados en Python (diseno_asturias.embudo). Los concejos pequeños tienen límites
+    anchos: un valor extremo solo llama la atención si sale de ellos. grupos: lista de {"nombre", "puntos": [{"nombre",
+    "tamano", "sucesos"}]}, un gráfico por grupo (por ejemplo, uno por tramo de población; con un solo grupo, nombre
+    None). tipo="tasa" (sucesos entre habitantes, Poisson, p. ej. reclamaciones por 10.000 habitantes con multiplicador=10000)
+    o "proporcion" (cumplidos entre evaluables, binomial, p. ej. la nota con multiplicador=100). Un punto sin `sucesos` es
+    "no evaluable": no se dibuja y cuenta en "X de Y evaluables". El SVG es una imagen con su descripción; el detalle de cada
+    concejo está en la tabla alternativa. `unidad` va en minúsculas ("reclamaciones por 10.000 habitantes"); el título del eje
+    vertical es la unidad con mayúscula inicial o `etiqueta_y`. Distingue las posiciones por forma y por texto, no solo por color. -#}
+{%- set p = preparar_embudo(grupos, tipo, multiplicador, eje_x, sobredispersion, objetivo, decimales, unidad) %}
+<figure class="grafico embudo" id="{{ id }}">
+  <figcaption>
+    <strong class="grafico__titulo" id="{{ id }}-titulo">{{ titulo }}</strong>
+    <span class="grafico__fuente">Fuente: {{ fuente }}. Datos a <time datetime="{{ fecha }}">{{ fecha }}</time>.</span>
+  </figcaption>
+  <p class="grafico__descripcion" id="{{ id }}-descripcion">{{ descripcion }} <strong>{{ p.texto_evaluables }}.</strong></p>
+  <ul class="leyenda embudo__leyenda" aria-label="Leyenda del gráfico de embudo">
+    <li><svg class="embudo__muestra" viewBox="0 0 24 12" aria-hidden="true" focusable="false"><circle cx="12" cy="6" r="3.5" class="embudo__punto"/></svg>Dentro de los límites</li>
+    <li><svg class="embudo__muestra" viewBox="0 0 24 12" aria-hidden="true" focusable="false"><rect x="8.5" y="2.5" width="7" height="7" class="embudo__punto embudo__punto--95"/></svg>Fuera del límite del 95 %</li>
+    <li><svg class="embudo__muestra" viewBox="0 0 24 12" aria-hidden="true" focusable="false"><path d="M12 1l5 9h-10z" class="embudo__punto embudo__punto--998"/></svg>Fuera del límite del 99,8 %</li>
+    <li><svg class="embudo__muestra" viewBox="0 0 24 12" aria-hidden="true" focusable="false"><line x1="1" y1="6" x2="23" y2="6" class="embudo__limite embudo__limite--95"/></svg>Límite del 95 %</li>
+    <li><svg class="embudo__muestra" viewBox="0 0 24 12" aria-hidden="true" focusable="false"><line x1="1" y1="6" x2="23" y2="6" class="embudo__limite embudo__limite--998"/></svg>Límite del 99,8 %</li>
+    <li><svg class="embudo__muestra" viewBox="0 0 24 12" aria-hidden="true" focusable="false"><line x1="1" y1="6" x2="23" y2="6" class="embudo__objetivo"/></svg>Valor global del grupo</li>
+  </ul>
+  {%- for g in p.grupos %}
+  {%- set n = loop.index %}
+  <div class="embudo__grupo">
+    {%- if g.nombre %}
+    <p class="embudo__nombre"><strong>{{ g.nombre }}</strong> <span class="nota">{{ g.texto_evaluables }}</span></p>
+    {%- endif %}
+    <p id="{{ id }}-g{{ n }}-descripcion">{{ g.descripcion }}</p>
+    {%- if g.curvas %}
+    <div class="embudo__lienzo" role="region" aria-label="Gráfico de embudo{% if g.nombre %}: {{ g.nombre }}{% endif %}, se desplaza en horizontal en pantallas estrechas" tabindex="0">
+      <svg viewBox="0 0 480 300" role="img" aria-labelledby="{{ id }}-titulo {{ id }}-g{{ n }}-descripcion" focusable="false">
+        <g class="embudo__rejilla">
+          {%- for texto, x in g.marcas_x %}<line x1="{{ x }}" y1="{{ g.y0 }}" x2="{{ x }}" y2="{{ g.y1 }}"/>{% endfor %}
+          {%- for texto, y in g.marcas_y %}<line x1="{{ g.x0 }}" y1="{{ y }}" x2="{{ g.x1 }}" y2="{{ y }}"/>{% endfor %}
+        </g>
+        <path class="embudo__eje" d="M{{ g.x0 }} {{ g.y0 }}V{{ g.y1 }}H{{ g.x1 }}"/>
+        {%- for texto, x in g.marcas_x %}<text class="embudo__marca" x="{{ x }}" y="{{ g.y1 + 16 }}" text-anchor="middle">{{ texto }}</text>{% endfor %}
+        {%- for texto, y in g.marcas_y %}<text class="embudo__marca" x="{{ g.x0 - 6 }}" y="{{ y }}" text-anchor="end" dominant-baseline="central">{{ texto }}</text>{% endfor %}
+        <text class="embudo__titulo-eje" x="{{ g.x0 }}" y="14">{{ etiqueta_y or (unidad[:1] | upper ~ unidad[1:]) }}</text>
+        <text class="embudo__titulo-eje" x="{{ (g.x0 + g.x1) / 2 }}" y="292" text-anchor="middle">{{ x_nombre }}{% if eje_x == "log" %} (escala logarítmica){% endif %}</text>
+        <polyline class="embudo__limite embudo__limite--95" points="{{ g.trazados.inf95 }}"/>
+        <polyline class="embudo__limite embudo__limite--95" points="{{ g.trazados.sup95 }}"/>
+        <polyline class="embudo__limite embudo__limite--998" points="{{ g.trazados.inf998 }}"/>
+        <polyline class="embudo__limite embudo__limite--998" points="{{ g.trazados.sup998 }}"/>
+        <line class="embudo__objetivo" x1="{{ g.x0 }}" y1="{{ g.y_objetivo }}" x2="{{ g.x1 }}" y2="{{ g.y_objetivo }}"/>
+        {%- for q in g.puntos %}
+        {%- if q.pos == "dentro" %}<circle class="embudo__punto" cx="{{ q.x }}" cy="{{ q.y }}" r="3.5"/>
+        {%- elif q.pos in ("sup95", "inf95") %}<rect class="embudo__punto embudo__punto--95" x="{{ q.x - 3.5 }}" y="{{ q.y - 3.5 }}" width="7" height="7"/>
+        {%- elif q.pos == "sup998" %}<path class="embudo__punto embudo__punto--998" d="M{{ q.x }} {{ q.y - 5 }}l5 9h-10z"/>
+        {%- else %}<path class="embudo__punto embudo__punto--998" d="M{{ q.x }} {{ q.y + 5 }}l5 -9h-10z"/>
+        {%- endif %}
+        {%- endfor %}
+      </svg>
+    </div>
+    {%- endif %}
+  </div>
+  {%- endfor %}
+  <details class="grafico__datos">
+    <summary>Ver los datos en una tabla, de mayor a menor</summary>
+    {{ tabla(id ~ "-tabla", titulo ~ ": datos",
+        [{"texto": "Concejo"}, {"texto": "Tramo de población" if p.grupos | length > 1 else "Grupo"},
+         {"texto": x_nombre, "num": true}, {"texto": sucesos_nombre, "num": true},
+         {"texto": "Valor", "num": true, "unidad": unidad},
+         {"texto": "Límites del 95 %", "num": true}, {"texto": "Límites del 99,8 %", "num": true}, {"texto": "Posición"}],
+        p.tabla) }}
+  </details>
+</figure>
+{%- endmacro %}
+
 {% macro linea_temporal(id, titulo, eventos, nivel=2) -%}
 {#- Línea temporal como lista ordenada: fecha, hecho y fuente de cada suceso, en el orden en que los des.
     eventos: lista de {"fecha" (ISO), "fecha_texto" (opcional), "hecho", "fuente", "url" (opcional)}. -#}

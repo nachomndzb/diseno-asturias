@@ -1,0 +1,20 @@
+componente: mapa_situacion
+titulo: Mapa de situación
+descripcion: Miniatura de situación de un concejo para su ficha o su página. Dibuja los 78 contornos reales del IGN con el concejo resaltado y un anillo alrededor, sin color de datos. Lleva role="img" con un texto alternativo propio (zona de Asturias y concejos vecinos) y la atribución del IGN a pie. Los 78 trazados se escriben una sola vez por página en un symbol y cada miniatura los reutiliza con use. No lleva datos, solo geografía real.
+variantes:
+  - nombre: llanes
+    descripcion: Miniatura de un concejo del oriente, con el texto alternativo generado. Los límites son reales; no hay valores.
+    argumentos:
+      id: situacion-llanes
+      codigo_ine: "33036"
+  - nombre: concejo_pequeno
+    descripcion: Noreña, un concejo muy pequeño y rodeado por otro. El anillo discontinuo lo hace visible aunque su contorno mida pocos píxeles.
+    argumentos:
+      id: situacion-pequeno
+      codigo_ine: "33042"
+  - nombre: texto_propio
+    descripcion: Con un texto alternativo propio en lugar del generado.
+    argumentos:
+      id: situacion-propio
+      codigo_ine: "33044"
+      alt: Situación del concejo en el centro de Asturias, entre la costa y las cuencas mineras.

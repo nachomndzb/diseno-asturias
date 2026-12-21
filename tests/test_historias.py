@@ -73,7 +73,7 @@ def test_variante_se_renderiza_a_html_valido(componente, variante):
 
 
 def test_solo_datos_ficticios():
-    exentos = {"icono", "estado"}  # sin datos: solo glifo y palabra del sistema
+    exentos = {"icono", "estado", "mapa_situacion"}  # sin datos: glifo, palabra del sistema o geografía real
     for ruta in CARPETA_YAML.glob("*.yaml"):
         if ruta.stem not in exentos:
             assert "FICTICI" in ruta.read_text(encoding="utf-8"), ruta.name

@@ -58,6 +58,7 @@ def contexto() -> dict:
             {"url": "#grafico", "texto": "Gráfico"},
             {"url": "#navegacion", "texto": "Navegación"},
             {"url": "#mapa", "texto": "Mapa"},
+            {"url": "#teselas", "texto": "Teselas"},
         ],
         "idiomas": [
             {"codigo": "es", "nombre": "Castellano", "url": "#"},
@@ -81,6 +82,10 @@ def contexto() -> dict:
         "mapa_concejos": ejemplos.mapa_concejos(),
         "mapa_cortes": ejemplos.mapa_cortes(),
         "puntos_tramos": ejemplos.puntos_tramos(),
+        "teselas_concejos": ejemplos.teselas_concejos(),
+        "teselas_indicadores": ejemplos.teselas_indicadores(),
+        "embudo_reclamaciones": ejemplos.embudo_reclamaciones(),
+        "embudo_notas": ejemplos.embudo_notas(),
         "eventos": [
             {"fecha": "2099-01-10", "fecha_texto": "10 de enero de 2099",
              "hecho": "Reunión FICTICIA con vecinos de un barrio inventado.",
