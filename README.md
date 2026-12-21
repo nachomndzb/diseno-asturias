@@ -5,7 +5,12 @@ CSS plano (variables CSS, sin framework ni compilación), fuentes autoalojadas, 
 tema de ECharts. Es un proyecto independiente: no usa escudos, banderas ni identidad de ninguna
 administración. Licencia MIT; las fuentes, SIL OFL 1.1.
 
-Catálogo de todos los componentes con datos FICTICIOS: `docs/demo/index.html`.
+Publicado en GitHub Pages (solo código y datos FICTICIOS):
+
+- Storybook: <https://nachomndzb.github.io/diseno-asturias/>
+- Demostración estática: <https://nachomndzb.github.io/diseno-asturias/demo/>
+
+La demostración también está en el repositorio: `docs/demo/index.html`.
 
 ## Instalarlo desde una etiqueta de git
 
@@ -113,6 +118,8 @@ python -m diseno_asturias.demo docs/demo
 ```
 
 ## Storybook
+
+Se publica solo en cada cambio a `main`, si las pruebas pasan (`.github/workflows/pages.yml`).
 
 Catálogo navegable por componente, con las comprobaciones automáticas. Node (versión en
 `.nvmrc`) solo se usa dentro de `storybook/`; el paquete Python no lo necesita. Las historias no
