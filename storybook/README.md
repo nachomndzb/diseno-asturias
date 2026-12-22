@@ -46,17 +46,16 @@ Antes de aceptar capturas nuevas, mira cada imagen cambiada: el cambio debe ser 
 
 ### Umbral
 
-`maxDiffPixelRatio: 0.005` (config en `playwright.config.js`): una captura falla si más del 0,5 %
-de sus píxeles difieren. Se eligió así porque:
+Dos ajustes en `playwright.config.js`:
 
-- en el mismo entorno Linux el resultado es casi determinista (animaciones desactivadas,
-  `prefers-reduced-motion`, espera a `document.fonts.ready`); el margen cubre solo el suavizado de
-  bordes;
-- un cambio de token de color en un componente (fondo, texto o borde) cambia muchos más píxeles
-  que ese 0,5 % en alguna historia, aunque sea un cambio sutil;
-- por debajo de 0,1 % el CI sería frágil ante diferencias de una renderización a otra; por encima
-  del 1 % se colarían cambios reales en componentes pequeños (una etiqueta, un icono) dentro de
-  una página larga.
+- `threshold: 0.02` (distancia de color por píxel, de 0 a 1; el valor por defecto de Playwright es
+  0,2). Con 0,2 un cambio sutil de tono de un token (por ejemplo `--acento` de `#0b3d6e` a
+  `#0b4d7e`) pasaba sin detectarse: lo comprobamos en este mismo PR. Con 0,02 se detecta.
+- `maxDiffPixelRatio: 0.001`: una captura falla si más del 0,1 % de sus píxeles difieren. En el
+  mismo entorno Linux el resultado es casi determinista (animaciones desactivadas,
+  `prefers-reduced-motion`, espera a `document.fonts.ready`), así que el margen solo cubre el
+  suavizado de bordes. Más alto (1 %) dejaría pasar cambios reales en componentes pequeños dentro
+  de una página larga.
 
 En el CI, si la comparación falla, el artefacto `capturas-diferencias` contiene, por cada
 historia, la captura esperada, la actual y la imagen de diferencias (`-diff.png`), además del
