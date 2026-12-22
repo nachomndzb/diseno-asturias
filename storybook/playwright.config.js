@@ -15,9 +15,11 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   expect: {
     toHaveScreenshot: {
-      // Hasta un 0,5 % de píxeles distintos: absorbe el suavizado de bordes entre ejecuciones,
-      // pero un cambio de token de color (fondo o texto de un componente) lo supera de sobra.
-      maxDiffPixelRatio: 0.005,
+      // Color: distancia mínima por píxel (0 a 1; Playwright usa 0,2 por defecto, que deja pasar
+      // cambios sutiles de tono). Con 0,02 se detecta un cambio de token de color pequeño.
+      threshold: 0.02,
+      // Y hasta un 0,1 % de píxeles distintos: absorbe el suavizado de bordes entre ejecuciones.
+      maxDiffPixelRatio: 0.001,
       animations: 'disabled',
       caret: 'hide',
     },
