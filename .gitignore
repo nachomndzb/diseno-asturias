@@ -12,3 +12,5 @@ storybook/storybook-static/
 storybook/generado/
 storybook/stories/
 storybook/.storybook/storybook.lock
+storybook/resultados-capturas/
+storybook/informe-capturas/

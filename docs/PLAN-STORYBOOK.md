@@ -57,6 +57,8 @@ Alternativa descartada por ahora: un catálogo propio en Python al estilo GOV.UK
 
 Orden: S1 → S2 → (S3, S4 en paralelo) → S5 → S6 → S7 → S8. S8 la hace una persona; el agente prepara la lista y el simulador.
 
+**Estado:** S6 hecha. Capturas en `storybook/capturas/` (generadas en Linux con la imagen de Playwright 1.66.1), umbral `maxDiffPixelRatio` 0,5 %, comparación en el job `capturas` del CI. Detalle en `storybook/README.md`.
+
 ## 5. Reglas para el agente
 
 - Las macros Jinja son la fuente de verdad: no se escribe HTML de componentes a mano en Storybook.
