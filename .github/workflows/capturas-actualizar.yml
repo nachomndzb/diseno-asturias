@@ -5,8 +5,6 @@ name: Actualizar capturas
 # la rama del pull request. Sube las capturas como artefacto y, si "confirmar" está activo,
 # las guarda en un commit de esa rama.
 on:
-  push:
-    branches: [regresion-visual] # TEMPORAL: arranque de las capturas
   workflow_dispatch:
     inputs:
       confirmar:
@@ -70,7 +68,7 @@ jobs:
   confirmar:
     name: Guardar en la rama
     needs: capturar
-    if: github.event_name == 'push' || inputs.confirmar
+    if: inputs.confirmar
     runs-on: ubuntu-latest
     permissions:
       contents: write
