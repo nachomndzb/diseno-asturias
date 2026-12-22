@@ -51,6 +51,41 @@ jobs:
         env:
           PYTHON: python
         run: npm run build-storybook
+      - name: Guardar el Storybook construido para las capturas
+        uses: actions/upload-artifact@v4
+        with:
+          name: storybook-static
+          path: storybook/storybook-static
+          retention-days: 1
       - name: Probar las historias (axe a 320 y 1280 px)
         working-directory: storybook
         run: npm run test-storybook
+
+  capturas:
+    name: Capturas (regresión visual a 320 y 1280 px)
+    needs: storybook
+    runs-on: ubuntu-latest
+    # Misma imagen que npm run capturas:actualizar y que el flujo de actualización: así la
+    # tipografía se dibuja igual en las capturas de referencia y en las que se comparan.
+    container: mcr.microsoft.com/playwright:v1.66.1-noble
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: storybook-static
+          path: storybook/storybook-static
+      - name: Instalar dependencias de Storybook
+        working-directory: storybook
+        run: npm ci --ignore-scripts
+      - name: Comparar capturas
+        working-directory: storybook
+        run: npm run capturas
+      - name: Subir las diferencias
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capturas-diferencias
+          path: |
+            storybook/resultados-capturas
+            storybook/informe-capturas
+          retention-days: 14

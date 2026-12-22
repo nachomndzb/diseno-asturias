@@ -1,0 +1,91 @@
+name: Actualizar capturas
+
+# Regenera las capturas de referencia (storybook/capturas/) en Linux, con la misma imagen
+# que el CI. Úsalo cuando no tengas Docker. Se lanza a mano desde la pestaña Actions, eligiendo
+# la rama del pull request. Sube las capturas como artefacto y, si "confirmar" está activo,
+# las guarda en un commit de esa rama.
+on:
+  workflow_dispatch:
+    inputs:
+      confirmar:
+        description: Guardar las capturas nuevas en un commit de la rama elegida
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  construir:
+    name: Construir Storybook
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e ".[dev]"
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: storybook/package-lock.json
+      - working-directory: storybook
+        run: npm ci
+      - working-directory: storybook
+        env:
+          PYTHON: python
+        run: npm run build-storybook
+      - uses: actions/upload-artifact@v4
+        with:
+          name: storybook-static
+          path: storybook/storybook-static
+          retention-days: 1
+
+  capturar:
+    name: Generar capturas
+    needs: construir
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.66.1-noble
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: storybook-static
+          path: storybook/storybook-static
+      - working-directory: storybook
+        run: npm ci --ignore-scripts
+      - working-directory: storybook
+        run: npm run capturas:aceptar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: capturas
+          path: storybook/capturas
+          retention-days: 14
+
+  confirmar:
+    name: Guardar en la rama
+    needs: capturar
+    if: inputs.confirmar
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: capturas
+          path: storybook/capturas
+      - name: Confirmar y subir
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add storybook/capturas
+          if git diff --cached --quiet; then
+            echo "Las capturas no han cambiado."
+          else
+            git commit -m "Actualizar capturas de referencia"
+            git push
+          fi
