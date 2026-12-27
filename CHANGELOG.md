@@ -2,7 +2,7 @@
 
 Versionado semántico: un cambio de token o de clase que rompe algo sube la versión mayor.
 
-## 0.3.0 (sin etiquetar)
+## 0.3.0 (2026-12-21)
 
 Geometría real de los 78 concejos en `mapa_coloreado`.
 
